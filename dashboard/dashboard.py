@@ -4,16 +4,17 @@
     ./run.sh dashboard                                 replay and results (live view if results/runs/live is running)
     ./run.sh dashboard --dir results/runs/<tag>        live view follows the newest state.json under a run
     ./run.sh demo                                      live demo: fat-tree + app.py + demo.py, then this dashboard
-    ./run.sh dashboard --port 8000 --host 0.0.0.0    reachable from other machines
+    ./run.sh dashboard --port 8080 --host 0.0.0.0    reachable from other machines (Setup buttons are then off)
 
-Open http://127.0.0.1:8000. Three views:
-    Live     state.json from app.py (polled every second), plus demo.json from demo.py when the
-             demo driver runs. Buttons POST to /api/demo, which validates the command
-             (demo_cmds.py) and appends it to demo_cmds.jsonl. Trust/Untrust/Unblock POST to
-             /api/override, which appends to commands.jsonl for app.py, as before.
-    Replay   recorded runs under results/runs/{final,final_old,k6}: events.csv, features.csv,
-             iperf and ping logs, meta.json. Only recorded numbers are shown.
-    Results  the tables of RESULTS.md (report_tables.py output), with the weak spots listed.
+Open http://127.0.0.1:8080 (./start.sh does). Views:
+    Setup       the viva steps in order (steps.py). Each button runs one fixed command and the
+                page tails its output. The browser sends only a step id, never a command line.
+    Network     the live fat-tree: state.json from app.py and demo.json from demo.py. Buttons
+                POST to /api/demo, validated by demo_cmds.py, appended to demo_cmds.jsonl.
+    Test cases  testcases.py: what each test shows and the exact commands it runs.
+    Compare     recorded app-off and app-on phases of results/runs/{final,k6,tc13_hping}, in sync.
+    Results     the tables of results/RESULTS.md, with the weak spots listed.
+POSTs need the X-DCN header and a localhost Host, so another web page cannot drive them.
 
 A state.json older than STALE_S seconds is shown as stale, never as live.
 """
@@ -21,13 +22,13 @@ import argparse, csv, glob, json, os, re, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-import config, demo_cmds, fattree, measure
+import config, demo_cmds, fattree, measure, steps, testcases
 
 HERE = os.path.dirname(os.path.abspath(__file__))       # dashboard/: page, app.js, fonts
 ROOT = os.path.dirname(HERE)                             # task2/
 STATIC = HERE
 RUNS = os.path.join(ROOT, "results", "runs")
-REPLAY_SETS = ("final", "final_old", "k6", "tc13_hping")
+REPLAY_SETS = ("final", "k6", "tc13_hping")
 STALE_S = 10            # state.json written longer ago than this is not live
 DEMO_STALE_S = 5        # demo.json older than this: the driver is gone
 HISTORY_S = 300         # seconds of features.csv history sent for the focused host
@@ -125,13 +126,16 @@ def topology(cfg):
 
 # Live ------------------------------------------------------------------------------
 def live_dirs(root):
-    """(state.json path or None, folder of demo.json or None)."""
-    p = newest_state(root)
+    """(state.json path or None, folder of demo.json or None). The newest demo run wins, so the
+    map shows a network while it is still coming up, before app.py writes its first state.json."""
     if os.path.exists(os.path.join(root, "demo.json")):
-        return p, root
-    if p and os.path.exists(os.path.join(os.path.dirname(p), "demo.json")):
-        return p, os.path.dirname(p)
-    return p, None
+        return newest_state(root), root
+    demos = glob.glob(os.path.join(root, "**", "demo.json"), recursive=True)
+    if demos:
+        d = os.path.dirname(max(demos, key=os.path.getmtime))
+        p = newest_state(d)
+        return p, d
+    return newest_state(root), None
 
 
 def live_payload(root, focus=None, now=None):
@@ -346,6 +350,7 @@ def parse_results(path=os.path.join(ROOT, "results", "RESULTS.md")):
             s["tc"] = m.group(1) if m else None
         for t in s["tables"]:
             t["metric_col"] = 1 if t["header"][0] in ("Test",) else 0
+    sections = [s for s in sections if "16 Nov algorithms" not in (s["group"] or "")]   # old version: not shown
     return {"source": rel(path), "sections": sections, "weak": merge_weak(weak_spots(sections))}
 
 
@@ -396,9 +401,22 @@ def weak_spots(sections):
 
 
 # HTTP -------------------------------------------------------------------------------------
-def handler(root, sets):
+def seen_state(step, state, f):
+    """A step that never ran from this dashboard but whose result is up anyway (ONOS already running,
+    the network started from a terminal) shows as done, with a note."""
+    if state["status"] != "idle":
+        return state
+    up = {"onos": f["onos"], "studio": f["studio"]}.get(step["id"])
+    if step.get("kind") == "net":
+        up = f["network"] and f.get("k") == step["k"]
+    return dict(state, status="done", rc=0, note="already up") if up else state
+
+
+def handler(root, sets, local=True):
     counter = {"n": 0}
     lock = threading.Lock()
+    jobs = steps.Jobs()
+    cases = testcases.catalogue()
 
     class H(BaseHTTPRequestHandler):
         def log_message(self, *a):
@@ -444,6 +462,19 @@ def handler(root, sets):
                     return self.js(200, replay(q.get("set"), q.get("rep"), q.get("scenario"), sets))
                 if u.path == "/api/results":
                     return self.js(200, parse_results())
+                if u.path == "/api/steps":
+                    f = steps.facts()
+                    _, demo_dir = live_dirs(root)
+                    demo = read_json(os.path.join(demo_dir, "demo.json")) if demo_dir and f["network"] else None
+                    f["k"] = (demo or {}).get("cfg", {}).get("k")
+                    return self.js(200, {"facts": f, "local": local, "steps": [
+                        dict({k: v for k, v in st.items() if k != "argv"}, state=seen_state(st, jobs.state(st["id"]), f),
+                             blocked=steps.refuse(st, f)) for st in steps.STEPS]})
+                if u.path == "/api/steps/log":
+                    text, off = jobs.text(q.get("id", ""), int(q.get("since", 0) or 0))
+                    return self.js(200, {"text": text, "offset": off, "state": jobs.state(q.get("id", ""))})
+                if u.path == "/api/testcases":
+                    return self.js(200, cases)
             except ValueError as e:
                 return self.js(400, {"error": str(e)})
             self.js(404, {"error": f"no such page {u.path}"})
@@ -468,10 +499,24 @@ def handler(root, sets):
                 raise ValueError("command too long")
             return json.loads(self.rfile.read(n) or b"{}")
 
+        def trusted(self):
+            """Custom header (a cross-site form or fetch cannot send it without a preflight, which this
+            server never answers) and a localhost Host header (no DNS rebinding)."""
+            host = (self.headers.get("Host") or "").rsplit(":", 1)[0]
+            return self.headers.get("X-DCN") == "1" and host in ("127.0.0.1", "localhost")
+
         def do_POST(self):
             u = urlparse(self.path)
+            if not self.trusted():
+                return self.js(403, {"error": "refused: POSTs come only from the dashboard page on localhost"})
             try:
                 cmd = self.body()
+                if u.path in ("/api/steps/run", "/api/steps/stop"):
+                    if not local:
+                        return self.js(403, {"error": "setup steps run only when the dashboard listens on 127.0.0.1"})
+                    sid = str(cmd.get("id", ""))
+                    st = jobs.start(sid) if u.path.endswith("run") else jobs.stop(sid)
+                    return self.js(200, {"ok": True, "id": sid, "state": st})
                 if u.path in ("/cmd", "/api/override"):
                     return self.override(cmd)
                 if u.path == "/api/demo":
@@ -511,7 +556,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dir", default="results/runs/live", help="live run folder (newest state.json under it)")
     ap.add_argument("--host", default="127.0.0.1")
-    ap.add_argument("--port", type=int, default=8000)
+    ap.add_argument("--port", type=int, default=8080)   # 8000 is Mininet Studio
     ap.add_argument("--replay-sets", default=",".join(REPLAY_SETS),
                     help="run folders under results/runs offered in Replay")
     a = ap.parse_args()
@@ -519,7 +564,8 @@ def main():
     sets = tuple(s for s in a.replay_sets.split(",") if s and re.match(r"^[\w.+-]+$", s))
     print(f"dashboard on http://{a.host}:{a.port}  (live state from {root}, replay from {', '.join(sets)})", flush=True)
     try:
-        ThreadingHTTPServer((a.host, a.port), handler(root, sets)).serve_forever()
+        local = a.host in ("127.0.0.1", "localhost")
+        ThreadingHTTPServer((a.host, a.port), handler(root, sets, local)).serve_forever()
     except KeyboardInterrupt:
         print("dashboard stopped", flush=True)
 

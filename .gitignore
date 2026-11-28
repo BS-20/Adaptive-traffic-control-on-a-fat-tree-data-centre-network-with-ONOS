@@ -11,3 +11,5 @@ slides/authors_private.tex
 slides/Task2_Slides_submit.pdf
 docs/ALGORITHM_PROPOSAL.*
 docs/Research_Papers.*
+results/logs/steps/
+results/fattree_k*.mn

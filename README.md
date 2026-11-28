@@ -14,7 +14,7 @@ Every test runs twice with the same traffic: app off (ONOS reactive forwarding o
 ```
 task2/
   README.md      this file
-  start.sh       the menu: check, setup, test, replay, demo, run, results
+  start.sh       opens the dashboard (the viva starts here); also check, setup, test, run, results
   run.sh         runs any script by name: ./run.sh experiment, ./run.sh budget ...
 
   controller/    the SDN app itself (observe, decide, act)
@@ -26,7 +26,7 @@ task2/
   configs/       ONOS GUI layout and bigger fat-tree settings
   models/        the trained DDoS detector and its evaluation
   results/       RESULTS.md (every table), the recorded runs, datasets, logs
-  tests/         138 offline tests
+  tests/         143 offline tests
   docs/          the long explanation, how-to, algorithm proposal, papers
   slides/        the presentation
 ```
@@ -38,7 +38,7 @@ task2/
 | Network topology design (20) | k=4 fat-tree, 20 switches, 32 hosts, ONOS GUI layout. Same code runs k=6 (45 switches, 54 hosts). A k=8 config is included but was not run | `network/fattree.py`, `configs/`, `network/bringup.py`, TC12 in `results/RESULTS.md` |
 | SDN topic research and configuration (30) | Controller app with four jobs (rerouting, policing, DDoS detection and mitigation, link-failure repath), built on 22 papers | `controller/`, references slide in `slides/Task2_Slides.pdf` |
 | Results and analysis (30) | 13 test cases, app off vs on, mean ± sample std over 3 repeats (TC13: 1 run). Offline detector comparison. Outside check on CICDDoS2019 | `results/RESULTS.md`, `results/runs/`, `models/report.md`, `docs/PROJECT_EXPLAINED.md` section 14 |
-| Presentation (20) | 23-slide deck. Dashboard with replay, results and live demo buttons (start a flood, fail a link) | `slides/Task2_Slides.pdf`, `./start.sh replay`, `./start.sh demo` |
+| Presentation (20) | 24-slide deck. Dashboard that runs the whole demo from one command: setup steps, live map, test cases, side-by-side compare | `slides/Task2_Slides.pdf`, `./start.sh` |
 
 ## Headline results
 
@@ -62,26 +62,39 @@ TC8 is worse with the app. We report it as it is. `docs/PROJECT_EXPLAINED.md` se
 Tested on Kubuntu 24.04 with Docker, ONOS 2.7.0, Python 3.14 on the host and 3.11 in the Mininet image. Run everything from `task2/`.
 
 ```bash
-./start.sh            # menu
-./start.sh check      # what is installed and what is missing
-./start.sh test       # 138 offline tests, needs only python3 + pytest
-./start.sh replay     # dashboard on the recorded runs: http://127.0.0.1:8000
+./start.sh            # opens the dashboard at http://127.0.0.1:8080
 ```
 
-The live parts need Docker, Open vSwitch and ONOS:
+That is the only command for the viva. The dashboard's **Setup** tab runs the rest in order, one button per step, and shows each step's exact commands and its output:
+
+1. Check the machine
+2. Start the ONOS controller (Docker), then open the ONOS GUI (onos / rocks)
+3. Start a small k=2 fat-tree (intro: 5 switches, 8 hosts)
+4. Optional: open the topology in MiniEdit (Mininet's GUI) or in Mininet Studio
+5. Start the k=4 fat-tree with our app
+6. Stop the network
+
+Then **Network** shows the live map with a control tray: controller app on/off, run any test case, send a file (sender, receiver, size, start time), start a flood, break a link. **Test cases** shows what each test sends and the exact commands. **Compare** plays the recorded app-off and app-on runs side by side on one clock. **Results** has every table.
+
+The same steps from a terminal:
 
 ```bash
+./start.sh check                 # what is installed and what is missing
 ./start.sh setup                 # builds the mininet-studio image, starts ONOS (asks first)
-./start.sh demo                  # live fat-tree + app + dashboard buttons, http://127.0.0.1:8000
-./start.sh run ddos              # one scenario, app off then app on
-./start.sh run hping             # TC13: hping3 flood, about 3 min
+./start.sh onos                  # start ONOS and wait for it
+./run.sh demo-driver             # the live k=4 network in the background (--k 2 for the intro)
+./run.sh demo-stop               # stop it
+./start.sh test                  # 143 offline tests, needs only python3 + pytest
+./start.sh run ddos              # one experiment, app off then app on, recorded to results/runs/
 ./start.sh all                   # every scenario, 3 repeats (about 2 h)
 ./start.sh results               # rebuild results/RESULTS.md and docs/PROJECT_EXPLAINED.pdf
 ./slides/build_task2.sh          # rebuild the slides (tables + figures from results/runs/final)
 ./tools/package.sh               # ../DCN_Task2.zip for the Canvas upload
 ```
 
-ONOS GUI: http://127.0.0.1:8181/onos/ui (user `onos`, password `rocks`, the ONOS defaults). Scenarios: `te police te+police ddos ddos+te ddos+police ddos+te+police linkfail burst hard hping`. Every setting is a flag: `./run.sh config --help` lists them, `docs/HOW_TO_RUN.md` section 4 explains them.
+ONOS GUI: http://127.0.0.1:8181/onos/ui (user `onos`, password `rocks`, the ONOS defaults). Mininet Studio uses port 8000, which is why the dashboard is on 8080. Studio cleans Open vSwitch when it starts and stops, so the dashboard refuses to start a network while Studio runs, and the other way round.
+
+Scenarios: `te police te+police ddos ddos+te ddos+police ddos+te+police linkfail burst hard hping`. Every setting is a flag: `./run.sh config --help` lists them, `docs/HOW_TO_RUN.md` section 4 explains them.
 
 `run.sh` puts `controller/`, `network/`, `analysis/` and `dashboard/` on `PYTHONPATH`, so modules import each other by plain name. Call scripts through it (`./run.sh budget`, `./run.sh fattree --summary --k 6`), not with `python3 file.py`. Without the `mininet-studio` Docker image it falls back to native Mininet with sudo. Retraining the detector needs a venv with xgboost, scikit-learn and numpy at `~/.venvs/dcn-task2` (`./start.sh check` prints the command).
 
@@ -123,10 +136,15 @@ ONOS GUI: http://127.0.0.1:8181/onos/ui (user `onos`, password `rocks`, the ONOS
 
 | File | What it does |
 |---|---|
-| `dashboard.py` | Local web server for the Live, Replay and Results views |
-| `dashboard.html`, `app.js`, `fonts/` | The page. Reads only recorded or live files, nothing simulated |
-| `demo.py` | Live demo driver: keeps the fat-tree and the app running and carries out the dashboard buttons |
-| `demo_cmds.py` | Validates every button command (host exists, action known, rates capped) |
+| `dashboard.py` | Local web server (127.0.0.1:8080): the pages and the JSON API. POSTs need the dashboard's own header and a localhost address, so no other web page can drive it |
+| `steps.py` | The Setup steps in viva order. Each is one fixed command; the browser only sends a step id. Output goes to `results/logs/steps/` |
+| `testcases.py` | The 13 test cases: what each sends, what should happen, the exact host commands (from `network/traffic.py`) and which part of the map to zoom into |
+| `demo.py` | Live network driver: keeps the fat-tree and the app running and carries out the dashboard's commands (test cases, file transfers, floods, link failures, app on/off) |
+| `demo_cmds.py` | Validates every dashboard command (hosts exist, rates capped, test case known) |
+| `dashboard.html`, `app.css`, `app.js` | The page shell, the light theme (Material 3 tokens) and the app state and polling |
+| `js/setup.js`, `js/network.js`, `js/cases.js`, `js/compare.js`, `js/results.js` | The five tabs |
+| `js/topo.js`, `js/chart.js`, `js/ui.js` | The fat-tree map (load colours, real ONOS paths, focus zoom), the line charts, shared helpers |
+| `fonts/` | IBM Plex, so the page works offline |
 
 ### `tools/`: build and packaging
 
@@ -134,6 +152,7 @@ ONOS GUI: http://127.0.0.1:8181/onos/ui (user `onos`, password `rocks`, the ONOS
 |---|---|
 | `package.sh` | Builds `../DCN_Task2.zip` for Canvas (no archive, caches or live runs) |
 | `make_pdf.py` | Markdown to PDF, used for `docs/PROJECT_EXPLAINED.pdf` |
+| `miniedit.py`, `miniedit_open.py` | Mininet's MiniEdit (unchanged) and a launcher that opens it with the fat-tree from `network/fattree.py` already drawn |
 | `Dockerfile.mininet` | The `mininet-studio` image: Mininet, OVS, iperf, hping3 |
 | `pipeline_overnight.sh` | The overnight script that produced the final runs and training data |
 | `fetch_cic2019.sh` | Downloads and converts CICDDoS2019 (the 8.2 GB raw set is not in this repo) |

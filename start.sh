@@ -1,17 +1,19 @@
 #!/usr/bin/env bash
-# DCN Task 2: one script to set up and run everything.
+# DCN Task 2: one command to start everything.
 #
-#   ./start.sh            menu
+#   ./start.sh            opens the dashboard (http://127.0.0.1:8080). Its Setup tab runs every
+#                         step from there: ONOS, the k=2 intro network, MiniEdit, Mininet Studio,
+#                         the k=4 network, test cases, file transfers, compare.
 #   ./start.sh check      what is installed, what is missing
 #   ./start.sh setup      build the Mininet image, start ONOS (asks before anything big)
-#   ./start.sh test       138 offline tests (no network needed)
-#   ./start.sh replay     dashboard with recorded runs, http://127.0.0.1:8000 (no network needed)
-#   ./start.sh demo       live demo with buttons (needs setup done, ONOS, Open vSwitch)
-#   ./start.sh run SCEN   one experiment, app off then on (te police ddos linkfail burst hard ...)
-#   ./start.sh all        every experiment, 3 repeats (about 2 h, mains power)
-#   ./start.sh results    rebuild RESULTS.md and the PDF report from the raw logs
+#   ./start.sh onos       start ONOS and wait until it answers
+#   ./start.sh test       143 offline tests (no network needed)
+#   ./start.sh run SCEN   one experiment, app off then on (te police ddos linkfail burst hard hping ...)
+#   ./start.sh all        every experiment, 3 repeats (about 2 h)
+#   ./start.sh results    rebuild results/RESULTS.md and the PDF report from the raw logs
+#   ./start.sh menu       the old text menu
 #
-# Read README.md first, then docs/PROJECT_EXPLAINED.pdf. Nothing here needs sudo; when a step does, it prints the command.
+# Read README.md first. Nothing here needs sudo; when a step does, it prints the command.
 set -uo pipefail
 cd "$(dirname "$0")"
 
@@ -111,6 +113,18 @@ setup() {
   start_onos
 }
 
+dashboard() {
+  port="${DCN_PORT:-8080}"; url="http://127.0.0.1:$port"
+  mkdir -p results/runs/demo_live
+  if curl -s -o /dev/null "$url/api/runs"; then
+    echo "dashboard already running: $url"; xdg-open "$url" >/dev/null 2>&1 || true; return 0
+  fi
+  echo "dashboard: $url   (Ctrl-C here stops it; a running network keeps going until you stop it)"
+  ( for _ in $(seq 40); do curl -s -o /dev/null "$url/" && break; sleep 0.25; done
+    xdg-open "$url" >/dev/null 2>&1 || true ) &
+  exec ./run.sh dashboard --dir results/runs/demo_live --port "$port" "$@"
+}
+
 need_net() {
   { image_ok || native_mn; } && [ -S /var/run/openvswitch/db.sock ] \
     || { echo "No Mininet (Docker image or native) or Open vSwitch not running. Run ./start.sh check."; exit 1; }
@@ -124,7 +138,7 @@ DCN Task 2: SDN congestion, bandwidth and DDoS control on a fat-tree
 
   1) check     what is installed
   2) setup     Mininet (Docker image or native) + ONOS
-  3) test      138 offline tests                         (no network needed)
+  3) test      143 offline tests                         (no network needed)
   4) replay    dashboard with recorded runs              (no network needed)
   5) demo      live demo with attack and failure buttons (needs setup)
   6) run       one experiment, app off then on           (needs setup)
@@ -141,20 +155,22 @@ EOF
 }
 
 main() {
-  cmd="${1:-menu}"; shift || true
+  cmd="${1:-dashboard}"; shift || true
   case "$cmd" in
     menu)    menu ;;
+    dashboard) dashboard "$@" ;;
+    onos)    start_onos ;;
     check)   check ;;
     setup)   setup ;;
     test)    ./run.sh test ;;
     replay)  echo "Ctrl-C to stop"; ./run.sh dashboard "$@" ;;
-    demo)    need_net; echo "open http://127.0.0.1:8000 in about 30 s  (Ctrl-C stops and cleans up)"; ./run.sh demo "$@" ;;
+    demo)    need_net; echo "open http://127.0.0.1:8080 in about 30 s  (Ctrl-C stops and cleans up)"; ./run.sh demo "$@" ;;
     run)     need_net; ./run.sh experiment --scenario "${1:?give a scenario, e.g. ./start.sh run ddos}" "${@:2}" ;;
     all)     need_net; ./run.sh experiment --scenario all --repeats 3 "$@" ;;
     results) ./run.sh report_tables && ./run.sh make_pdf docs/PROJECT_EXPLAINED.md docs/PROJECT_EXPLAINED.pdf \
                && echo "rebuilt RESULTS.md and docs/PROJECT_EXPLAINED.pdf" ;;
-    -h|--help|help) sed -n 2,15p "$0" ;;
-    *) echo "unknown: $cmd"; sed -n 2,15p "$0"; exit 2 ;;
+    -h|--help|help) sed -n 2,18p "$0" ;;
+    *) echo "unknown: $cmd"; sed -n 2,18p "$0"; exit 2 ;;
   esac
 }
 main "$@"

@@ -22,6 +22,7 @@ from onos_client import Onos, OnosError
 PORTS = range(6001, 7000)        # iperf ports of demo flows (experiments use 5001+)
 SERIES = 150                     # seconds of goodput history kept per flow in demo.json
 KEEP_ENDED = 60                  # an ended flow stays in demo.json this long, so charts show its tail
+TCP_TICK = re.compile(r"(\d+\.\d+)-\s*(\d+\.\d+) sec\s+([\d.]+) MBytes\s+([\d.]+) Mbits/sec")
 PING_SEQ = re.compile(r"icmp_seq=(\d+) .*time=([\d.]+) ms")
 
 
@@ -92,6 +93,7 @@ class Driver:
         self.cmd_pos, self.seen, self.phase, self.detail = 0, 0, "starting", ""
         self.started, self.stop_asked = time.time(), False
         self.next_paths = self.next_status = self.next_health = 0.0
+        self.timers, self.scenario = [], None       # [(epoch, label, fn)], the running test case
 
     # Status ------------------------------------------------------------------
     def say(self, phase, detail=""):
@@ -122,9 +124,10 @@ class Driver:
             "app": {"running": app_running, "pid": self.app.pid if self.app else None,
                     "exit": None if app_running or self.app is None else self.app.poll(),
                     "restarts": self.restarts},
-            "flows": [{k: v for k, v in f.items() if k not in ("server_pid", "client_pid", "log")}
+            "flows": [{k: v for k, v in f.items() if k not in ("server_pid", "client_pid", "log", "clog")}
                       for f in self.flows],
             "probes": [{k: v for k, v in p.items() if k not in ("pid", "log")} for p in self.probes],
+            "scenario": self.scenario,
             "links_down": sorted([list(l) for l in self.down]), "link_log": self.link_log[-20:],
             "paths": self.paths, "results": self.results, "commands_seen": self.seen})
 
@@ -189,6 +192,105 @@ class Driver:
         pairs = ", ".join(f"{f['src']}>{f['dst']}" for f in new)
         return f"{cmd['action']} {pairs} at {cmd['rate']:g} Mbit/s, {cmd['pkt']} B packets, {cmd['duration']} s"
 
+    def run_scenario(self, cmd):
+        """A whole test case on the running network: experiment.py's flows, offsets, ping and link failure."""
+        if self.scenario and self.scenario["status"] == "running":
+            raise ValueError(f"test case {self.scenario['key']} is still running. Stop it first")
+        key, c = cmd["key"], self.cfg
+        flows, (ps, pd) = demo_cmds.scenario_plan(c, key)
+        ports = iter(self.free_ports(len(flows)))
+        now = time.time()
+        t0 = now + 1.0                                   # servers first, every client 1 s later
+        for i, f in enumerate(flows):
+            f = dict(f, port=next(ports), kind=f["role"])
+            off, length = f.get("offset", 0.0), f.get("length") or c["duration"] - f.get("offset", 0.0)
+            f.update(offset=0.0, length=length)           # the driver waits out the offset itself
+            log = os.path.join(self.logdir, f"{cmd['id']}_{i}_{f['src']}-{f['dst']}.log")
+            spid = last_pid(self.net.get(f["dst"]).cmd(traffic.server_cmd(f, log) + " echo $!"))
+            self.flows.append(dict(f, group=cmd["id"], status="pending", start=round(t0 + off, 2),
+                                   end=round(t0 + off + length, 2), mbps=None, loss=None, series=[],
+                                   log=log, server_pid=spid, pps=None))
+        self.probe({"id": cmd["id"], "src": ps, "dst": pd, "duration": int(c["duration"]) + 2})
+        fail = c["link_fail"] if key == "linkfail" else ""
+        if fail:
+            a, b = fail.split(":")
+            at = t0 + float(c["link_fail_at"])
+            self.timers += [(at, f"link {a}-{b} down", lambda: self.link({"a": a, "b": b, "state": "down"})),
+                            (t0 + c["duration"], f"link {a}-{b} up", lambda: self.link({"a": a, "b": b, "state": "up"}))]
+        self.scenario = {"key": key, "group": cmd["id"], "status": "running", "start": round(t0, 2),
+                         "end": round(t0 + c["duration"], 2), "flows": len(flows), "ping": [ps, pd],
+                         "link_fail": fail.replace(":", "-") if fail else "",
+                         "link_fail_at": round(t0 + float(c["link_fail_at"]), 2) if fail else None}
+        return f"test case {key}: {len(flows)} flows for {c['duration']:g} s, ping {ps} > {pd}" + \
+               (f", link {fail.replace(':', '-')} fails at {c['link_fail_at']:g} s" if fail else "")
+
+    def transfer(self, cmd):
+        """A file of size_mb MBytes over TCP. Done when the client reports the last byte."""
+        port = self.free_ports(1)[0]
+        now = time.time()
+        base = os.path.join(self.logdir, f"{cmd['id']}_file_{cmd['src']}-{cmd['dst']}")
+        f = dict(src=cmd["src"], dst=cmd["dst"], rate=0.0, pkt=1470, role="transfer", kind="transfer",
+                 proto="bytes", size_mb=cmd["size_mb"], offset=0.0, length=demo_cmds.MAX_DURATION,
+                 port=port, clog=base + "_client.log")
+        spid = last_pid(self.net.get(f["dst"]).cmd(traffic.server_cmd(f, base + ".log") + " echo $!"))
+        start = now + max(0.5, cmd["delay"])
+        self.flows.append(dict(f, group=cmd["id"], status="pending", start=round(start, 2),
+                               end=round(start + f["length"], 2), mbps=None, loss=None, series=[],
+                               log=base + ".log", server_pid=spid, pps=None, done_s=None))
+        return f"file {cmd['size_mb']:g} MB {cmd['src']} > {cmd['dst']}" + \
+               (f" in {cmd['delay']:g} s" if cmd["delay"] else "")
+
+    def read_transfer(self, f, now):
+        """Per-second goodput from the server log; done_s from the client's summary line."""
+        try:
+            with open(f["log"]) as fh:
+                ticks = [m.groups() for m in TCP_TICK.finditer(fh.read())]
+        except OSError:
+            ticks = []
+        per_s = [t for t in ticks if float(t[1]) - float(t[0]) <= 1.01]
+        f["series"] = [[round(f["start"] + float(t[1]), 2), float(t[3])] for t in per_s][-SERIES:]
+        if per_s:
+            f["mbps"] = float(per_s[-1][3])
+        try:
+            with open(f["clog"]) as fh:
+                last = [m.groups() for m in TCP_TICK.finditer(fh.read())]
+        except OSError:
+            return
+        if last:
+            a, b, mb, mbps = last[-1]
+            f["done_s"], f["mbps"], f["loss"] = round(float(b) - float(a), 2), float(mbps), 0.0
+            self.end_flow(f, now)
+
+    def set_app(self, state):
+        running = self.app is not None and self.app.poll() is None
+        if state == "on":
+            if running:
+                return "the controller app is already on"
+            self.start_app()
+            self.restarts += 1
+            return "controller app on: ONOS + our app"
+        if not running:
+            return "the controller app is already off"
+        self.app.terminate()
+        try:
+            self.app.wait(15)
+        except subprocess.TimeoutExpired:
+            self.app.kill()
+        subprocess.run([sys.executable, "controller/app.py", "--cleanup", "--config", self.cfg_path, "--out", self.out])
+        return "controller app off: its rules are removed, ONOS forwards on its own"
+
+    def run_timers(self, now):
+        due = [t for t in self.timers if now >= t[0]]
+        self.timers = [t for t in self.timers if now < t[0]]
+        for _, label, fn in due:
+            try:
+                fn()
+                print("timer:", label, flush=True)
+            except Exception as e:                       # a timer must never kill the loop
+                print("timer failed:", label, e, file=sys.stderr, flush=True)
+        if self.scenario and self.scenario["status"] == "running" and now >= self.scenario["end"] + 3:
+            self.scenario["status"] = "done"
+
     def start_due(self, now):
         for f in self.flows:
             if f["status"] == "pending" and now >= f["start"]:
@@ -201,7 +303,8 @@ class Driver:
         for pid in iperf_pids(f["port"]):
             kill(pid, "iperf")
         f["status"], f["end"] = "ended", round(min(f["end"], now), 2)
-        self.read_goodput(f)
+        if f.get("proto") != "bytes":
+            self.read_goodput(f)
 
     def expire(self, now):
         for f in self.flows:          # iperf -t stops the client; the server goes 3 s later
@@ -214,6 +317,10 @@ class Driver:
 
     def stop(self, group=None):
         now = time.time()
+        if group is None or (self.scenario and self.scenario["group"] == group):
+            self.timers = []
+            if self.scenario and self.scenario["status"] == "running":
+                self.scenario["status"] = "stopped"
         hit = [f for f in self.active() if group is None or f["group"] == group]
         for f in hit:
             self.end_flow(f, now)
@@ -359,6 +466,12 @@ class Driver:
             return self.stop(cmd.get("group"))
         if a == "reset":
             return self.reset()
+        if a == "scenario":
+            return self.run_scenario(cmd)
+        if a == "transfer":
+            return self.transfer(cmd)
+        if a == "app":
+            return self.set_app(cmd["state"])
         if a == "restart_app":
             if self.app and self.app.poll() is None:
                 return "app.py is already running"
@@ -376,11 +489,12 @@ class Driver:
             now = time.time()
             self.read_commands()
             self.start_due(now)
+            self.run_timers(now)
             self.expire(now)
             if now >= self.next_status:
                 for f in self.flows:
                     if f["status"] == "running":
-                        self.read_goodput(f)
+                        self.read_transfer(f, now) if f.get("proto") == "bytes" else self.read_goodput(f)
                 for p in self.probes:
                     if p["status"] == "running":
                         self.read_ping(p)

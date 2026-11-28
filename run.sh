@@ -10,8 +10,10 @@
 #   ./run.sh analyse --legacy results             figures from the 16 Nov single runs
 #   ./run.sh collect --gen-runs 40 --tag data1     labelled detector data (Mininet, about 2 h)
 #   ./run.sh train results/datasets/data1          TC10: train + compare detectors (host venv)
-#   ./run.sh dashboard --dir results/runs/<tag>    dashboard on http://127.0.0.1:8000: live view of a run, replay, results
-#   ./run.sh demo [--port 8000] [config flags]     live demo: fat-tree + app.py + demo.py in Mininet, dashboard on the host
+#   ./run.sh dashboard --dir results/runs/<tag>    dashboard on http://127.0.0.1:8080: live view of a run, replay, results
+#   ./run.sh demo [--port 8080] [config flags]     live demo: fat-tree + app.py + demo.py in Mininet, dashboard on the host
+#   ./run.sh demo-driver [config flags]           the live network alone, in the background (the dashboard's Setup tab)
+#   ./run.sh demo-stop                            stop that network
 #   ./run.sh test                                 offline unit tests (host Python, no ONOS)
 #   ./run.sh NAME [args]                          any other script by name, host Python: report_tables, budget,
 #                                                 fattree --summary, cic2019, make_pdf ...
@@ -40,10 +42,56 @@ need_native() {   # native mode: Mininet on this machine, run as root through su
 case "$script" in
   test)    exec "$HOSTPY" -m pytest -q -p no:cacheprovider tests "$@" ;;
   train)   exec "$MLPY" analysis/train.py "$@" ;;
+  demo-driver)
+    # The live network in the background (container dcn-demo). Prints its log until it is ready, then exits;
+    # the network keeps running. The dashboard's Setup tab runs this.
+    code=$(curl -s -o /dev/null -w '%{http_code}' -u onos:rocks http://127.0.0.1:8181/onos/v1/devices || true)
+    [ "$code" = 200 ] || { echo "ONOS does not answer on 8181 (got '$code'). Start it first: ./start.sh onos" >&2; exit 1; }
+    if pgrep -f "$RUNNING" >/dev/null || docker ps -q -f name=^dcn-demo$ 2>/dev/null | grep -q .; then
+      echo "a network or experiment is already running, stop it first (./run.sh demo-stop)" >&2; exit 1
+    fi
+    out="results/runs/demo_live/$(date +%Y-%m-%d_%H%M%S)"
+    mkdir -p "$out" && : > "$out/demo_cmds.jsonl" && : > "$out/commands.jsonl" && : > "$out/driver.log"
+    echo "run folder: $out"
+    if [ "$DCN_NATIVE" = 1 ]; then
+      sudo -n true 2>/dev/null || { echo "native Mininet needs sudo, which cannot ask for a password here. Run './run.sh demo' in a terminal" >&2; exit 1; }
+      sudo -n mn -c >/dev/null 2>&1 || true
+      setsid sudo -n env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PYTHONPATH" /usr/bin/python3 -u dashboard/demo.py --out "$out" "$@" > "$out/driver.log" 2>&1 < /dev/null &
+      alive() { pgrep -f "dashboard/demo.py --out $out" >/dev/null; }
+    else
+      docker run -d --rm --name dcn-demo --privileged --net=host \
+        -v /var/run/openvswitch:/var/run/openvswitch -v /lib/modules:/lib/modules:ro \
+        -v "$PWD":/task2 -w /task2 -e PYTHONDONTWRITEBYTECODE=1 -e PYTHONPATH \
+        mininet-studio sh -c 'mn -c >/dev/null 2>&1; python3 -u dashboard/demo.py "$@" & p=$!; trap "kill -TERM $p" TERM INT; wait $p; s=$?; [ $s -gt 128 ] && { wait $p; s=$?; }; chmod -R a+rwX results 2>/dev/null; mn -c >/dev/null 2>&1; exit $s' \
+        demo --out "$out" "$@" >/dev/null
+      (setsid docker logs -f dcn-demo > "$out/driver.log" 2>&1 < /dev/null &)
+      alive() { docker ps -q -f name=^dcn-demo$ | grep -q .; }
+    fi
+    off=0
+    for _ in $(seq 240); do
+      sleep 1
+      size=$(stat -c %s "$out/driver.log" 2>/dev/null || echo 0)
+      [ "$size" -gt "$off" ] && { tail -c +$((off + 1)) "$out/driver.log" | head -c $((size - off)) | grep -v "quantum of class" || true; off=$size; }
+      grep -q "demo ready:" "$out/driver.log" && { echo; echo "network is up. Open the Network tab."; exit 0; }
+      grep -qE "demo (error|stopped):" "$out/driver.log" && { echo "the network did not come up, see $out/driver.log" >&2; exit 3; }
+      alive || { echo "the driver exited, see $out/driver.log" >&2; exit 3; }
+    done
+    echo "not ready after 240 s, see $out/driver.log" >&2; exit 3 ;;
+  demo-stop)
+    d=$(ls -1dt results/runs/demo_live/*/ 2>/dev/null | head -1); d="${d%/}"
+    [ -n "$d" ] && echo '{"id": "exit", "action": "shutdown"}' >> "$d/demo_cmds.jsonl" && echo "asked $d to shut down"
+    if docker ps -q -f name=^dcn-demo$ 2>/dev/null | grep -q .; then
+      echo "waiting for dcn-demo to stop (up to 60 s)..."
+      timeout 60 docker wait dcn-demo >/dev/null 2>&1 || docker stop -t 20 dcn-demo >/dev/null 2>&1 || true
+    else
+      for _ in $(seq 60); do pgrep -f "dashboard/demo.py" >/dev/null || break; sleep 1; done
+    fi
+    [ -n "$d" ] && tail -n 4 "$d/driver.log" 2>/dev/null
+    echo "network stopped"; exit 0 ;;
   demo)
     # Live demo. demo.py runs in a background Mininet container (fat-tree, app.py, the buttons' commands),
     # the dashboard runs here. Ctrl-C stops both: the driver stops flows, brings links up, cleans app rules.
-    port=8000; pass=()
+    port=8080; pass=()
     while [ $# -gt 0 ]; do
       if [ "$1" = "--port" ]; then port="$2"; shift 2; else pass+=("$1"); shift; fi
     done

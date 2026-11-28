@@ -255,7 +255,7 @@ class TestLiveAndHttp(unittest.TestCase):
 
     def post(self, path, obj):
         req = urllib.request.Request(self.base + path, data=json.dumps(obj).encode(), method="POST",
-                                     headers={"Content-Type": "application/json"})
+                                     headers={"Content-Type": "application/json", "X-DCN": "1"})
         try:
             with urllib.request.urlopen(req, timeout=5) as r:
                 return r.status, json.loads(r.read())
@@ -289,6 +289,14 @@ class TestLiveAndHttp(unittest.TestCase):
             with self.assertRaises(urllib.error.HTTPError):
                 self.get(bad)
 
+    def test_post_needs_dashboard_header(self):
+        req = urllib.request.Request(self.base + "/api/steps/run", data=b'{"id": "check"}', method="POST",
+                                     headers={"Content-Type": "text/plain"})
+        with self.assertRaises(urllib.error.HTTPError) as e:
+            urllib.request.urlopen(req, timeout=5)
+        self.assertEqual(e.exception.code, 403)
+        self.assertEqual(json.loads(self.get("/api/testcases")[1])[3]["tc"], "TC4")
+
     def test_demo_command_channel(self):
         code, body = self.post("/api/demo", {"action": "flood", "srcs": ["h11"], "dst": "h25"})
         self.assertEqual(code, 409)                                    # no driver
@@ -316,3 +324,54 @@ class TestLiveAndHttp(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NewDashboardParts(unittest.TestCase):
+    """Setup steps, test-case catalogue, new demo commands, POST guard."""
+
+    def test_new_commands(self):
+        c = config.defaults()
+        self.assertEqual(demo_cmds.validate({"action": "transfer", "src": "h1", "dst": "h25", "size_mb": 20}, c)["size_mb"], 20)
+        self.assertEqual(demo_cmds.validate({"action": "scenario", "key": "ddos"}, c), {"action": "scenario", "key": "ddos"})
+        self.assertEqual(demo_cmds.validate({"action": "app", "state": "off"}, c)["state"], "off")
+        for bad in ({"action": "transfer", "src": "h1", "dst": "h1"}, {"action": "transfer", "src": "h1", "dst": "h2", "size_mb": 9999},
+                    {"action": "scenario", "key": "rm -rf"}, {"action": "app", "state": "maybe"}):
+            with self.assertRaises(ValueError):
+                demo_cmds.validate(bad, c)
+        with self.assertRaises(ValueError):                 # k=2 has only h1..h8
+            demo_cmds.validate({"action": "scenario", "key": "ddos"}, dict(c, k=2))
+
+    def test_catalogue(self):
+        import testcases
+        cases = {t["tc"]: t for t in testcases.catalogue()}
+        self.assertEqual(len(cases), 13)
+        self.assertIn("h25$ iperf -s -u -p 5001", cases["TC4"]["commands"][0])
+        self.assertTrue(any("hping3 --udp" in l for l in cases["TC13"]["commands"]))
+        self.assertTrue(cases["TC8"]["commands"][-1].startswith("# at 20 s"))
+        self.assertFalse(cases["TC10"]["live"])
+        self.assertIn("h25", cases["TC4"]["focus"])
+
+    def test_steps_refuse_without_onos(self):
+        import steps
+        net = steps.BY_ID["live"]
+        self.assertIn("ONOS", steps.refuse(net, {"onos": False, "network": False, "studio": False}))
+        self.assertIn("Studio", steps.refuse(net, {"onos": True, "network": False, "studio": True}))
+        self.assertIn("network", steps.refuse(steps.BY_ID["studio"], {"onos": True, "network": True, "studio": False}))
+        self.assertIsNone(steps.refuse(net, {"onos": True, "network": False, "studio": False}))
+        with self.assertRaises(ValueError):
+            steps.Jobs().start("no-such-step")
+
+
+class Idempotent(unittest.TestCase):
+    """The dashboard writes validate()'s output; demo.py validates it again. Same result both times."""
+
+    def test_validate_twice(self):
+        c = config.defaults()
+        for cmd in ({"action": "flood", "srcs": ["h11", "h15"], "dst": "h25"}, {"action": "greedy", "src": "h5", "dst": "h28"},
+                    {"action": "voip", "src": "h23", "dst": "h25"}, {"action": "elephants"}, {"action": "legit"},
+                    {"action": "transfer", "src": "h1", "dst": "h25", "size_mb": 3}, {"action": "scenario", "key": "te"},
+                    {"action": "app", "state": "on"}, {"action": "link", "a": "e1", "b": "a2", "state": "down"},
+                    {"action": "probe", "src": "h1", "dst": "h2"}, {"action": "flood", "srcs": ["h11"], "dst": "h25", "pps": 1500, "pkt": 64}):
+            once = demo_cmds.validate(cmd, c)
+            twice = demo_cmds.validate(json.loads(json.dumps(once)), c)
+            self.assertEqual(json.loads(json.dumps(once)), json.loads(json.dumps(twice)), cmd)

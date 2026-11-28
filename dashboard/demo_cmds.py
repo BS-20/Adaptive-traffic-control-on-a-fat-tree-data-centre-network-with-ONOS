@@ -10,10 +10,12 @@ One command is one JSON line in <run>/demo_cmds.jsonl:
 Every flow is UDP iperf between emulated Mininet hosts, built by traffic.py.
 Nothing leaves the emulation.
 """
+import random
 import re
 
 import config
 import fattree
+import traffic
 
 HOST = re.compile(r"^h([1-9][0-9]{0,3})$")
 
@@ -31,9 +33,12 @@ TRAFFIC = {
     "voip":      (5.0, 3.0, 120),     # legitimate small-packet host (false positive check)
 }
 ROLE = {"flood": "flood", "greedy": "main", "elephants": "main", "legit": "legit", "voip": "voip"}
-CONTROL = ("probe", "link", "stop", "reset", "restart_app", "shutdown")
+CONTROL = ("probe", "link", "stop", "reset", "restart_app", "shutdown", "app")
+RUNS = ("scenario", "transfer")        # a whole test case, a sized file transfer
+SCENARIOS = config.MATRIX + ("linkfail", "burst", "hard", "hping")
+MAX_TRANSFER_MB = 500
 OVERRIDES = ("trust", "untrust", "unblock")      # go to commands.jsonl, read by app.py
-ACTIONS = tuple(TRAFFIC) + CONTROL
+ACTIONS = tuple(TRAFFIC) + CONTROL + RUNS
 
 
 def n_hosts(cfg):
@@ -119,12 +124,12 @@ def validate(cmd, cfg):
                 if out["rate"] > cap:
                     raise ValueError(f"{pps:g} pkt/s of {out['pkt']} B is {out['rate']:g} Mbit/s, cap is {cap:g}")
                 out["pps"] = pps
-            out["pairs"] = [(s, dst) for s in srcs]
+            out.update(srcs=srcs, dst=dst, pairs=[(s, dst) for s in srcs])   # srcs/dst kept: validate() of this output is the same
         elif action in ("greedy", "voip"):
             s, d = host(cmd.get("src"), cfg, "source"), host(cmd.get("dst"), cfg, "destination")
             if s == d:
                 raise ValueError(f"{s} cannot send to itself")
-            out["pairs"] = [(s, d)]
+            out.update(src=s, dst=d, pairs=[(s, d)])
         else:
             out["pairs"] = pairs_of(cmd, cfg, "te_pairs" if action == "elephants" else "ddos_legit")
     elif action == "probe":
@@ -143,7 +148,36 @@ def validate(cmd, cfg):
     elif action == "stop":
         if cmd.get("group") is not None:
             out["group"] = str(cmd["group"])[:40]
+    elif action == "app":
+        if cmd.get("state") not in ("on", "off"):
+            raise ValueError("state must be on or off")
+        out["state"] = cmd["state"]
+    elif action == "transfer":
+        s, d = host(cmd.get("src"), cfg, "sender"), host(cmd.get("dst"), cfg, "receiver")
+        if s == d:
+            raise ValueError(f"{s} cannot send a file to itself")
+        out.update(src=s, dst=d, size_mb=number(cmd, "size_mb", 20, 0.1, MAX_TRANSFER_MB),
+                   delay=number(cmd, "delay", 0, 0, MAX_DELAY))
+    elif action == "scenario":
+        key = cmd.get("key")
+        if key not in SCENARIOS:
+            raise ValueError(f"unknown test case {key!r}. Known: {', '.join(SCENARIOS)}")
+        try:
+            scenario_plan(cfg, key)
+        except SystemExit as e:                # traffic.plan names a host this topology lacks
+            raise ValueError(f"{key} needs the k=4 network ({e})") from None
+        out["key"] = key
     return out
+
+
+def all_hosts(cfg):
+    return [h[0] for h in fattree.plan(cfg)[1]]
+
+
+def scenario_plan(cfg, key):
+    """The exact flows and probe ping that experiment.py runs for test case `key` (same seed)."""
+    clients, servers = fattree.hosts_by_role(cfg)
+    return traffic.plan(cfg, key, clients, servers, random.Random(cfg["seed"]))
 
 
 def validate_override(cmd, cfg):

@@ -235,7 +235,7 @@ With no `models/xgb.json`, `model` mode scores with the fixed rule, behind the t
 | `detect.py` | The 9 features, `XGBModel` (reads xgboost JSON in plain Python, the Mininet image has no xgboost), `Mitigator` (quarantine, block, doubling hold, trust) |
 | `collect.py` | Labelled training runs, app in `record` mode (observes, never acts) |
 | `train.py` | TC10: split by run, grouped 5-fold CV, fixed rule vs entropy vs Random Forest vs XGBoost. Writes `models/xgb.json`, `models/report.md` |
-| `dashboard.py`, `dashboard.html` | Live page: link load, per-host rate, threshold, TVC, score, top 3 features, Unblock and Trust buttons |
+| `dashboard/` | The dashboard (`./start.sh`, http://127.0.0.1:8080): Setup steps, live map with controls, test cases, compare, results. See README.md |
 | `configs/k6.json` | TC12: k=6 fat-tree, 45 switches, 54 hosts, flows moved to hosts that exist |
 
 New scenarios:
@@ -272,7 +272,7 @@ Old versus new on the same traffic, one tag each:
 ./run.sh experiment --scenario hard,burst --tag new_hard
 ```
 
-Dashboard during any run (follows the newest `state.json` under the folder):
+Dashboard during any run (follows the newest run under the folder), on http://127.0.0.1:8080:
 
 ```bash
 ./run.sh dashboard --dir results/runs

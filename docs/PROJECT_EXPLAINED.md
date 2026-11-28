@@ -554,7 +554,7 @@ This is a different "before and after". In every test, "app off" means ONOS forw
 
 | File | What it does |
 |---|---|
-| `start.sh` | The easy way in: a menu that checks the machine, sets up Docker and ONOS, and runs tests, replay, demo or experiments |
+| `start.sh` | The easy way in: opens the dashboard, whose Setup tab runs every step. Also check, setup, onos, test, run, results, or experiments |
 | `run.sh` | The engine under start.sh. Starts Mininet in Docker, refuses to run two jobs at once |
 | `tools/Dockerfile.mininet` | Builds the `mininet-studio` image on a teammate's machine |
 | `tools/package.sh`, `tools/make_pdf.py` | Build `DCN_Task2.zip` and this PDF |
@@ -573,7 +573,7 @@ This is a different "before and after". In every test, "app off" means ONOS forw
 | `analysis/report_tables.py` | Builds `results/RESULTS.md` and the LaTeX tables for the slides from the raw logs |
 | `analysis/train.py` | Trains and compares the four detectors (TC10). Writes `models/xgb.json`, `models/report.md`, `models/metrics.json` |
 | `analysis/cic2019.py` | Converts CICDDoS2019 into our 9 clues and scores it with our model |
-| `dashboard/dashboard.py`, `dashboard/dashboard.html`, `dashboard/app.js` | The dashboard: Live, Replay and Results views (section 18) |
+| `dashboard/dashboard.py`, `dashboard/steps.py`, `dashboard/testcases.py`, `dashboard/dashboard.html`, `dashboard/app.js`, `dashboard/js/` | The dashboard: Setup, Network, Test cases, Compare and Results tabs (section 19) |
 | `dashboard/demo.py` | Live demo driver inside the Mininet container. Keeps the fat-tree and `app.py` running and carries out the dashboard buttons |
 | `dashboard/demo_cmds.py` | Checks every button command: host exists, action known, rates capped |
 | `network/syncount.py` | TC13: counts the hping3 flood reaching the victim, writes it in iperf's log format |
@@ -875,16 +875,16 @@ The detector was scored on two days of CICDDoS2019, a dataset it never saw.
 
 ## 18. How to run everything (with or without Docker)
 
-The easy way: `./start.sh` opens a menu. Or call it directly:
+The easy way: `./start.sh` opens the dashboard, and its Setup tab runs every step with a button (section 19). Or call the steps directly:
 
 ```
 ./start.sh check      # what is installed, what is missing
 ./start.sh setup      # build the Mininet image (first time), start ONOS
-./start.sh test       # 138 offline tests, needs only python3 + pytest
-./start.sh replay     # dashboard with recorded runs, no network needed
-./start.sh demo       # live demo with buttons
+./start.sh onos       # start ONOS and wait for it
+./start.sh test       # 143 offline tests, needs only python3 + pytest
 ./start.sh run ddos   # one experiment, app off then on
 ./start.sh results    # rebuild RESULTS.md and this PDF from the raw logs
+./start.sh menu       # the old text menu
 ```
 
 Live runs need Docker, Open vSwitch on the host (`sudo apt install openvswitch-switch`) and ONOS. The rest of this section is what start.sh does underneath.
@@ -899,14 +899,15 @@ curl -s -o /dev/null -w '%{http_code}\n' -u onos:rocks http://127.0.0.1:8181/ono
 Then, from `task2/`:
 
 ```
-./run.sh test                                         # 138 offline tests, 4 s
+./run.sh test                                         # 143 offline tests, 5 s
 ./run.sh bringup                                      # network comes up, pingall
 ./run.sh experiment --scenario ddos                   # one scenario, app off then on
 ./run.sh experiment --scenario all --repeats 3        # everything (long, mains power only)
 ./run.sh train results/datasets/data_full             # retrain the detector
 ./run.sh report_tables                              # rebuild RESULTS.md and slide tables
-./run.sh dashboard                                    # dashboard (Replay + Results) on http://127.0.0.1:8000
-./run.sh demo                                         # live demo with buttons (needs ONOS, mains power)
+./start.sh                                            # the dashboard on http://127.0.0.1:8080: Setup runs every step
+./run.sh demo-driver                                  # the live k=4 network in the background (--k 2: intro)
+./run.sh demo-stop                                    # stop it
 ```
 
 ### Running without Docker (a friend's laptop)
@@ -948,11 +949,11 @@ Native mode is new. Its detection has been checked: with Docker hidden, `run.sh`
 | Command | Needs | Laptop on battery? |
 |---|---|---|
 | `./start.sh test` | Python 3, pytest | fine, 4 seconds |
-| `./start.sh replay` | Python 3 | fine, light |
+| `./start.sh` (dashboard, Compare and Results tabs) | Python 3 | fine, light |
 | `./start.sh results` | Python 3, markdown, playwright | fine |
-| `./start.sh demo` | Mininet (Docker or native), Open vSwitch, ONOS | mains power. ONOS alone uses about 1.5 GB RAM and a steady CPU load |
-| `./start.sh run SCEN` | same as demo | mains power, about 3 min per scenario |
-| `./start.sh all` | same as demo | mains power only, about 2 hours |
+| a live network (Setup steps 3 and 5) | Mininet (Docker or native), Open vSwitch, ONOS | mains power. ONOS alone uses about 1.5 GB RAM and a steady CPU load |
+| `./start.sh run SCEN` | same as a live network | mains power, about 3 min per scenario |
+| `./start.sh all` | same as a live network | mains power only, about 2 hours |
 
 ### Under the hood
 
@@ -964,119 +965,73 @@ docker rm -f onos && docker run -d --name onos -p 8181:8181 -p 6653:6653 -p 8101
 
 ### The dashboard
 
-Open http://127.0.0.1:8000 after either command. It has three tabs.
+Section 19 walks through every tab with pictures.
 
-- Replay plays back a real recorded run from `results/runs/final`, `final_old` or `k6`. Pick a test and a repeat, press play. The fat-tree map shows flows, blocked hosts and reroutes as they happened. "Why it reacted" shows the chain for a host, for example in TC4: h15 floods h25, its rate crosses its threshold, TVC reaches 3, model scores P = 1.00, BLOCK at e4, flood at the victim falls. The app off and app on goodput graphs sit side by side. Replay works without ONOS or Mininet. Link load over time was never recorded, so the map shows a link percentage only where an app event reported one. The page says so.
-- Live is for `./run.sh demo`. Buttons start a flood from chosen hosts, a greedy host, congestion, a link failure, or a whole test scenario, and the map and decision list update every round. Every command is checked first: flood at most 8 Mbit/s, greedy at most 50, at most 24 flows. Ctrl-C stops the demo and cleans up flows, links and app rules.
-- Results shows the result tables as charts and lists the weak spots, including the TC8 outage and the missed CIC attack families.
-
-Live mode has not yet been tried on the real network. The first test on mains power: `./run.sh demo`, then the TC4 flood scenario. h11 and h15 should get BLOCK events and show as blocked on the map.
+Live mode was tried on the real network on 28 Nov: the k=2 and k=4 networks came up from the Setup tab, TC4 ran live (h11 and h15 blocked), a 5 MB file went from h1 to h8 in 4.4 s, and a flood from h3 and h4 was blocked with the app switched back on.
 
 ## 19. How to read the dashboard
 
-Start it with `./start.sh replay` (recorded runs, works on battery) or `./start.sh demo` (live, mains power). Open http://127.0.0.1:8000. The numbered arrows on each picture match the numbered lists under it.
+Start it with `./start.sh`. It opens http://127.0.0.1:8080 in the browser. The bar on top always shows whether ONOS is up, which network runs and whether our app is on. Five tabs on the left, used in this order in the viva.
 
-### Replay view (recorded TC4 DDoS run, paused at 33.7 s)
+### Setup: one button per step
 
-![Replay view](guide_img/dash_replay.png)
+![Setup tab](guide_img/dash_setup.png)
 
-1. Tabs. Live, Replay and Results. Keys 1, 2 and 3 switch between them.
-2. Data source. RECORDED (amber) means a real saved run, with its folder and date next to it. In live mode this says LIVE (green), or NO LIVE DATA (red) when nothing is running. Old data is never shown as live.
-3. Headline numbers at the moment the playhead is on. From left: goodput of the measured flows, flood reaching the victim h25, hosts blocked or metered right now, flow pairs moved by rerouting, and the steady goodput of the whole phase.
-4. The fat-tree. Top row c1 to c4 are core switches, then a1 to a8 (aggregation), e1 to e8 (edge), and h1 to h32 (hosts) at the bottom. Lines are cables.
-5. A blocked host. Red circle, the word "blocked" and a red × on its cable. Its edge switch now drops everything it sends. Here h11 and h15 are blocked.
-6. Red outline on a switch. This is where the drop rule sits: h11's BLOCK is on e3, h15's on e4.
-7. Arcs under the hosts. One arc per flow, from sender to receiver. They show the goodput measured at the receiver. Red dotted arcs are flood flows.
-8. Legend. Moving dots show a path from a REROUTE or REPATH event. A link percentage is the load an app event reported. Replay cannot colour every link over time, because the runs never logged link load each second. The page says this.
-9. Play and pause.
-10. Scrubber. Drag to jump to any second of the 40-second phase.
-11. Clock. Seconds since the phase started.
-12. Speed. 1x, 2x, 4x or 8x.
-13. Map phase. "app off" draws the run without our app, "app on" with it. Same traffic in both.
-14. Host panel. Click any host on the map. It shows the host's rate against its own threshold (Mbit/s and pkt/s), its TVC count, the model's attack probability P, any meter, its average packet size, the top 3 clues the model used, and a small graph of its rate.
-15. App off graph: goodput of every flow over time, with ONOS alone. Read it with the close-up below.
-16. App on graph: the same traffic with our app.
-17. Recorded run picker. Choose the set (`final`, `final_old` for the old algorithms, `k6` for the big fat-tree), the repeat (rep1 to rep3) and the test case.
-18. Why it reacted. One chip per host the app looked at. "spared" means the model said normal, red means BLOCK. Click a chip to see its chain: h15 floods h25, rate crosses its adaptive threshold, TVC reaches 3, model scores P = 1.00, BLOCK at e4, flood at h25 falls. The times on the right (+3.1 s and so on) are the gaps between steps.
-19. Decisions so far. Every line of `events.csv` up to the playhead, newest first, coloured by job.
+Left: the steps in viva order. Right: what the selected step does, the exact commands it runs, a Run button and its output, live, like a terminal. Steps that would clash say why (for example, Mininet Studio cannot start while a network is up, because it cleans Open vSwitch). A step whose result is already running (ONOS started earlier) shows "already up".
 
-### Reading a goodput graph (close-up of the App on graph above)
+1. Check the machine. 2. Start ONOS, then open the ONOS GUI (onos / rocks). 3. Start the small k=2 fat-tree: 1 core, 2 aggregation, 2 edge switches, 8 hosts, to show the moving parts. 4. Optional: look at the topology in MiniEdit (Mininet's own GUI, opened with the fat-tree drawn) or in Mininet Studio. 5. Stop the k=2 network and start the k=4 one. 6. Stop it at the end.
 
-![Goodput chart](guide_img/dash_chart.png)
+### Network: the live fat-tree
 
-1. Which phase this is: app on or app off, and which run folder.
-2. Summary numbers for the phase: steady goodput, loss, Jain fairness and ping RTT. Second line: flood reaching the victim, detection time, flooders stopped.
-3. Up the side: goodput in Mbit/s, measured at the receiver by iperf every second.
-4. Along the bottom: seconds since the phase started.
-5. The two legit clients h17 and h18 (white and light blue, about 2 Mbit/s each). Flat lines mean the flood did not hurt them.
-6. The 30 Mbit/s bulk user h21. It is above the top of the chart, so its line sits at the top edge ("off the scale" in the legend). It is the false-positive trap, and it is never blocked.
-7. Dashed line: the moment the flood starts.
-8. BLOCK markers and the two red flood lines. Each flood line drops to 0 right after its BLOCK, because the flood no longer reaches h25.
-9. The white vertical line is the playhead. It moves as the replay plays.
-10. Legend: one colour per flow. "legit" are normal users, "flood" are attackers.
-11. Grey band: the first 15 s of settle time. The steady numbers in (2) leave it out, because traffic is still ramping up.
+![Network tab during TC4](guide_img/dash_network.png)
 
-Compare 15 and 16 in the Replay view. With the app off, the red flood lines stay up for the whole phase, about 6 Mbit/s of junk reaching the victim. With the app on, they fall to 0 about 7 s after the flood starts.
+The map is the network as ONOS and our app see it. Links turn blue when they carry traffic, amber above 50 % and red above 80 % of capacity. Moving dashes are the real paths read from the rules in ONOS. A red BLOCKED tag means the app installed a drop rule for that host, an amber CAP tag means an OpenFlow meter limits it. "Focus on the test" zooms into the switches and hosts the running test uses and fades the rest. Click a host for its rate, packet rate, flood probability and the reason for any action.
 
-### Live view (`./start.sh demo`)
+The tray on the right:
 
-This picture was made with a test state file, so the page could be drawn on battery. On a real run the same parts fill with live data every 2 seconds.
+- **Controller app**: off means ONOS's own forwarding only (the "before" case), on means our app acts every 2 s. Turning it off removes all its rules.
+- **Run a test case**: runs exactly the flows, start times, ping and link failure that the experiments used, with a progress bar.
+- **Send a file**: pick sender, receiver, size and start time. It is a real TCP transfer of that many bytes. The list shows when it finished and how long it took, the number congestion hurts.
+- **Start a flood**: one or two attackers, a victim and a rate. Watch the app block them in about 6 s.
+- **Break a link**: take any fabric link down or up.
 
-![Live view](guide_img/dash_live.png)
+Below the map: goodput of every flow at its receiver, and every decision of the app in plain words, newest first.
 
-1. LIVE (green). The app's `state.json` is fresh. The top right corner says how old it is and whether the demo driver is on.
-2. Live headline numbers: normal users' goodput at the victim, flood reaching it, the hottest link, hosts blocked, quarantined or metered, and flows moved by rerouting.
-3. Link colours, read from ONOS port counters. Orange to red means busy, and the label gives the load in percent. A link marked "× down" has failed.
-4. Moving dots run along the real path of each flow, read from the rules installed in the switches. Teal dots mean the flow was moved by rerouting.
-5. Blocked host (red), as in Replay.
-6. Arcs under the hosts: goodput at each receiver.
-7. Action list. Scenarios, DDoS flood, Greedy user, Elephant flows, Normal users, VoIP-like host, Ping probe, Link failure. Each one opens a small form (sender, receiver, rate, packet size, length).
-8. One-click scenarios. TC4 flood, TC1 congestion, TC2 greedy host, TC11 hard floods, TC8 link failure. Each starts the same traffic as that test case on the live network.
-9. Running traffic. Every flow now running with its current goodput. The × stops one flow.
-10. Stop all traffic stops every flow. Reset network stops every flow and brings every failed link back up.
-11. Host panel. Click a host for its numbers, plus three override buttons: Trust (the app stops scoring it and lifts any block), Untrust, and Unblock. Each press shows up as an OVERRIDE event.
-12. Goodput at the receivers over the last 2 minutes, with app decisions marked on it (BLOCK, REROUTE).
-13. Probe round-trip time. Start a Ping probe, or the TC4 scenario, to see how fast the victim answers.
-14. Why it reacted. The live chain for the selected host or flow. In the picture: 1 flow crosses the core, link c2-a7 hits 100 %, REROUTE h1>h25 onto a path whose busiest link peaks at 55 %.
-15. Decisions: `events.csv`, newest first.
+### Test cases: what each test sends
 
-Every button is checked by the server before anything runs. The host must exist, the action must be known, a flood is capped at 8 Mbit/s and a greedy host at 50, with at most 24 flows. A refused command shows a red message.
+![Test cases tab](guide_img/dash_cases.png)
 
-A good live demo, in order:
+Each of the 13 tests: what we send, what should happen, a map preview of the flows, the flow table and the exact commands typed into the Mininet hosts (taken from `network/traffic.py`, the same code the experiments use). "Run it live" runs it on the k=4 network and jumps to the Network tab, zoomed in. "Watch the recorded run" opens Compare.
 
-1. `./start.sh demo` on mains power. Wait about 30 s until the map fills in.
-2. Scenarios, then TC1 congestion. Watch a link turn red, then a REROUTE and teal dots on the new path.
-3. Stop all traffic. Then Scenarios, then TC4 flood. After about 7 s h11 and h15 turn red, BLOCK appears, and the flood line falls.
-4. Click h15, then Unblock. An OVERRIDE event appears. The app blocks it again a few rounds later if it keeps flooding.
-5. Link failure on e1-a2. The link shows "× down" and REPATH appears.
-6. Ctrl-C in the terminal stops everything and cleans up.
+### Compare: without and with our app
 
-### Results view
+![Compare tab, TC4 at 20 s](guide_img/dash_compare.png)
 
-![Results view](guide_img/dash_results.png)
+The recorded run of one test, twice, on one clock: left ONOS alone, right ONOS with our app. Same traffic, same seed. Play it or drag the slider. Both maps show host status at that second (blocked hosts turn red), both charts show goodput with the moments that matter marked (flood starts, BLOCK, link fails). The numbers on top are the recorded ones for that run, green where the app did better and red where it did worse. Under it: the app's decisions up to the play head, and the same test over all 3 repeats.
 
-1. Weak spots. Every result where the app, the new algorithms or the bigger network did worse, every change smaller than the spread between the 3 repeats, and every attack type the detector missed in the outside check. A rule picks them, not a person.
-2. The test cases. Click one for its app off vs app on charts with ± error bars.
-3. Why the row is listed. Here: TC8's goodput change is smaller than the spread of the repeats, so it is not a real gain.
-4. The metric.
-5. The values. Mean ± standard deviation for app off and app on (or k = 4 and k = 6).
+### Results: every table
+
+![Results tab](guide_img/dash_results.png)
+
+Every table of `results/RESULTS.md`, with the weak spots found by rule on top (TC8's longer outage, the attack families the detector missed in the CICDDoS2019 check).
 
 ## 20. The folder after cleanup
 
 ```
 task2/
   README.md                start here: rubric map, how to run, every file
-  start.sh                 menu: check, setup, test, replay, demo, run, results
+  start.sh                 opens the dashboard; also check, setup, onos, test, run, results
   run.sh                   runs any script by name (./run.sh experiment, ./run.sh budget ...)
   controller/              the SDN app: app.py logic.py detect.py onos_client.py config.py
   network/                 fat-tree and traffic: fattree.py traffic.py syncount.py bringup.py
                            experiment.py collect.py budget.py
   analysis/                logs to numbers: measure.py analyse.py report_tables.py train.py cic2019.py
-  dashboard/               dashboard.py dashboard.html app.js fonts/, live demo demo.py demo_cmds.py
-  tools/                   package.sh make_pdf.py Dockerfile.mininet, overnight pipeline, CIC fetch
+  dashboard/               dashboard.py steps.py testcases.py, page dashboard.html app.css app.js js/ fonts/,
+                           live network driver demo.py demo_cmds.py
+  tools/                   package.sh make_pdf.py Dockerfile.mininet miniedit.py miniedit_open.py, overnight pipeline, CIC fetch
   configs/                 onos-netcfg.json (ONOS GUI layout), k6.json, k8.json
   models/                  xgb.json (the detector), report.md, metrics.json, CIC checks
-  tests/                   test_logic test_algorithms test_dashboard test_hping (138 tests)
+  tests/                   test_logic test_algorithms test_dashboard test_hping (143 tests)
   docs/                    this file, HOW_TO_RUN, guide_img/, progress/
   docs/history/            PLAN, TEAM_GUIDE, REQUIREMENTS_CHECK (older, kept for the record)
   slides/                  Task2_Slides.tex and .pdf, build_task2.sh, fig_task2/

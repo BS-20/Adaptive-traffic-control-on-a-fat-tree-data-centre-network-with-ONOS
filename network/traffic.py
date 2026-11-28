@@ -191,7 +191,7 @@ def hping_interval_us(mbps, mode="udp"):
 def server_cmd(f, log):
     if f.get("proto") == "hping":       # no server: count the SYNs that reach the victim, iperf log format
         return f"python3 network/syncount.py {f.get('mode', 'syn')} {log} {f.get('count_s', 120):g} &"
-    if f.get("proto") == "tcp":
+    if f.get("proto") in ("tcp", "bytes"):
         return f"iperf -s -p {f['port']} -i 1 -f m > {log} 2>&1 &"
     return f"iperf -s -u -p {f['port']} -i 1 -f m > {log} 2>&1 &"
 
@@ -206,6 +206,8 @@ def client_cmd(f, dst_ip, duration):
                f" > /dev/null 2>&1")
     elif f.get("proto") == "tcp":
         cmd = f"iperf -c {dst_ip} -p {f['port']} -b {f['rate']:g}M -t {t} > /dev/null 2>&1"
+    elif f.get("proto") == "bytes":            # a sized file transfer: TCP, exactly size_mb MBytes
+        cmd = f"iperf -c {dst_ip} -p {f['port']} -n {f['size_mb']:g}M -f m > {f['clog']} 2>&1"
     else:
         cmd = f"iperf -c {dst_ip} -u -p {f['port']} -b {f['rate']:g}M -l {f['pkt']} -t {t} > /dev/null 2>&1"
     if f["offset"] > 0:
