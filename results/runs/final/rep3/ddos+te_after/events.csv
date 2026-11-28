@@ -1,30 +1,22 @@
 time,feature,event,subject,detail
-1795571917.61,app,START,"ddos,te","poll 2 s, police adaptive, detect xgboost models/xgb.json"
-1795571929.63,te,REROUTE,h9>h27,c2-a7 at 83%: e3-a3-c2-a7-e7 -> e3-a3-c1-a7-e7 (max 51%)
-1795571931.63,ddos,NORMAL,h9,"P=0.00 (over_s=6, growth=3.996, n_dst=1)"
-1795571931.63,ddos,NORMAL,h10,"P=0.00 (over_s=6, growth=3.994, n_dst=1)"
-1795571931.63,ddos,NORMAL,h21,"P=0.00 (pps=2663.8, over_s=6, growth=32.22)"
-1795571933.63,ddos,NORMAL,h1,"P=0.00 (over_s=6, fan_in=3, growth=4.314)"
-1795571933.63,ddos,NORMAL,h2,"P=0.00 (over_s=6, growth=4.314, n_dst=1)"
-1795571933.63,ddos,NORMAL,h3,"P=0.00 (over_s=6, growth=4.314, n_dst=1)"
-1795571933.63,ddos,NORMAL,h4,"P=0.00 (over_s=6, growth=4.314, n_dst=1)"
-1795571933.63,ddos,NORMAL,h17,"P=0.00 (over_s=6, fan_in=3, growth=2.157)"
-1795571933.63,ddos,NORMAL,h18,"P=0.00 (over_s=6, fan_in=3, growth=2.157)"
-1795571933.63,te,REROUTE,h10>h31,c3-a8 at 86%: e3-a4-c3-a8-e8 -> e3-a4-c4-a8-e8 (max 43%)
-1795571935.63,te,REROUTE,h17>h25,c3-a8 at 86%: e5-a6-c3-a8-e7 -> e5-a6-c4-a8-e7 (max 43%)
-1795571941.64,ddos,BLOCK,h11,"P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e3 port 5, hold 10 s"
-1795571941.64,ddos,BLOCK,h15,"P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e4 port 5, hold 10 s"
-1795571941.64,te,REROUTE,h1>h25,a7-e7 at 98%: e1-a2-c4-a8-e7 -> e1-a2-c3-a8-e7 (max 72%)
-1795571943.63,te,REROUTE,h4>h30,c4-a8 at 96%: e1-a2-c4-a8-e8 -> e1-a1-c2-a7-e8 (max 73%)
-1795571945.63,te,REROUTE,h3>h29,c4-a8 at 100%: e1-a2-c4-a8-e8 -> e1-a1-c2-a7-e8 (max 59%)
-1795571947.63,te,REROUTE,h18>h25,a8-e7 at 93%: e5-a6-c3-a8-e7 -> e5-a5-c2-a7-e7 (max 75%)
-1795571949.63,te,LINK_LOST,c4-a8,"LLDP lost but port up: congestion, not a failure"
-1795571949.64,te,LINK_LOST,e1-a2,"LLDP lost but port up: congestion, not a failure"
-1795571949.64,te,REROUTE,h2>h26,a8-e7 at 95%: e1-a1-c2-a5-c1-a7-e7 -> e1-a1-c1-a7-e7 (max 54%)
-1795571957.63,te,LINK_LOST,e1-a1,"LLDP lost but port up: congestion, not a failure"
-1795571979.64,te,RESTORE,h9>h27,flow ended
-1795571979.65,te,RESTORE,h1>h25,flow ended
-1795571979.66,te,RESTORE,h18>h25,flow ended
-1795571979.67,te,RESTORE,h2>h26,flow ended
-1795571981.63,te,RESTORE,h10>h31,flow ended
-1795571981.64,te,RESTORE,h17>h25,flow ended
+1795868207.19,app,START,"ddos,te","poll 2 s, police adaptive, detect xgboost models/xgb.json"
+1795868219.22,te,REROUTE,h10>h31,c2-a7 at 83%: e3-a3-c2-a7-e8 -> e3-a4-c4-a8-e8 (max 70%)
+1795868221.22,ddos,NORMAL,h9,"P=0.00 (over_s=6, growth=4.036, n_dst=1)"
+1795868221.22,ddos,NORMAL,h10,"P=0.00 (over_s=6, growth=4.036, n_dst=1)"
+1795868221.22,ddos,NORMAL,h21,"P=0.00 (pps=2674.8, over_s=6, growth=32.353)"
+1795868221.22,te,REROUTE,h17>h25,a8-e7 at 100%: e5-a6-c4-a8-e7 -> e5-a5-c1-a7-e7 (max 66%)
+1795868221.22,te,REROUTE,h1>h25,a2-c3 at 86%: e1-a2-c3-a8-e7 -> e1-a2-c4-a8-e7 (max 77%)
+1795868223.22,ddos,NORMAL,h1,"P=0.00 (over_s=6, fan_in=3, growth=4.314)"
+1795868223.22,ddos,NORMAL,h2,"P=0.00 (over_s=6, growth=4.314, n_dst=1)"
+1795868223.22,ddos,NORMAL,h3,"P=0.00 (over_s=6, growth=4.314, n_dst=1)"
+1795868223.22,ddos,NORMAL,h4,"P=0.00 (over_s=6, growth=4.314, n_dst=1)"
+1795868223.22,ddos,NORMAL,h17,"P=0.00 (over_s=6, fan_in=3, growth=2.157)"
+1795868223.22,ddos,NORMAL,h18,"P=0.00 (over_s=6, fan_in=3, growth=2.157)"
+1795868223.22,te,REROUTE,h18>h25,a8-e7 at 100%: e5-a6-c4-a8-e7 -> e5-a5-c1-a7-e7 (max 71%)
+1795868231.22,ddos,BLOCK,h19,"P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e5 port 5, hold 10 s"
+1795868231.23,ddos,BLOCK,h20,"P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e5 port 6, hold 10 s"
+1795868269.23,te,RESTORE,h10>h31,flow ended
+1795868269.24,te,RESTORE,h17>h25,flow ended
+1795868269.25,te,RESTORE,h1>h25,flow ended
+1795868269.26,te,RESTORE,h18>h25,flow ended
+1795868273.23,ddos,UNBLOCK,h19,below 0.5 x threshold for 10 s

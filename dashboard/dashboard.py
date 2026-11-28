@@ -18,7 +18,7 @@ POSTs need the X-DCN header and a localhost Host, so another web page cannot dri
 
 A state.json older than STALE_S seconds is shown as stale, never as live.
 """
-import argparse, csv, glob, json, os, re, threading, time
+import argparse, csv, glob, json, os, re, signal, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
@@ -412,10 +412,19 @@ def seen_state(step, state, f):
     return dict(state, status="done", rc=0, note="already up") if up else state
 
 
-def handler(root, sets, local=True):
+def running_k(root):
+    """k of the network that is up now, or None."""
+    if not steps.container_running("dcn-demo"):
+        return None
+    _, demo_dir = live_dirs(root)
+    demo = read_json(os.path.join(demo_dir, "demo.json")) if demo_dir else None
+    return (demo or {}).get("cfg", {}).get("k")
+
+
+def handler(root, sets, local=True, jobs=None):
     counter = {"n": 0}
     lock = threading.Lock()
-    jobs = steps.Jobs()
+    jobs = jobs or steps.Jobs()
     cases = testcases.catalogue()
 
     class H(BaseHTTPRequestHandler):
@@ -468,8 +477,8 @@ def handler(root, sets, local=True):
                     demo = read_json(os.path.join(demo_dir, "demo.json")) if demo_dir and f["network"] else None
                     f["k"] = (demo or {}).get("cfg", {}).get("k")
                     return self.js(200, {"facts": f, "local": local, "steps": [
-                        dict({k: v for k, v in st.items() if k != "argv"}, state=seen_state(st, jobs.state(st["id"]), f),
-                             blocked=steps.refuse(st, f)) for st in steps.STEPS]})
+                        dict({k: v for k, v in steps.with_k(st, f["k"]).items() if k != "argv"},
+                             state=seen_state(st, jobs.state(st["id"]), f), blocked=steps.refuse(st, f)) for st in steps.STEPS]})
                 if u.path == "/api/steps/log":
                     text, off = jobs.text(q.get("id", ""), int(q.get("since", 0) or 0))
                     return self.js(200, {"text": text, "offset": off, "state": jobs.state(q.get("id", ""))})
@@ -488,7 +497,7 @@ def handler(root, sets, local=True):
                 body = f.read()
             self.send_response(200)
             self.send_header("Content-Type", STATIC_TYPES[ext])
-            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Cache-Control", "no-store")
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
@@ -515,7 +524,7 @@ def handler(root, sets, local=True):
                     if not local:
                         return self.js(403, {"error": "setup steps run only when the dashboard listens on 127.0.0.1"})
                     sid = str(cmd.get("id", ""))
-                    st = jobs.start(sid) if u.path.endswith("run") else jobs.stop(sid)
+                    st = jobs.start(sid, running_k(root)) if u.path.endswith("run") else jobs.stop(sid)
                     return self.js(200, {"ok": True, "id": sid, "state": st})
                 if u.path in ("/cmd", "/api/override"):
                     return self.override(cmd)
@@ -559,15 +568,26 @@ def main():
     ap.add_argument("--port", type=int, default=8080)   # 8000 is Mininet Studio
     ap.add_argument("--replay-sets", default=",".join(REPLAY_SETS),
                     help="run folders under results/runs offered in Replay")
+    ap.add_argument("--cleanup", action="store_true",
+                    help="on Ctrl-C also stop the network, Mininet Studio and ONOS (./start.sh dashboard sets it)")
     a = ap.parse_args()
     root = os.path.abspath(a.dir)
     sets = tuple(s for s in a.replay_sets.split(",") if s and re.match(r"^[\w.+-]+$", s))
     print(f"dashboard on http://{a.host}:{a.port}  (live state from {root}, replay from {', '.join(sets)})", flush=True)
+    local = a.host in ("127.0.0.1", "localhost")
+    jobs = steps.Jobs()
+    signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(KeyboardInterrupt))
     try:
-        local = a.host in ("127.0.0.1", "localhost")
-        ThreadingHTTPServer((a.host, a.port), handler(root, sets, local)).serve_forever()
+        ThreadingHTTPServer((a.host, a.port), handler(root, sets, local, jobs)).serve_forever()
     except KeyboardInterrupt:
-        print("dashboard stopped", flush=True)
+        pass
+    if a.cleanup and local:
+        print("\nclosing: stopping everything the Setup tab starts (Ctrl-C again skips this)", flush=True)
+        try:
+            steps.shutdown(jobs, lambda m: print(m, flush=True))
+        except KeyboardInterrupt:
+            print("  cleanup skipped", flush=True)
+    print("dashboard stopped", flush=True)
 
 
 if __name__ == "__main__":

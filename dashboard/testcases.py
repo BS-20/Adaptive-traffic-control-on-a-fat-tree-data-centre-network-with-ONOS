@@ -13,7 +13,8 @@ CASES = [
     ("TC3", "te+police", "Congestion + greedy host", "Traffic engineering + bandwidth control",
      "TC1 and TC2 at the same time.", "Both fixes work together without undoing each other."),
     ("TC4", "ddos", "DDoS: two-host flood", "DDoS detection and mitigation",
-     "h11 and h15 flood server h25 with small packets from 10 s. h17 and h18 are real clients of h25. "
+     "h19 and h20 flood server h25 with small packets from 10 s. h17 and h18 are real clients of h25 on the "
+     "same edge switch (e5), so the flood squeezes them on their shared 10 Mbit/s path. "
      "h21 moves a big file at high rate as a trap for false positives.",
      "The XGBoost detector flags both flooders in about 6 s and a drop rule blocks them at their edge switch. "
      "h21 is left alone."),

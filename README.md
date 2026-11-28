@@ -48,9 +48,10 @@ From `results/RESULTS.md`, k=4, 3 repeats each.
 |---|---|---|---|
 | TC1 congestion | Ping RTT (ms) | 667.4 ± 92.0 | 338.1 ± 47.2 |
 | TC2 greedy host | Jain fairness index | 0.424 ± 0.018 | 0.933 ± 0.057 |
-| TC4 DDoS | Flood reaching victim (Mbit/s) | 6.04 | 0.32 ± 0.24 |
-| TC7 everything at once | Jain fairness index | 0.485 ± 0.034 | 0.933 ± 0.037 |
-| TC7 everything at once | Flood reaching victim (Mbit/s) | 2.47 ± 0.41 | 0.13 ± 0.10 |
+| TC4 DDoS | Loss of the real clients (%) | 46.52 ± 3.85 | 4.07 ± 0.21 |
+| TC4 DDoS | Flood reaching victim (Mbit/s) | 4.66 ± 0.09 | 0.36 ± 0.01 |
+| TC7 everything at once | Jain fairness index | 0.597 ± 0.052 | 0.949 ± 0.044 |
+| TC7 everything at once | Flood reaching victim (Mbit/s) | 2.78 ± 0.18 | 0.09 ± 0.08 |
 | TC8 link failure | Outage (s) | 0.33 ± 0.58 | 1.67 ± 1.53 |
 | TC11 hard flood + VoIP host | VoIP goodput (Mbit/s), old vs new algorithms | 0.00 | 3.15 |
 | TC13 hping3 flood (1 run) | Flood reaching victim (Mbit/s) | 5.58 | 0.00 |

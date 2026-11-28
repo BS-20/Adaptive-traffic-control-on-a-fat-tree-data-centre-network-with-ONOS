@@ -119,10 +119,10 @@ dashboard() {
   if curl -s -o /dev/null "$url/api/runs"; then
     echo "dashboard already running: $url"; xdg-open "$url" >/dev/null 2>&1 || true; return 0
   fi
-  echo "dashboard: $url   (Ctrl-C here stops it; a running network keeps going until you stop it)"
+  echo "dashboard: $url   (Ctrl-C here stops it, and stops the network and ONOS too)"
   ( for _ in $(seq 40); do curl -s -o /dev/null "$url/" && break; sleep 0.25; done
     xdg-open "$url" >/dev/null 2>&1 || true ) &
-  exec ./run.sh dashboard --dir results/runs/demo_live --port "$port" "$@"
+  exec ./run.sh dashboard --dir results/runs/demo_live --port "$port" --cleanup "$@"
 }
 
 need_net() {

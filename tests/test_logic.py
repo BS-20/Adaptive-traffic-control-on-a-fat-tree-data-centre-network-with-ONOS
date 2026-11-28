@@ -337,11 +337,11 @@ class Scenarios(unittest.TestCase):
     def test_ddos_roles_offsets_and_packet_sizes(self):
         flows, ping = self.plan("ddos")
         roles = {f["src"]: f["role"] for f in flows}
-        self.assertEqual(roles, {"h17": "legit", "h18": "legit", "h21": "bulk", "h11": "flood", "h15": "flood"})
+        self.assertEqual(roles, {"h17": "legit", "h18": "legit", "h21": "bulk", "h19": "flood", "h20": "flood"})
         flood = [f for f in flows if f["role"] == "flood"]
         self.assertTrue(all(f["pkt"] == 64 and f["offset"] == 10 and f["dst"] == "h25" for f in flood))
         self.assertTrue(all(f["pkt"] == 1470 and f["offset"] == 0 for f in flows if f["role"] != "flood"))
-        self.assertEqual(ping, ("h19", "h25"))
+        self.assertEqual(ping, ("h24", "h25"))
 
     def test_matrix_has_seven_cases_in_demo_order(self):
         c = dict(config.defaults(), scenario="matrix")
@@ -367,7 +367,7 @@ class Scenarios(unittest.TestCase):
 
     def test_combo_probe_choice(self):
         self.assertEqual(self.plan("te+police")[1], ("h8", "h32"))
-        self.assertEqual(self.plan("ddos+te+police")[1], ("h19", "h25"))
+        self.assertEqual(self.plan("ddos+te+police")[1], ("h24", "h25"))
 
     def test_combo_sender_clash_rejected(self):
         with self.assertRaises(SystemExit):

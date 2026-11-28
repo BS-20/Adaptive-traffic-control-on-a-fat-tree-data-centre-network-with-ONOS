@@ -149,7 +149,8 @@ export function createMap(container, topo, { onHost, compact = false, showCtrl =
       }
       gPaths.replaceChildren(...paths.map(p => {
         const d = pathD(p.nodes);
-        return d ? svg("path", { class: "path" + (p.anim ? " anim" : ""), d, stroke: p.color, "stroke-width": p.width || 3 },
+        return d ? svg("path", { class: "path" + (p.anim ? " anim" : ""), d, stroke: p.color,   // style: CSS .path would override attributes
+                                 style: `stroke-width:${p.width || 3}px` + (p.dash ? `;stroke-dasharray:${p.dash}` : "") + (p.opacity != null ? `;opacity:${p.opacity}` : "") },
                        svg("title", {}, p.title || p.nodes.join(" > "))) : null;
       }).filter(Boolean));
       gArcs.replaceChildren(...arcs.map(a => {

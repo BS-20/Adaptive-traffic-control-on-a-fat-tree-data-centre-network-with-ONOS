@@ -1,30 +1,35 @@
 time,feature,event,subject,detail
-1795572052.79,app,START,"ddos,police","poll 2 s, police adaptive, detect xgboost models/xgb.json"
-1795572064.82,ddos,NORMAL,h5,"P=0.00 (pps=1892.8, over_s=6, growth=22.896)"
-1795572064.82,ddos,NORMAL,h21,"P=0.00 (pps=2142.3, over_s=6, growth=25.914)"
-1795572064.82,police,NO_METER,h5,"22.9 Mbit/s, busiest link a1-c2 at 78%"
-1795572064.82,police,NO_METER,h21,"25.9 Mbit/s, busiest link - at 0%"
-1795572066.81,ddos,NORMAL,h6,"P=0.00 (over_s=6, growth=3.236, n_dst=1)"
-1795572066.81,ddos,NORMAL,h7,"P=0.00 (over_s=6, growth=3.236, n_dst=1)"
-1795572066.81,police,NO_METER,h6,"3.2 Mbit/s, within its fair share 3.2 of a1-c2"
-1795572066.81,police,NO_METER,h7,"3.2 Mbit/s, busiest link a2-c4 at 32%"
-1795572068.8,ddos,NORMAL,h17,"P=0.00 (over_s=6, growth=2.157, dst_share=0.4998)"
-1795572068.8,ddos,NORMAL,h18,"P=0.00 (over_s=6, growth=2.157, dst_share=0.5002)"
-1795572068.8,police,NO_METER,h17,"2.2 Mbit/s, busiest link c3-a8 at 43%"
-1795572068.8,police,NO_METER,h18,"2.2 Mbit/s, busiest link c3-a8 at 43%"
-1795572070.81,police,METER,h5,"25.9 Mbit/s, a5-c1 at 100%, fair share 5.2, meter 12.9 Mbit/s"
-1795572074.81,ddos,BLOCK,h11,"P=1.00 (avg_bytes=106, over_s=6, growth=5.077) at e3 port 5, hold 10 s"
-1795572074.82,ddos,BLOCK,h15,"P=1.00 (avg_bytes=106, over_s=6, growth=5.229) at e4 port 5, hold 10 s"
-1795572076.8,police,DECREASE,h5,a2-c4 at 92%: 13.9 -> 7.0 Mbit/s (share 2.7)
-1795572078.8,police,DECREASE,h5,a8-e7 at 100%: 7.0 -> 3.5 Mbit/s (share 2.0)
-1795572080.81,police,METER,h6,"3.2 Mbit/s, a2-c4 at 100%, fair share 2.7, meter 2.7 Mbit/s"
-1795572080.81,police,METER,h7,"3.2 Mbit/s, a2-c4 at 100%, fair share 2.7, meter 2.7 Mbit/s"
-1795572080.81,police,DECREASE,h5,a2-c4 at 100%: 3.5 -> 2.7 Mbit/s (share 2.7)
-1795572088.8,police,DECREASE,h5,a1-c2 at 86%: 3.7 -> 2.7 Mbit/s (share 2.7)
-1795572088.81,police,DECREASE,h6,a1-c2 at 86%: 3.7 -> 2.7 Mbit/s (share 2.7)
-1795572088.82,police,DECREASE,h7,a1-c2 at 86%: 3.7 -> 2.7 Mbit/s (share 2.7)
-1795572112.81,police,RELEASE,h6,meter above demand 0.0 Mbit/s for 10 s
-1795572112.81,police,RELEASE,h7,meter above demand 0.0 Mbit/s for 10 s
-1795572116.81,ddos,UNBLOCK,h11,below 0.5 x threshold for 10 s
-1795572116.81,ddos,UNBLOCK,h15,below 0.5 x threshold for 10 s
-1795572116.81,police,RELEASE,h5,meter above demand 0.0 Mbit/s for 10 s
+1795868342.61,app,START,"ddos,police","poll 2 s, police adaptive, detect xgboost models/xgb.json"
+1795868354.64,ddos,NORMAL,h21,"P=0.00 (pps=2067.8, over_s=6, growth=25.013)"
+1795868354.64,police,NO_METER,h21,"25.0 Mbit/s, busiest link - at 0%"
+1795868356.63,ddos,NORMAL,h5,"P=0.00 (pps=2675.3, over_s=6, growth=32.359)"
+1795868356.63,ddos,NORMAL,h6,"P=0.00 (over_s=6, growth=3.236, n_dst=1)"
+1795868356.63,ddos,NORMAL,h7,"P=0.00 (over_s=6, growth=3.236, n_dst=1)"
+1795868356.64,police,METER,h5,"32.4 Mbit/s, e2-a2 at 100%, fair share 2.7, meter 16.2 Mbit/s"
+1795868356.65,police,METER,h6,"3.2 Mbit/s, e2-a2 at 100%, fair share 2.7, meter 2.7 Mbit/s"
+1795868356.65,police,METER,h7,"3.2 Mbit/s, e2-a2 at 100%, fair share 2.7, meter 2.7 Mbit/s"
+1795868358.63,ddos,NORMAL,h17,"P=0.00 (over_s=6, growth=2.157, dst_share=0.5)"
+1795868358.63,ddos,NORMAL,h18,"P=0.00 (over_s=6, growth=2.157, dst_share=0.5)"
+1795868358.63,police,NO_METER,h17,"2.2 Mbit/s, within its fair share 2.0 of a8-e7"
+1795868358.63,police,NO_METER,h18,"2.2 Mbit/s, within its fair share 2.0 of a8-e7"
+1795868358.63,police,DECREASE,h5,a8-e7 at 100%: 16.2 -> 8.1 Mbit/s (share 2.0)
+1795868358.65,police,DECREASE,h6,a8-e7 at 100%: 2.7 -> 2.0 Mbit/s (share 2.0)
+1795868364.64,ddos,BLOCK,h19,"P=1.00 (avg_bytes=106, over_s=6, growth=5.195) at e5 port 5, hold 10 s"
+1795868364.65,ddos,BLOCK,h20,"P=1.00 (avg_bytes=106, over_s=6, growth=5.195) at e5 port 6, hold 10 s"
+1795868364.65,police,DECREASE,h5,a1-c2 at 82%: 9.1 -> 4.5 Mbit/s (share 2.7)
+1795868364.66,police,DECREASE,h6,a1-c2 at 82%: 3.0 -> 2.7 Mbit/s (share 2.7)
+1795868364.67,police,DECREASE,h7,a1-c2 at 82%: 3.7 -> 2.7 Mbit/s (share 2.7)
+1795868366.64,police,DECREASE,h5,a1-c2 at 100%: 4.5 -> 2.7 Mbit/s (share 2.7)
+1795868374.64,police,DECREASE,h5,a2-c3 at 100%: 4.2 -> 2.7 Mbit/s (share 2.7)
+1795868374.65,police,DECREASE,h6,a2-c3 at 100%: 3.7 -> 2.7 Mbit/s (share 2.7)
+1795868374.66,police,DECREASE,h7,a2-c3 at 100%: 3.7 -> 2.7 Mbit/s (share 2.7)
+1795868382.65,police,DECREASE,h5,a1-c2 at 82%: 3.7 -> 2.7 Mbit/s (share 2.7)
+1795868382.66,police,DECREASE,h6,a1-c2 at 82%: 3.7 -> 2.7 Mbit/s (share 2.7)
+1795868382.67,police,DECREASE,h7,a1-c2 at 82%: 3.7 -> 2.7 Mbit/s (share 2.7)
+1795868388.64,police,DECREASE,h5,a7-e7 at 100%: 2.7 -> 2.0 Mbit/s (share 2.0)
+1795868388.65,police,DECREASE,h6,a7-e7 at 100%: 2.7 -> 2.0 Mbit/s (share 2.0)
+1795868402.65,police,RELEASE,h6,meter above demand 0.0 Mbit/s for 10 s
+1795868402.65,police,RELEASE,h7,meter above demand 0.0 Mbit/s for 10 s
+1795868406.65,ddos,UNBLOCK,h19,below 0.5 x threshold for 10 s
+1795868406.66,ddos,UNBLOCK,h20,below 0.5 x threshold for 10 s
+1795868406.66,police,RELEASE,h5,meter above demand 0.0 Mbit/s for 10 s

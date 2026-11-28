@@ -7,7 +7,7 @@
   "police_ping": "h19:h90",
   "ddos_legit": "h25:h85@2,h26:h85@2",
   "ddos_bulk": "h37:h38@30",
-  "ddos_flooders": "h49:h85,h52:h85",
+  "ddos_flooders": "h27:h85,h49:h85",
   "ddos_ping": "h28:h85",
   "discovery_wait": 40
 }

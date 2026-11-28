@@ -79,7 +79,12 @@ function applyFocus(store) {
   if (!map) return;
   const sc = store.live?.demo?.scenario;
   const c = sc && store.cases.find(x => x.key === sc.key);
-  map.focus(focusOn && (store.focus || (c && sc.status === "running" ? c.focus : null)) || null);
+  let nodes = store.focus || (c && sc.status === "running" ? c.focus : null);
+  if (!nodes && store.focusFlows) {            // a file or flood sent from this page: its hosts + the route ONOS uses
+    const paths = store.live?.demo?.paths || {};
+    nodes = store.focusFlows.flatMap(([a, b]) => [a, b, ...(paths[`${a}>${b}`]?.path || [])]);
+  }
+  map.focus(focusOn && nodes || null);
 }
 
 export function update(store, why) {
@@ -105,7 +110,10 @@ export function update(store, why) {
   // map
   const hosts = {};
   const touch = (hh, cls) => ((hosts[hh] ||= { cls: [] }).cls.push(cls));
+  const blockedSet = new Set(Object.entries(st.hosts || {}).filter(([, i]) => i.status === "blocked").map(([n]) => n));
+  const cut = f => f.role === "flood" && blockedSet.has(f.src);     // flood from a blocked host: dropped at its edge switch
   for (const f of active) {
+    if (cut(f)) continue;                                             // no red ring on it, and its victim is not marked for it
     touch(f.src, f.role === "flood" ? "flood" : "active");
     touch(f.dst, f.role === "flood" ? "victim" : "active");
   }
@@ -119,6 +127,11 @@ export function update(store, why) {
   for (const f of active) {
     const p = demo.paths?.[`${f.src}>${f.dst}`];
     const color = ROLE_COLOR[f.kind] || ROLE_COLOR[f.role] || "#2b5cad";
+    if (cut(f)) {                                                      // grey stub to the edge switch, where the drop rule is
+      if (p?.path?.length) paths.push({ nodes: [f.src, p.path[0]], color: "#9e9e9e", dash: "3 4", width: 2,
+                                        title: `${f.src} is blocked: its packets are dropped at ${p.path[0]}` });
+      continue;
+    }
     if (p && p.path?.length) paths.push({ nodes: [f.src, ...p.path, f.dst], color, anim: true, width: 2 + Math.min(4, (f.mbps || 1) / 2),
                                           title: `${f.src} > ${f.dst}: ${fmt(f.mbps, 2)} Mbit/s via ${p.path.join(" > ")}` });
     else arcs.push({ src: f.src, dst: f.dst, color, width: 1.5 + Math.min(4, (f.mbps || 0.5) / 2) });
@@ -189,25 +202,26 @@ function renderTray(store) {
       h("div", { class: "row" },
         h("button", { class: "btn filled small", disabled: !k4 || null, onclick: () => {
           const c = runnable.find(x => x.key === caseSel.value);
-          store.focus = c?.focus || null;
+          store.focus = c?.focus || null; store.focusFlows = null;
           send({ action: "scenario", key: caseSel.value }, `Started ${c.tc}: ${c.title}`);
         } }, icon("run"), "Run on this network"),
         h("button", { class: "btn text small", onclick: () => { store.caseKey = caseSel.value; location.hash = "cases"; } }, "Commands")),
       k4 ? null : h("p", {}, "Test cases use hosts h1 to h32, so they need the k=4 network.")),
     panel("Send a file", true,
       h("div", { class: "form" }, field("From", fFrom), field("To", fTo), field("Size (MB)", fSize), field("Start in (s)", fIn)),
-      h("button", { class: "btn tonal small", onclick: () => send({ action: "transfer", src: fFrom.value, dst: fTo.value, size_mb: +fSize.value, delay: +fIn.value },
-                                                                 `File ${fSize.value} MB ${fFrom.value} > ${fTo.value} queued`) }, "Send file"),
+      h("button", { class: "btn tonal small", onclick: () => (store.focus = null, store.focusFlows = [[fFrom.value, fTo.value]], applyFocus(store), send({ action: "transfer", src: fFrom.value, dst: fTo.value, size_mb: +fSize.value, delay: +fIn.value },
+                                                                 `File ${fSize.value} MB ${fFrom.value} > ${fTo.value} queued`)) }, "Send file"),
       h("div", { class: "list", id: "xfers" })),
     panel("Start a flood (DDoS)", false,
       h("div", { class: "form" }, field("Attacker", aFrom), field("Second attacker", aFrom2), field("Victim", aTo), field("Rate each (Mbit/s)", aRate)),
       h("p", {}, "Small 64-byte UDP packets, like the TC4 flood. Watch the app flag and block the attackers in about 6 s."),
-      h("button", { class: "btn danger small", onclick: () => send({ action: "flood", srcs: [aFrom.value, aFrom2.value].filter(Boolean), dst: aTo.value, rate: +aRate.value, duration: 60 },
-                                                                   "Flood started") }, "Start flood")),
+      h("button", { class: "btn danger small", onclick: () => (store.focus = null, store.focusFlows = [aFrom.value, aFrom2.value].filter(Boolean).map(x => [x, aTo.value]), applyFocus(store),
+                                                                   send({ action: "flood", srcs: [aFrom.value, aFrom2.value].filter(Boolean), dst: aTo.value, rate: +aRate.value, duration: 60 },
+                                                                   "Flood started")) }, "Start flood")),
     panel("Break a link", false,
       field("Fabric link", lSel),
       h("div", { class: "row" },
-        h("button", { class: "btn outlined danger small", onclick: () => { const [a, b] = lSel.value.split("-"); send({ action: "link", a, b, state: "down" }, `${lSel.value} down`); } }, "Take down"),
+        h("button", { class: "btn outlined danger small", onclick: () => { const [a, b] = lSel.value.split("-"); store.focus = [a, b]; store.focusFlows = null; applyFocus(store); send({ action: "link", a, b, state: "down" }, `${lSel.value} down`); } }, "Take down"),
         h("button", { class: "btn outlined small", onclick: () => { const [a, b] = lSel.value.split("-"); send({ action: "link", a, b, state: "up" }, `${lSel.value} up`); } }, "Bring up"))),
     h("div", { class: "row" },
       h("button", { class: "btn outlined small", onclick: () => send({ action: "stop" }, "Stopped all traffic") }, icon("stop"), "Stop all traffic"),

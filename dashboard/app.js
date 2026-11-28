@@ -89,7 +89,7 @@ async function boot() {
   if (any) store.topo4 = (await get(`/api/replay?set=${any.set}&rep=${any.reps[0]}&scenario=${encodeURIComponent(any.scenarios[0])}`)).topology;
   await Promise.all([pollSteps(), pollLive()]);
   show();
-  setInterval(pollSteps, 2000);
+  setInterval(pollSteps, 1000);
   setInterval(pollLive, 1000);
 }
 boot();

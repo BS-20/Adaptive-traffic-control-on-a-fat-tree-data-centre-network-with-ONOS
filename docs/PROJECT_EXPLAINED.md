@@ -376,13 +376,14 @@ Every rule the app installs (block, meter, reroute) goes through this one functi
 A real example from `results/runs/final/rep1/ddos_after/events.csv`:
 
 ```
-ddos,NORMAL,h21,"P=0.00 (pps=1908.5, over_s=6, growth=23.085)"
-ddos,BLOCK,h11,"P=1.00 (avg_bytes=106, over_s=6, growth=6.717) at e3 port 5, hold 10 s"
-ddos,BLOCK,h15,"P=1.00 (avg_bytes=106, over_s=6, growth=6.891) at e4 port 5, hold 10 s"
-ddos,UNBLOCK,h15,below 0.5 x threshold for 10 s
+ddos,NORMAL,h21,"P=0.00 (pps=2503, over_s=6, growth=30.274)"
+ddos,NORMAL,h17,"P=0.00 (over_s=6, growth=2.157, dst_share=0.5)"
+ddos,NORMAL,h18,"P=0.00 (over_s=6, growth=2.157, dst_share=0.5)"
+ddos,BLOCK,h19,"P=1.00 (avg_bytes=106, over_s=6, growth=6.368) at e5 port 5, hold 10 s"
+ddos,BLOCK,h20,"P=1.00 (avg_bytes=106, over_s=6, growth=6.368) at e5 port 6, hold 10 s"
 ```
 
-Read it like a story. h21 is an innocent heavy user moving a big file at 30 Mbit/s. It sent 1908 packets a second and grew 23 times above normal, so it got flagged. The model looked at its big packets and said P = 0.00, so it was left alone. h11 and h15 are the flooders. Their packets were 106 bytes. The model said P = 1.00 and both were blocked at their edge ports. When h15 went quiet, it was let back in.
+Read it like a story. h21 is an innocent heavy user moving a big file at 30 Mbit/s. It sent 2503 packets a second and grew 30 times above normal, so it got flagged. The model looked at its big packets and said P = 0.00, so it was left alone. h17 and h18 are the real clients. The flood squeezed their traffic, so their pattern changed and they got flagged too, but the model saw normal clients and said P = 0.00. h19 and h20 are the flooders. Their packets were 106 bytes. The model said P = 1.00 and both were blocked at their ports on edge switch e5.
 
 ### How the model was trained (`collect.py`, `train.py`)
 
@@ -614,7 +615,7 @@ The traffic is iperf in UDP mode, so it keeps sending at a set rate even when pa
 | TC1 | `te` | six 4 Mbit/s flows that ONOS happens to pile onto the same core links | flows move to empty paths |
 | TC2 | `police` | h5 sends 30 Mbit/s, h6 and h7 send 3 Mbit/s each | h5 is limited, small users recover |
 | TC3 | `te+police` | both at once | both fixes work together |
-| TC4 | `ddos` | h11 and h15 flood server h25. h17, h18 are real clients. h21 moves a big file at 30 Mbit/s as a trap for false positives | flooders blocked, h21 left alone |
+| TC4 | `ddos` | h19 and h20 flood server h25. h17, h18 are real clients on the same edge switch (e5), so the flood squeezes their path. h21 moves a big file at 30 Mbit/s as a trap for false positives | flooders blocked, clients recover, h21 left alone |
 | TC5 | `ddos+te` | flood plus congestion | |
 | TC6 | `ddos+police` | flood plus greedy host | |
 | TC7 | `ddos+te+police` | everything at once | |
@@ -658,20 +659,24 @@ Goodput 21.03 -> 28.19 Mbit/s. Probe ping loss 62.50 % -> 17.08 %.
 
 | | App off | App on |
 |---|---|---|
-| Flood reaching the victim (Mbit/s) | 6.04 | 0.32 ± 0.24 |
-| Time to detect (s) | none | 6.47 ± 1.18 |
+| Loss of the real clients (%) | 46.52 ± 3.85 | 4.07 ± 0.21 |
+| Worst client (Mbit/s) | 1.06 ± 0.14 | 2.01 ± 0.01 |
+| Flood reaching the victim (Mbit/s) | 4.66 ± 0.09 | 0.36 ± 0.01 |
+| Time to detect (s) | none | 7.14 ± 0.01 |
 | Flooders stopped | 0 | 2 |
 | False positives | 0 | 0 |
 
-The flood reaching the server drops by about 95 %. Detection takes about 6.5 s. Three rounds of TVC at 2 s each is 6 s, then the next round acts. The big-file user h21 was never blocked.
+The flooders sit on the clients' own edge switch, and ONOS sends every flow from e5 to h25 over one 10 Mbit/s path. Without the app the flood fills that path: the clients lose almost half their packets and drop from 2 to about 1 Mbit/s. With the app the flood reaching the server drops by about 92 %, and the clients get their full 2 Mbit/s back. Their 4 % loss is the 7 s before the block. Three rounds of TVC at 2 s each is 6 s, then the next round acts. The big-file user h21 was never blocked.
+
+The first recording (before 28 Nov) put the flooders in another pod. They never shared a full link with the clients, so the clients lost nothing even without the app. Those runs are kept in `_archive/runs_before_flood_fix_2026-11-28`.
 
 ### TC5, TC6, TC7 combined
 
 | Test | Flood at victim off -> on | Goodput off -> on | Detect | False pos. |
 |---|---|---|---|---|
-| TC5 ddos+te | 3.70 -> 0.10 | 19.00 -> 22.84 | 5.86 s | 0 |
-| TC6 ddos+police | 4.37 -> 0.16 | 10.20 -> 14.33 (Jain 0.50 -> 0.94) | 5.19 s | 0 |
-| TC7 all three | 2.47 -> 0.13 | 20.94 -> 24.26 (Jain 0.49 -> 0.93) | 7.17 s | 0 |
+| TC5 ddos+te | 2.20 -> 0.07 | 14.00 -> 26.27 | 5.80 s | 0 |
+| TC6 ddos+police | 3.07 -> 0.08 | 10.83 -> 12.57 (Jain 0.34 -> 0.91) | 5.82 s | 0 |
+| TC7 all three | 2.78 -> 0.09 | 17.06 -> 23.27 (Jain 0.60 -> 0.95) | 6.46 s | 0 |
 
 The three jobs do not fight each other. Block rules beat meters, meters beat reroutes, as set by the priorities in section 4.
 
@@ -730,7 +735,7 @@ The XGBoost paper we based the detector on (Alamri, A1) tested with hping3: h1 a
 | Tool | iperf | hping3 `--udp -d 64` | hping3 `-S` |
 | Packet on the wire | 106 B | 106 B | 54 B |
 | Rate asked | 4 Mbit/s per flooder | 10 Mbit/s | 10 Mbit/s |
-| Hosts | h11, h15 -> h25 | h4 -> h9, h1 and h2 normal | same |
+| Hosts | h19, h20 -> h25, h17 and h18 normal | h4 -> h9, h1 and h2 normal | same |
 
 UDP mode makes the same packets as our iperf floods. Only the tool, the rate and the hosts change, which is what the paper did. SYN mode is a new attack type (layer 4, TCP handshake) that our live tests have never covered.
 
@@ -750,7 +755,7 @@ Run on ONOS (28 Nov, UDP mode, `results/runs/tc13_hping`, 1 run so no ± yet):
 | Ping RTT h3 to h9 (ms) | 121.4 | 35.5 |
 | Ping loss (%) | 25.00 | 2.50 |
 
-What happened: the app saw h4 at about 9,300 packets per second of 106-byte packets, scored it P = 1.00 with the XGBoost model, and installed one drop rule for h4 on edge switch e1 about 6 seconds after the flood began. From then on nothing from h4 reached h9, and h1 and h2 went back to their full 2 Mbit/s with no loss. No normal host was blocked. Figure: `results/runs/tc13_hping/plots/hping_timeline_rep1.png`. The detection time matches TC4 (6.47 s), so the detector treats a different flood tool the same way. Still open: 3 repeats, and SYN mode:
+What happened: the app saw h4 at about 9,300 packets per second of 106-byte packets, scored it P = 1.00 with the XGBoost model, and installed one drop rule for h4 on edge switch e1 about 6 seconds after the flood began. From then on nothing from h4 reached h9, and h1 and h2 went back to their full 2 Mbit/s with no loss. No normal host was blocked. Figure: `results/runs/tc13_hping/plots/hping_timeline_rep1.png`. The detection time (6.15 s) is in the same range as TC4 (7.14 s), so the detector treats a different flood tool the same way. Still open: 3 repeats, and SYN mode:
 
 ```
 ./run.sh experiment --scenario hping --repeats 3 --tag tc13_hping3   # 3 repeats, about 8 min
@@ -777,10 +782,10 @@ The labels have no link to the traffic, so any detector scores about 50 % on it.
 | Test | Loop round k=4 -> k=6 (ms) | Rules k=4 -> k=6 | Goodput k=4 -> k=6 |
 |---|---|---|---|
 | TC1 te | 32.1 -> 57.5 | 25 -> 45 | 20.98 -> 23.78 |
-| TC4 ddos | 27.6 -> 44.1 | 2 -> 2 | detection 6.47 -> 6.49 s |
-| TC7 all | 87.6 -> 115.3 | 153 -> 180 | 24.26 -> 35.07 |
+| TC4 ddos | 28.3 -> 46.2 | 2 -> 2 | detection 7.14 -> 5.83 s |
+| TC7 all | 87.9 -> 112.4 | 194 -> 179 | 23.27 -> 37.62 |
 
-The network has more than twice the switches, and one round of thinking takes at most 115 ms. That is far under the 2 s poll. False positives stayed at 0 in every k = 6 run.
+The network has more than twice the switches, and one round of thinking takes at most 112 ms. That is far under the 2 s poll. False positives stayed at 0 in every k = 6 run.
 
 ## 15. Reading the raw outputs
 
@@ -967,7 +972,7 @@ docker rm -f onos && docker run -d --name onos -p 8181:8181 -p 6653:6653 -p 8101
 
 Section 19 walks through every tab with pictures.
 
-Live mode was tried on the real network on 28 Nov: the k=2 and k=4 networks came up from the Setup tab, TC4 ran live (h11 and h15 blocked), a 5 MB file went from h1 to h8 in 4.4 s, and a flood from h3 and h4 was blocked with the app switched back on.
+Live mode was tried on the real network on 28 Nov: the k=2 and k=4 networks came up from the Setup tab, TC4 ran live (the flooders blocked), a 5 MB file went from h1 to h8 in 4.4 s, and a flood from h3 and h4 was blocked with the app switched back on.
 
 ## 19. How to read the dashboard
 

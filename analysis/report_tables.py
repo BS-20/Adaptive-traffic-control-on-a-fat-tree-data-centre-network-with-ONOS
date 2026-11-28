@@ -15,7 +15,7 @@ TESTS = [  # (test, scenario, what it shows, metrics)
     ("TC1", "te", "Congestion: rerouting", ["goodput_total", "loss_mean", "jain", "ping_ms"]),
     ("TC2", "police", "Bandwidth: one greedy host", ["jain", "loss_mean", "worst_goodput", "metered"]),
     ("TC3", "te+police", "Congestion + bandwidth", ["goodput_total", "loss_mean", "jain", "ping_loss"]),
-    ("TC4", "ddos", "Distributed flood", ["flood_goodput", "detect_s", "blocked", "false_pos"]),
+    ("TC4", "ddos", "Distributed flood", ["loss_mean", "worst_goodput", "flood_goodput", "detect_s", "blocked", "false_pos"]),
     ("TC5", "ddos+te", "Flood + congestion", ["goodput_total", "loss_mean", "flood_goodput", "detect_s", "false_pos"]),
     ("TC6", "ddos+police", "Flood + greedy host", ["goodput_total", "jain", "flood_goodput", "detect_s", "false_pos", "metered"]),
     ("TC7", "ddos+te+police", "Everything at once", ["goodput_total", "loss_mean", "jain", "flood_goodput", "detect_s", "false_pos"]),

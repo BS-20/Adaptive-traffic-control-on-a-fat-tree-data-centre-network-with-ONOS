@@ -11,7 +11,7 @@
  "ddos_flood_pkt": 64,
  "ddos_flood_rate": 4.0,
  "ddos_flood_start": 10,
- "ddos_flooders": "h37:h46,h40:h46",
+ "ddos_flooders": "h21:h46,h37:h46",
  "ddos_legit": "h19:h46@2,h20:h46@2",
  "ddos_ping": "h22:h46",
  "detect_mode": "model",

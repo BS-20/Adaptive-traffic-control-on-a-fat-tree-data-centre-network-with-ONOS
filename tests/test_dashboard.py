@@ -187,7 +187,7 @@ class TestReplay(unittest.TestCase):
         self.assertEqual(after["metrics"], metrics)
         self.assertEqual(sum(len(s["pts"]) for s in after["series"].values()), len(timeline))
         blocks = [e for e in after["events"] if e["event"] == "BLOCK"]
-        self.assertEqual({e["subject"] for e in blocks}, {"h11", "h15"})
+        self.assertEqual({e["subject"] for e in blocks}, {"h19", "h20"})
         self.assertTrue(after["recorded"]["features"])
         self.assertFalse(r["phases"]["before"]["events"])          # app off: no app, no events
         self.assertEqual(len(r["topology"]["hosts"]), 32)

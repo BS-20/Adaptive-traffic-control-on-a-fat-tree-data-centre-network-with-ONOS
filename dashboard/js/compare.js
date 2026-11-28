@@ -5,7 +5,7 @@ import { createMap } from "./topo.js";
 import { lineChart, legend } from "./chart.js";
 import { resTable } from "./results.js";
 
-let el, data = null, t = 0, playing = false, speed = 2, timer = 0, maps = {}, results = null, choice = null;
+let el, data = null, graph = {}, routes = {}, t = 0, playing = false, speed = 2, timer = 0, maps = {}, results = null, choice = null;
 
 export function mount(root, store) {
   el = h("div", { class: "view" });
@@ -69,6 +69,9 @@ function side(id, title, tag) {
     h("div", { class: "card-head" }, h("h3", {}, title), h("span", { class: "tag" }, tag)),
     h("div", { class: "kpis", id: `k-${id}` }),
     h("div", { class: "map-wrap", id: `m-${id}` }),
+    h("div", { class: "small muted", style: { padding: "2px 16px 0" } }, id === "on"
+      ? "Solid line: the route the app set (REROUTE / REPATH in events.csv). Dashed: shortest path, not recorded."
+      : "Dashed line: the shortest path ONOS's forwarding takes. ONOS-only runs do not record routes."),
     h("div", { class: "chart card-body", id: `c-${id}` }),
     h("div", { id: `l-${id}` }));
 }
@@ -87,6 +90,8 @@ async function load(store) {
     maps[id] = createMap(el.querySelector(`#m-${id}`), data.topology, { compact: true, showCtrl: false });
     maps[id].focus(focusNodes || hostsOf(data.phases.after));
   }
+  graph = buildGraph(data.topology);
+  routes = { before: recordedRoutes(data.phases.before), after: recordedRoutes(data.phases.after) };
   const dur = Math.max(...["before", "after"].flatMap(p => Object.values(data.phases[p].series).flatMap(s => s.pts.map(x => x[0]))), data.phases.after.meta.duration);
   el.querySelector("#scrub").max = Math.ceil(dur);
   t = 0;
@@ -121,6 +126,54 @@ function status(phase, time) {
   return st;
 }
 
+// Routes ---------------------------------------------------------------------------------
+const natural = (a, b) => a.localeCompare(b, "en", { numeric: true });
+function buildGraph(topo) {
+  const g = {};
+  for (const [a, b] of topo.links) { (g[a] ||= []).push(b); (g[b] ||= []).push(a); }
+  for (const k in g) g[k].sort(natural);
+  return g;
+}
+function shortest(src, dst, down) {          // BFS, lowest-numbered switch first; skips failed links
+  const prev = { [src]: null }, q = [src];
+  while (q.length) {
+    const n = q.shift();
+    if (n === dst) break;
+    for (const m of graph[n] || []) {
+      if (m in prev || down.has(`${n}-${m}`) || down.has(`${m}-${n}`)) continue;
+      if (m[0] === "h" && m !== dst) continue;  // never route through another host
+      prev[m] = n; q.push(m);
+    }
+  }
+  if (!(dst in prev)) return null;
+  const out = [];
+  for (let n = dst; n !== null; n = prev[n]) out.unshift(n);
+  return out;
+}
+// "c2-a7 at 100%: e3-a3-c2-a7-e7 -> e3-a3-c1-a7-e7 (max 64%)"  or  "a2-e1 down: -> e1-a1-c2-a7-e8 (max 109%)"
+const ROUTE_RE = /:\s*([\w-]*)\s*->\s*([\w-]+)/;
+function recordedRoutes(phase) {
+  const r = {};
+  for (const e of phase.events) {
+    if (e.event !== "REROUTE" && e.event !== "REPATH") continue;
+    const m = ROUTE_RE.exec(e.detail || ""); if (!m) continue;
+    const [src, dst] = e.subject.split(">");
+    const key = `${src}-${dst}`;
+    if (!r[key]) r[key] = { first: m[1] ? m[1].split("-") : null, moves: [] };
+    r[key].moves.push([e.t, m[2].split("-")]);
+  }
+  return r;
+}
+function routeAt(key, f, time, down) {       // [nodes, recorded?]
+  const rec = routes[key]?.[`${f.src}-${f.dst}`];
+  if (rec) {
+    let sw = rec.first;
+    for (const [mt, p] of rec.moves) if (mt <= time + 1e-6) sw = p;
+    if (sw) return [[f.src, ...sw, f.dst], true];
+  }
+  return [shortest(f.src, f.dst, down), false];
+}
+
 function draw() {
   if (!el || !data) return;
   el.querySelector("#clock").textContent = `${fmt(t, 1)} s`;
@@ -135,22 +188,37 @@ function draw() {
   for (const [id, key] of [["off", "before"], ["on", "after"]]) {
     const ph = data.phases[key];
     const hosts = status(ph, t);
-    const arcs = [];
+    const failAt = ph.meta.link_fail_at ?? (data.cfg.link_fail && choice.scenario === "linkfail" ? data.cfg.link_fail_at : null);
+    const down = failAt !== null && failAt !== undefined && t >= failAt ? [data.cfg.link_fail.replace(":", "-")] : [];
+    const downSet = new Set(down);
+    const paths = [];
     for (const f of ph.meta.flows) {
       const name = `${f.src}-${f.dst}`, s = ph.series[name];
       const g = s ? at(s.pts, t) : null;
       const startsAt = f.offset || 0;
       if (t < startsAt) continue;
+      if (f.role === "flood" && hosts[f.src]?.cls.includes("blocked")) {   // blocked: grey stub to its edge switch only
+        const edge = (graph[f.src] || [])[0];
+        if (edge) paths.push({ nodes: [f.src, edge], color: "#9e9e9e", dash: "3 4", width: 2,
+                               title: `${f.src} is blocked: its packets are dropped at ${edge}` });
+        continue;
+      }
       for (const [hh, cls] of [[f.src, f.role === "flood" ? "flood" : "active"], [f.dst, f.role === "flood" ? "victim" : "active"]]) {
         if (!hosts[hh]) hosts[hh] = { cls: [] };
         if (!hosts[hh].cls.includes("blocked")) hosts[hh].cls.push(cls);
       }
-      arcs.push({ src: f.src, dst: f.dst, color: ROLE_COLOR[f.role] || "#2b5cad", width: g === null ? 1 : 1 + Math.min(7, g * 1.2),
-                  title: `${f.src} > ${f.dst} (${ROLE_NAME[f.role] || f.role}): ${g === null ? "no data" : fmt(g, 2) + " Mbit/s"} at ${fmt(t, 0)} s` });
+      const [nodes, recorded] = routeAt(key, f, t, downSet);
+      if (!nodes) continue;
+      paths.push({ nodes, color: ROLE_COLOR[f.role] || "#2b5cad", width: g === null ? 1.5 : 1.5 + Math.min(5, g * 0.9),
+                   dash: recorded ? null : "6 4", opacity: g === 0 ? 0.35 : 0.9,
+                   title: `${f.src} > ${f.dst} (${ROLE_NAME[f.role] || f.role}): ${g === null ? "no data" : fmt(g, 2) + " Mbit/s"} at ${fmt(t, 0)} s\n`
+                        + `${recorded ? "route set by the app" : "shortest path (not recorded)"}: ${nodes.join(" > ")}` });
     }
-    const failAt = ph.meta.link_fail_at ?? (data.cfg.link_fail && choice.scenario === "linkfail" ? data.cfg.link_fail_at : null);
-    const down = failAt !== null && failAt !== undefined && t >= failAt ? [data.cfg.link_fail.replace(":", "-")] : [];
-    maps[id]?.update({ hosts, arcs, down });
+    const moved = new Set(ph.events.filter(e => (e.event === "REROUTE" || e.event === "REPATH") && e.t <= t && t - e.t < 3)
+                                   .map(e => e.subject.replace(">", "-")));
+    for (const p of paths.filter(p => moved.has(`${p.nodes[0]}-${p.nodes.at(-1)}`)))   // green glow for 3 s on a moved route
+      paths.unshift({ nodes: p.nodes, color: "#43a047", width: p.width + 9, opacity: 0.55, title: "just moved by the app: " + p.nodes.join(" > ") });
+    maps[id]?.update({ hosts, paths, down });
     const series = Object.entries(ph.series).map(([n, s]) => {
       const pk = Math.max(0, ...s.pts.map(x => x[1] ?? 0));
       return { name: `${n.replace("-", " > ")} (${ROLE_NAME[s.role] || s.role})` + (big && peakOf[n] === big ? ` · off the scale, ~${big.toFixed(0)} Mbit/s` : ""),
@@ -160,7 +228,14 @@ function draw() {
     const floodStart = Math.min(...ph.meta.flows.filter(f => f.role === "flood").map(f => f.offset || 0));
     if (Number.isFinite(floodStart)) marks.push({ t: floodStart, label: "flood starts" });
     if (down.length || failAt) marks.push({ t: failAt, label: "link fails" });
-    for (const e of ph.events) if (["BLOCK", "REROUTE", "REPATH", "METER"].includes(e.event)) marks.push({ t: e.t, label: `${e.event} ${e.subject}`, color: e.event === "BLOCK" ? "#c62828" : "#2e7d32" });
+    const groups = [];                            // same event type within 2 s: one marker, "4 × REROUTE"
+    for (const e of ph.events) {
+      if (!["BLOCK", "REROUTE", "REPATH", "METER"].includes(e.event)) continue;
+      const g = groups.find(x => x.event === e.event && e.t - x.t < 2);
+      if (g) g.subs.push(e.subject); else groups.push({ t: e.t, event: e.event, subs: [e.subject] });
+    }
+    for (const g of groups) marks.push({ t: g.t, label: g.subs.length > 1 ? `${g.subs.length} × ${g.event}` : `${g.event} ${g.subs[0]}`,
+                                         color: g.event === "BLOCK" ? "#c62828" : "#2e7d32" });
     lineChart(el.querySelector(`#c-${id}`), { series, x0: 0, x1, yMax: top * 1.1, cursor: t, markers: marks.slice(0, 6), height: 200 });
     el.querySelector(`#l-${id}`).replaceChildren(legend(series));
   }

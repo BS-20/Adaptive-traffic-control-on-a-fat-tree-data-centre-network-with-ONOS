@@ -1,38 +1,33 @@
 time,feature,event,subject,detail
-1795570487.43,app,START,"ddos,te","poll 2 s, police adaptive, detect xgboost models/xgb.json"
-1795570499.46,ddos,NORMAL,h21,"P=0.00 (pps=2080.7, over_s=6, growth=25.168)"
-1795570501.5,ddos,NORMAL,h1,"P=0.00 (over_s=6, fan_in=3, growth=4.09)"
-1795570501.5,ddos,NORMAL,h2,"P=0.00 (over_s=6, growth=4.094, n_dst=1)"
-1795570501.5,ddos,NORMAL,h3,"P=0.00 (over_s=6, growth=4.095, n_dst=1)"
-1795570501.5,ddos,NORMAL,h4,"P=0.00 (over_s=6, growth=4.095, n_dst=1)"
-1795570501.5,ddos,NORMAL,h9,"P=0.00 (over_s=6, growth=4.314, n_dst=1)"
-1795570501.5,ddos,NORMAL,h10,"P=0.00 (over_s=6, growth=4.316, n_dst=1)"
-1795570501.51,te,REROUTE,h9>h27,c2-a7 at 87%: e3-a3-c2-a7-e7 -> e3-a3-c1-a7-e7 (max 68%)
-1795570503.49,ddos,NORMAL,h17,"P=0.00 (over_s=6, fan_in=3, growth=2.159)"
-1795570503.49,ddos,NORMAL,h18,"P=0.00 (over_s=6, fan_in=3, growth=2.157)"
-1795570503.5,te,REROUTE,h10>h31,c3-a8 at 86%: e3-a4-c3-a8-e8 -> e3-a4-c4-a8-e8 (max 44%)
-1795570505.54,te,LINK_LOST,c2-a7,"LLDP lost but port up: congestion, not a failure"
-1795570505.55,te,LINK_LOST,e1-a1,"LLDP lost but port up: congestion, not a failure"
-1795570505.56,te,REROUTE,h17>h25,c3-a8 at 85%: e5-a6-c3-a8-e7 -> e5-a6-c4-a8-e7 (max 43%)
-1795570509.49,ddos,BLOCK,h15,"P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e4 port 5, hold 10 s"
-1795570511.5,ddos,BLOCK,h11,"P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e3 port 5, hold 10 s"
-1795570511.51,te,REROUTE,h2>h26,a7-e7 at 100%: e1-a2-c4-a8-e7 -> e1-a2-c3-a8-e7 (max 77%)
-1795570517.49,te,LINK_LOST,e1-a2,"LLDP lost but port up: congestion, not a failure"
-1795570517.5,te,REROUTE,h4>h30,c4-a8 at 100%: e1-a1-c2-a5-c1-a7-e8 -> e1-a1-c2-a7-e8 (max 68%)
-1795570517.51,te,REROUTE,h3>h29,c1-a7 at 87%: e1-a1-c2-a5-c1-a7-e8 -> e1-a1-c1-a7-e8 (max 44%)
-1795570521.51,te,LINK_LOST,c4-a8,"LLDP lost but port up: congestion, not a failure"
-1795570523.51,te,REROUTE,h11>h25,a7-e7 at 83%: e3-a3-c2-a7-e7 -> e3-a4-c3-a8-e7 (max 80%)
-1795570525.46,te,REROUTE,h1>h25,e1-a1 at 100%: e1-a1-c2-a5-c1-a7-e7 -> e1-a2-c3-a8-e7 (max 71%)
-1795570527.55,te,LINK_LOST,e1-a1,"LLDP lost but port up: congestion, not a failure"
-1795570533.5,te,RESTORE,h11>h25,flow ended
-1795570535.5,te,REROUTE,h18>h25,a8-e7 at 100%: e5-a6-c3-a8-e7 -> e5-a5-c2-a7-e7 (max 62%)
-1795570543.51,te,RESTORE,h1>h25,flow ended
-1795570545.54,te,RESTORE,h3>h29,flow ended
-1795570545.58,te,RESTORE,h18>h25,flow ended
-1795570547.49,te,RESTORE,h9>h27,flow ended
-1795570549.49,te,RESTORE,h2>h26,flow ended
-1795570551.47,ddos,UNBLOCK,h15,below 0.5 x threshold for 10 s
-1795570551.48,ddos,UNBLOCK,h11,below 0.5 x threshold for 10 s
-1795570551.5,te,RESTORE,h10>h31,flow ended
-1795570551.52,te,RESTORE,h17>h25,flow ended
-1795570551.54,te,RESTORE,h4>h30,flow ended
+1795867604.68,app,START,"ddos,te","poll 2 s, police adaptive, detect xgboost models/xgb.json"
+1795867616.7,ddos,NORMAL,h21,"P=0.00 (pps=2055.8, over_s=6, growth=24.867)"
+1795867618.7,ddos,NORMAL,h1,"P=0.00 (over_s=6, fan_in=3, growth=4.316)"
+1795867618.7,ddos,NORMAL,h2,"P=0.00 (over_s=6, growth=4.314, n_dst=1)"
+1795867618.7,ddos,NORMAL,h3,"P=0.00 (over_s=6, growth=4.314, n_dst=1)"
+1795867618.71,ddos,NORMAL,h4,"P=0.00 (over_s=6, growth=4.314, n_dst=1)"
+1795867618.71,ddos,NORMAL,h9,"P=0.00 (over_s=6, growth=4.312, n_dst=1)"
+1795867618.71,ddos,NORMAL,h10,"P=0.00 (over_s=6, growth=4.314, n_dst=1)"
+1795867618.71,te,REROUTE,h18>h25,a8-e7 at 91%: e5-a6-c4-a8-e7 -> e5-a5-c1-a7-e7 (max 65%)
+1795867618.71,te,REROUTE,h10>h31,a7-e8 at 88%: e3-a3-c2-a7-e8 -> e3-a4-c4-a8-e8 (max 66%)
+1795867620.71,ddos,NORMAL,h17,"P=0.00 (over_s=6, fan_in=3, growth=2.157)"
+1795867620.71,ddos,NORMAL,h18,"P=0.00 (over_s=6, fan_in=3, dst_share=0.2341)"
+1795867620.71,te,REROUTE,h17>h25,a8-e7 at 100%: e5-a6-c4-a8-e7 -> e5-a5-c1-a7-e7 (max 67%)
+1795867624.71,te,LINK_LOST,a8-e7,"LLDP lost but port up: congestion, not a failure"
+1795867626.71,ddos,BLOCK,h19,"P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e5 port 5, hold 10 s"
+1795867626.71,ddos,BLOCK,h20,"P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e5 port 6, hold 10 s"
+1795867630.71,te,REROUTE,h20>h25,a7-e7 at 97%: e5-a6-c4-a8-e8-a7-e7 -> e5-a6-c4-a8-e7 (max 76%)
+1795867630.72,te,REROUTE,h19>h25,a8-e8 at 86%: e5-a6-c4-a8-e8-a7-e7 -> e5-a6-c4-a8-e7 (max 76%)
+1795867636.72,te,LINK_LOST,a7-e7,"LLDP lost but port up: congestion, not a failure"
+1795867640.75,te,RESTORE,h19>h25,flow ended
+1795867642.72,te,LINK_LOST,a8-e8,"LLDP lost but port up: congestion, not a failure"
+1795867652.72,te,LINK_LOST,a7-e8,"LLDP lost but port up: congestion, not a failure"
+1795867654.74,te,REROUTE,h4>h30,e1-a1 at 99%: e1-a1-c2-a7-e7-a8-e8 -> e1-a2-c3-a8-e8 (max 53%)
+1795867656.77,te,REROUTE,h1>h25,a7-e7 at 85%: e1-a1-c2-a7-e7 -> e1-a2-c3-a8-e7 (max 62%)
+1795867656.79,te,RESTORE,h20>h25,flow ended
+1795867664.72,te,RESTORE,h4>h30,flow ended
+1795867666.72,te,RESTORE,h18>h25,flow ended
+1795867666.73,te,RESTORE,h17>h25,flow ended
+1795867666.75,te,RESTORE,h1>h25,flow ended
+1795867668.71,ddos,UNBLOCK,h19,below 0.5 x threshold for 10 s
+1795867668.72,ddos,UNBLOCK,h20,below 0.5 x threshold for 10 s
+1795867668.73,te,RESTORE,h10>h31,flow ended

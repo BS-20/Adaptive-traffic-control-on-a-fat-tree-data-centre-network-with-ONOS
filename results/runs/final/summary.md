@@ -20,75 +20,75 @@
 
 | Metric | App off (before) | App on (after) | Meaning |
 |---|---|---|---|
-| goodput_total | 4.2 ± 0 | 4.2 ± 0 | sum of steady-state goodput of all measured flows, Mbit/s |
-| loss_mean | 0 ± 0 | 0 ± 0 | mean UDP loss over the measured flows, percent |
-| jain | 1 ± 0 | 1 ± 0 | Jain fairness index of goodput (1 = equal shares) |
-| worst_goodput | 2.1 ± 0 | 2.1 ± 0 | goodput of the worst measured flow, Mbit/s |
-| ping_ms | 20.289 ± 0.125 | 20.341 ± 0.014 | average RTT of the probe ping, ms |
+| goodput_total | 2.243 ± 0.161 | 4.04 ± 0.01 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 46.517 ± 3.847 | 4.067 ± 0.212 | mean UDP loss over the measured flows, percent |
+| jain | 0.995 ± 0.009 | 1 ± 0 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 1.063 ± 0.142 | 2.013 ± 0.006 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 22.843 ± 1.393 | 21.103 ± 0.338 | average RTT of the probe ping, ms |
 | ping_loss | 0 ± 0 | 0 ± 0 | probe ping loss, percent |
-| flood_goodput | 6.04 ± 0 | 0.317 ± 0.24 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
-| detect_s | - | 6.47 ± 1.178 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| flood_goodput | 4.657 ± 0.09 | 0.357 ± 0.006 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 7.143 ± 0.006 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
 | blocked | 0 ± 0 | 2 ± 0 | flooding hosts blocked or quarantined (ddos, hard) |
 | false_pos | 0 ± 0 | 0 ± 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
 | actions | 0 ± 0 | 2 ± 0 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
-| loop_ms | - | 27.567 ± 13.493 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| loop_ms | - | 28.333 ± 6.523 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
 | rules | - | 2 ± 0 | flow rules the app installed during the phase (after only) |
 
 ## ddos+police (3 runs)
 
 | Metric | App off (before) | App on (after) | Meaning |
 |---|---|---|---|
-| goodput_total | 10.197 ± 0.049 | 14.327 ± 2.709 | sum of steady-state goodput of all measured flows, Mbit/s |
-| loss_mean | 61.183 ± 7.398 | 30.993 ± 3.557 | mean UDP loss over the measured flows, percent |
-| jain | 0.501 ± 0.091 | 0.938 ± 0.047 | Jain fairness index of goodput (1 = equal shares) |
-| worst_goodput | 0.38 ± 0.078 | 2.05 ± 0.123 | goodput of the worst measured flow, Mbit/s |
-| ping_ms | 290.349 ± 11.373 | 2002.61 ± 2915.9 | average RTT of the probe ping, ms |
-| ping_loss | 18.333 ± 10.181 | 9.583 ± 7.108 | probe ping loss, percent |
-| flood_goodput | 4.367 ± 0.091 | 0.157 ± 0.185 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
-| detect_s | - | 5.19 ± 0.079 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| goodput_total | 10.827 ± 1.608 | 12.567 ± 1.909 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 74.49 ± 3.456 | 33.35 ± 11.904 | mean UDP loss over the measured flows, percent |
+| jain | 0.342 ± 0.06 | 0.91 ± 0.062 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.45 ± 0.05 | 1.74 ± 0.573 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 404.06 ± 266.28 | 496.638 ± 248.421 | average RTT of the probe ping, ms |
+| ping_loss | 31.667 ± 8.509 | 21.25 ± 14.197 | probe ping loss, percent |
+| flood_goodput | 3.07 ± 0.598 | 0.077 ± 0.1 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 5.817 ± 1.163 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
 | blocked | 0 ± 0 | 2 ± 0 | flooding hosts blocked or quarantined (ddos, hard) |
 | false_pos | 0 ± 0 | 0 ± 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
 | metered | 0 ± 0 | 3 ± 0 | hosts that got a bandwidth meter (burst, police) |
 | actions | 0 ± 0 | 5 ± 0 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
-| loop_ms | - | 51.167 ± 26.553 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
-| rules | - | 36 ± 9.644 | flow rules the app installed during the phase (after only) |
+| loop_ms | - | 45.767 ± 1.15 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 36 ± 13.229 | flow rules the app installed during the phase (after only) |
 
 ## ddos+te (3 runs)
 
 | Metric | App off (before) | App on (after) | Meaning |
 |---|---|---|---|
-| goodput_total | 19 ± 1.055 | 22.84 ± 0.284 | sum of steady-state goodput of all measured flows, Mbit/s |
-| loss_mean | 32.003 ± 2.373 | 25.167 ± 0.323 | mean UDP loss over the measured flows, percent |
-| jain | 0.835 ± 0.026 | 0.89 ± 0.011 | Jain fairness index of goodput (1 = equal shares) |
-| worst_goodput | 0.963 ± 0.369 | 1.567 ± 0.126 | goodput of the worst measured flow, Mbit/s |
-| ping_ms | 45.755 ± 43.276 | 39.072 ± 6.932 | average RTT of the probe ping, ms |
-| ping_loss | 0 ± 0 | 0 ± 0 | probe ping loss, percent |
-| flood_goodput | 3.703 ± 0.221 | 0.097 ± 0.119 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
-| detect_s | - | 5.863 ± 1.063 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| goodput_total | 14 ± 0.845 | 26.267 ± 2.23 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 55.227 ± 0.67 | 15.457 ± 11.702 | mean UDP loss over the measured flows, percent |
+| jain | 0.822 ± 0.012 | 0.93 ± 0.014 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.443 ± 0.006 | 1.75 ± 0.31 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 452.754 ± 170.987 | 790.687 ± 1072.83 | average RTT of the probe ping, ms |
+| ping_loss | 21.667 ± 12.011 | 22.917 ± 21.518 | probe ping loss, percent |
+| flood_goodput | 2.203 ± 0.04 | 0.067 ± 0.083 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 5.797 ± 1.164 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
 | blocked | 0 ± 0 | 2 ± 0 | flooding hosts blocked or quarantined (ddos, hard) |
 | false_pos | 0 ± 0 | 0 ± 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
-| actions | 0 ± 0 | 11 ± 1 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
-| loop_ms | - | 52.267 ± 26.231 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
-| rules | - | 47 ± 5 | flow rules the app installed during the phase (after only) |
+| actions | 0 ± 0 | 7 ± 1.732 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 33.9 ± 6.802 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 27 ± 8.66 | flow rules the app installed during the phase (after only) |
 
 ## ddos+te+police (3 runs)
 
 | Metric | App off (before) | App on (after) | Meaning |
 |---|---|---|---|
-| goodput_total | 20.94 ± 0.901 | 24.263 ± 2.664 | sum of steady-state goodput of all measured flows, Mbit/s |
-| loss_mean | 62.937 ± 2.837 | 41.007 ± 5.645 | mean UDP loss over the measured flows, percent |
-| jain | 0.485 ± 0.034 | 0.933 ± 0.037 | Jain fairness index of goodput (1 = equal shares) |
-| worst_goodput | 0.243 ± 0.045 | 1.633 ± 0.032 | goodput of the worst measured flow, Mbit/s |
-| ping_ms | 627.107 ± 86.824 | 52.345 ± 28.805 | average RTT of the probe ping, ms |
-| ping_loss | 28.75 ± 2.165 | 0 ± 0 | probe ping loss, percent |
-| flood_goodput | 2.467 ± 0.405 | 0.13 ± 0.098 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
-| detect_s | - | 7.167 ± 0.093 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| goodput_total | 17.06 ± 2.175 | 23.27 ± 2.016 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 68.36 ± 2.56 | 48.203 ± 3.941 | mean UDP loss over the measured flows, percent |
+| jain | 0.597 ± 0.052 | 0.949 ± 0.044 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.187 ± 0.127 | 1.467 ± 0.24 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 475.819 ± 140.184 | 452.81 ± 115.307 | average RTT of the probe ping, ms |
+| ping_loss | 39.167 ± 7.108 | 15 ± 0 | probe ping loss, percent |
+| flood_goodput | 2.777 ± 0.181 | 0.093 ± 0.083 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 6.463 ± 1.146 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
 | blocked | 0 ± 0 | 2 ± 0 | flooding hosts blocked or quarantined (ddos, hard) |
 | false_pos | 0 ± 0 | 0 ± 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
-| metered | 0 ± 0 | 10 ± 1.732 | hosts that got a bandwidth meter (burst, police) |
-| actions | 0 ± 0 | 21.667 ± 4.509 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
-| loop_ms | - | 87.6 ± 59.213 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
-| rules | - | 152.667 ± 51.404 | flow rules the app installed during the phase (after only) |
+| metered | 0 ± 0 | 11 ± 0 | hosts that got a bandwidth meter (burst, police) |
+| actions | 0 ± 0 | 25.333 ± 1.155 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 87.9 ± 5.64 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 193.667 ± 12.662 | flow rules the app installed during the phase (after only) |
 
 ## hard (3 runs)
 

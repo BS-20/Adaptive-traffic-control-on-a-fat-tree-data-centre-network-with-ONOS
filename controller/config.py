@@ -65,11 +65,11 @@ DEFAULTS = {
     # Scenario ddos: benign flood load test, emulated hosts only --------------
     "ddos_legit": ("h17:h25@2,h18:h25@2", "legitimate clients of the victim server"),
     "ddos_bulk": ("h21:h22@30", "heavy legitimate user with big packets (false positive check). '' = none"),
-    "ddos_flooders": ("h11:h25,h15:h25", "hosts that send the small-packet flood"),
+    "ddos_flooders": ("h19:h25,h20:h25", "hosts that send the small-packet flood. On the clients' edge switch (e5), so the flood shares their 10 Mbit/s path to the victim"),
     "ddos_flood_rate": (4.0, "payload rate of each flooder, Mbit/s"),
     "ddos_flood_pkt": (64, "flood UDP payload per packet, bytes. 64 B gives about 8000 pkt/s at 4 Mbit/s"),
     "ddos_flood_start": (10, "seconds after the legitimate traffic starts that the flood begins"),
-    "ddos_ping": ("h19:h25", "probe flow: response time of a legitimate client"),
+    "ddos_ping": ("h24:h25", "probe flow: response time of a legitimate client"),
     "legit_pkt": (1470, "UDP payload of every non-flood flow, bytes (iperf default)"),
 
     # Controller app thresholds ----------------------------------------------
@@ -125,6 +125,7 @@ DEFAULTS = {
     "hard_voip": ("h21:h27@3", "legitimate VoIP-like host: small packets at a high rate"),
     "hard_voip_pkt": (120, "VoIP payload, bytes. 3 Mbit/s at 120 B is about 3100 pkt/s"),
     "hard_legit": ("h17:h25@2,h18:h26@2", "normal clients of the two victims"),
+    "hard_ping": ("h19:h25", "probe flow of TC11 (its own: TC4's probe h24 floods in TC11)"),
     "hard_start": (10.0, "seconds after the phase starts that the floods begin"),
     # TC13 hping: Alamri et al.'s test (h1, h2 -> h9 normal, h4 -> h9 hping3 flood after 5 s,
     # up to 500 Mb/s) scaled down 50x to our 10 Mbit/s fabric. Not part of "all".

@@ -13,43 +13,72 @@ ONOS_DEVICES = "http://127.0.0.1:8181/onos/v1/devices"
 ONOS_GUI = "http://127.0.0.1:8181/onos/ui"
 STUDIO_URL = "http://127.0.0.1:8000"
 
-DEMO_DOCKER = ("docker run -d --rm --name dcn-demo --privileged --net=host -v $PWD:/task2 -w /task2 "
-               "-e PYTHONPATH mininet-studio python3 -u dashboard/demo.py --out results/runs/demo_live/<time>")
+# Each step shows the one command its button runs ("show"), then the bash that command runs ("code"),
+# copied from start.sh / run.sh and trimmed to the lines that matter.
+NET_CODE = lambda k: [
+    "# run.sh demo-driver",
+    "curl -u onos:rocks http://127.0.0.1:8181/onos/v1/devices || exit 1   # ONOS must answer",
+    "docker ps -q -f name=^dcn-demo$ | grep -q . && exit 1               # one network at a time",
+    "out=results/runs/demo_live/$(date +%Y-%m-%d_%H%M%S)",
+    "docker run -d --rm --name dcn-demo --privileged --net=host \\",
+    "    -v /var/run/openvswitch:/var/run/openvswitch -v \"$PWD\":/task2 -w /task2 \\",
+    f"    mininet-studio python3 -u dashboard/demo.py --out \"$out\"{' --k 2' if k == 2 else ''}",
+    "docker logs -f dcn-demo > \"$out/driver.log\" &",
+    "# prints driver.log here until 'demo ready', then exits. The network keeps running.",
+    "",
+    "# dashboard/demo.py, inside container dcn-demo:",
+    "#   push netcfg to ONOS -> build the fat-tree in Mininet -> wait until ONOS sees every",
+    "#   switch and link -> pingall -> python3 controller/app.py --features te,police,ddos",
+]
 
 STEPS = [
     {"id": "check", "group": "Prepare", "title": "Check the machine",
-     "what": "Lists what is installed: Python, pytest, Docker, the mininet-studio image, Open vSwitch, ONOS. "
-             "Nothing is changed.",
+     "what": "Lists what is installed. Nothing is started or changed.",
      "show": ["./start.sh check"],
+     "code": ["# start.sh check(): one ok / missing line per test",
+              "/usr/bin/python3 -V",
+              "python3 -c 'import pytest'; python3 -c 'import matplotlib'",
+              "python3 -c 'import markdown, playwright'           # PDF rebuild only",
+              "docker image inspect mininet-studio                # Mininet in Docker",
+              "command -v mn                                      # or Mininet on this machine",
+              "test -S /var/run/openvswitch/db.sock               # Open vSwitch running",
+              "curl -u onos:rocks http://127.0.0.1:8181/onos/v1/devices   # ONOS answers 200",
+              "test -x ~/.venvs/dcn-task2/bin/python              # ML venv, ./run.sh train only"],
      "argv": ["./start.sh", "check"]},
-    {"id": "onos", "group": "Prepare", "title": "Start the ONOS controller",
-     "what": "ONOS 2.7.0 runs in Docker with the OpenFlow, reactive forwarding (fwd) and GUI apps. "
-             "The step waits until its REST API answers on port 8181.",
-     "show": ["docker start onos",
-              "# first time only:",
-              "docker run -d --name onos -p 8181:8181 -p 6653:6653 -p 8101:8101 \\",
-              "    -e ONOS_APPS=drivers,openflow,fwd,gui2 onosproject/onos:2.7.0",
-              "curl -u onos:rocks http://127.0.0.1:8181/onos/v1/devices   # repeated until it answers"],
+    {"id": "onos", "group": "Prepare", "title": "Start the ONOS controller", "url": ONOS_GUI, "url_label": "Open the ONOS GUI",
+     "what": "ONOS 2.7.0 is the SDN controller. It runs in a Docker container named onos. When it is up, "
+             "'Open the ONOS GUI' shows its own topology view (log in with onos / rocks).",
+     "show": ["./start.sh onos"],
+     "code": ["# start.sh start_onos()",
+              "if curl -u onos:rocks http://127.0.0.1:8181/onos/v1/devices; then",
+              "  echo 'ONOS already up'; exit 0",
+              "fi",
+              "if docker ps -a --format '{{.Names}}' | grep -qx onos; then",
+              "  docker start onos                     # every time after the first",
+              "else",
+              "  # first time only: create the container",
+              "  # 8181 = GUI + REST, 6653 = OpenFlow (switches connect here), 8101 = ONOS shell",
+              "  docker run -d --name onos -p 8181:8181 -p 6653:6653 -p 8101:8101 \\",
+              "      -e ONOS_APPS=drivers,openflow,fwd,gui2 onosproject/onos:2.7.0",
+              "fi",
+              "until curl -u onos:rocks http://127.0.0.1:8181/onos/v1/devices; do sleep 2; done   # up to 3 min",
+              "",
+              "# Ctrl-C on the dashboard later runs: docker stop onos   (the container stays)"],
      "argv": ["./start.sh", "onos"]},
-    {"id": "onos_gui", "group": "Prepare", "title": "Open the ONOS GUI", "kind": "open", "url": ONOS_GUI,
-     "what": "ONOS's own web GUI, in a new tab. Log in with onos / rocks. Its topology view fills in as soon as "
-             "a network is started below.",
-     "show": [ONOS_GUI, "user: onos   password: rocks"]},
     {"id": "intro", "group": "Intro: k=2", "title": "Start a small k=2 fat-tree", "kind": "net", "k": 2,
      "what": "A tiny fat-tree to show the moving parts: 1 core switch, 2 aggregation, 2 edge switches and 8 "
-             "hosts. Mininet builds it, the switches connect to ONOS over OpenFlow 1.3, pingall teaches ONOS "
-             "every host, then our controller app starts.",
-     "show": ["./run.sh demo-driver --k 2",
-              DEMO_DOCKER + " --k 2",
-              "# inside: push netcfg to ONOS, start Mininet, wait for discovery, pingall,",
-              "#         python3 controller/app.py --features te,police,ddos"],
+             "hosts. Mininet builds it, the switches connect to ONOS over OpenFlow 1.3, then our controller "
+             "app starts.",
+     "show": ["./run.sh demo-driver --k 2"], "code": NET_CODE(2),
      "argv": ["./run.sh", "demo-driver", "--k", "2"]},
     {"id": "miniedit", "group": "Look at the topology", "title": "Open it in MiniEdit (Mininet's GUI)",
-     "optional": True,
-     "what": "Mininet's own editor with the k=4 fat-tree drawn in it, for a look at the layout. It only "
-             "draws. Close the window when you are done.",
-     "show": ["./run.sh miniedit_open --k 4",
-              "# writes results/fattree_k4.mn from network/fattree.py and opens it in tools/miniedit.py"],
+     "optional": True, "follow_k": True,       # --k follows the running network (k=2 or k=4), 4 when none is up
+     "what": "Mininet's own editor with the fat-tree drawn in it: the same k as the network that is running, "
+             "k=4 when none is. It only draws: nothing is started. Close the window when you are done.",
+     "show": ["./run.sh miniedit_open --k 4"],
+     "code": ["# tools/miniedit_open.py",
+              "# 1. network/fattree.py builds the k=4 fat-tree and saves it as results/fattree_k4.mn",  # k rewritten per request
+              "# 2. opens that file in tools/miniedit.py (Mininet's editor, Tk window)"],
      "argv": ["./run.sh", "miniedit_open", "--k", "4"]},
     {"id": "studio", "group": "Look at the topology", "title": "Open Mininet Studio", "optional": True,
      "what": "The web GUI for Mininet (github.com/Kio-pon/mininet-studio), on port 8000. It cleans Open "
@@ -60,16 +89,20 @@ STEPS = [
      "kind": "net", "k": 4,
      "what": "The network every test case runs on: 4 core, 8 aggregation and 8 edge switches, 32 hosts, "
              "10 Mbit/s fabric links. Same steps as the k=2 network. After this, open Network or Test cases.",
-     "show": ["./run.sh demo-driver", DEMO_DOCKER,
-              "# inside: push netcfg, start Mininet (20 switches, 32 hosts), wait for ONOS, pingall,",
-              "#         python3 controller/app.py --features te,police,ddos"],
+     "show": ["./run.sh demo-driver"], "code": NET_CODE(4),
      "argv": ["./run.sh", "demo-driver"]},
     {"id": "stop", "group": "Finish", "title": "Stop the network",
      "what": "Stops every flow, brings links back up, stops the app and removes its rules from ONOS, then "
-             "stops Mininet. ONOS keeps running.",
-     "show": ["./run.sh demo-stop", "# writes {\"action\": \"shutdown\"} to the run's demo_cmds.jsonl, waits for dcn-demo"],
+             "stops Mininet. ONOS keeps running. Closing the dashboard (Ctrl-C) does this too, and stops ONOS.",
+     "show": ["./run.sh demo-stop"],
+     "code": ["# run.sh demo-stop",
+              "d=$(ls -1dt results/runs/demo_live/*/ | head -1)            # newest network run",
+              "echo '{\"id\": \"exit\", \"action\": \"shutdown\"}' >> \"$d/demo_cmds.jsonl\"",
+              "# demo.py reads that line: stops flows, links up, stops app.py, removes its rules, stops Mininet",
+              "timeout 60 docker wait dcn-demo || docker stop -t 20 dcn-demo"],
      "argv": ["./run.sh", "demo-stop"]},
 ]
+
 BY_ID = {s["id"]: s for s in STEPS}
 
 
@@ -111,10 +144,23 @@ def refuse(step, f):
     return None
 
 
+def with_k(step, k):
+    """A follow_k step with --k set to the running network's k (4 when none is up)."""
+    if not step.get("follow_k"):
+        return step
+    k = str(k or 4)
+    sub = lambda x: x.replace("k=4", f"k={k}").replace("--k 4", f"--k {k}").replace("fattree_k4", f"fattree_k{k}")
+    return dict(step, argv=[*step["argv"][:-1], k], show=[sub(x) for x in step["show"]],
+                code=[sub(x).split("  # k rewritten")[0] for x in step.get("code", [])])
+
+
 class Jobs:
     def __init__(self):
         self.jobs, self.lock = {}, threading.Lock()
         os.makedirs(LOGS, exist_ok=True)
+        for f in os.listdir(LOGS):                  # a fresh dashboard starts clean: no output from last time
+            if f.endswith(".log"):
+                os.remove(os.path.join(LOGS, f))
 
     def state(self, sid):
         j = self.jobs.get(sid)
@@ -129,7 +175,7 @@ class Jobs:
         return {"status": status, "rc": rc, "started": j["started"], "ended": j.get("ended"),
                 "log": os.path.relpath(j["log"], ROOT)}
 
-    def start(self, sid):
+    def start(self, sid, k=None):
         step = BY_ID.get(sid)
         if not step:
             raise ValueError(f"no step {sid!r}")
@@ -145,6 +191,7 @@ class Jobs:
                     f.write(f"$ open {step['url']}\n")
                 self.jobs[sid] = {"proc": None, "rc": 0, "started": time.time(), "log": log}
                 return self.state(sid)
+            step = with_k(step, k)
             fh = open(log, "w")
             fh.write("$ " + " ".join(step["argv"]) + "\n")
             fh.flush()
@@ -169,3 +216,26 @@ class Jobs:
             f.seek(max(0, since))
             data = f.read(256 * 1024)
         return data.decode("utf-8", "replace"), since + len(data)
+
+
+def shutdown(jobs, say=print):
+    """Ctrl-C on ./start.sh dashboard: stop running steps, the network, Mininet Studio, then ONOS.
+    ONOS is stopped, not removed, so the next ./start.sh onos is a quick 'docker start onos'."""
+    for sid, j in list(jobs.jobs.items()):
+        if j.get("proc") and j["proc"].poll() is None:
+            say(f"  stopping step {sid}")
+            os.killpg(j["proc"].pid, signal.SIGTERM)
+    def sh(argv, t):
+        try:
+            subprocess.run(argv, cwd=ROOT, timeout=t, stdin=subprocess.DEVNULL)
+        except (OSError, subprocess.TimeoutExpired) as e:
+            say(f"  {' '.join(argv)}: {e}")
+    if container_running("dcn-demo"):
+        say("  stopping the network: ./run.sh demo-stop")
+        sh(["./run.sh", "demo-stop"], 90)
+    if container_running("mininet-studio"):
+        say("  stopping Mininet Studio: mininet-studio stop")
+        sh(["mininet-studio", "stop"], 60)
+    if container_running("onos"):
+        say("  stopping ONOS: docker stop onos   (kept for next time: ./start.sh onos runs docker start onos)")
+        sh(["docker", "stop", "-t", "5", "onos"], 30)   # onos-service ignores SIGTERM: it always ends in a kill

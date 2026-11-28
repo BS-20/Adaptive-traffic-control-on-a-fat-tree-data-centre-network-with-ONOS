@@ -135,7 +135,7 @@ Every 2 s (\texttt{app.py}):
 \end{enumerate}
 \medskip
 \small Each action goes to \texttt{events.csv} with its reason, for example\\
-\texttt{BLOCK h11 P=0.97 (avg\_bytes=106, pps=1573) at e3 port 5, hold 10 s}
+\texttt{BLOCK h19 P=1.00 (avg\_bytes=106, over\_s=6, growth=6.37) at e5 port 5, hold 10 s}
 \end{frame}
 
 % ------------------------------------------------------------------
@@ -339,7 +339,7 @@ Loop time is one round of polling ONOS, deciding and acting.
 \column{0.52\textwidth}
 \small h4 floods victim h9 with \texttt{hping3 -{}-udp} at 10 Mbit/s. Alamri et al.\ [A1] used 500 Mbit/s: $500/50$ fits our 10 Mbit/s links.
 h1 and h2 are normal users of h9.\\[4pt]
-A different flood tool, the same detector, the same 6 s. One run so far.
+A different flood tool, the same detector, blocked in 6.2 s. One run so far.
 \end{columns}
 \medskip
 \centering\fig{hping_timeline.png}{width=\linewidth,height=3.3cm,keepaspectratio}
@@ -362,12 +362,13 @@ A different flood tool, the same detector, the same 6 s. One run so far.
 
 % ------------------------------------------------------------------
 \begin{frame}{Conclusions}
-\small
+\footnotesize
 \begin{itemize}
   \item One ONOS app handles congestion, unfair bandwidth and floods, with a different action for each
-  \item With all three problems at once (TC7), fairness rises from 0.49 to 0.93 and flood traffic at the victim falls from 2.5 to 0.1 Mbit/s
+  \item TC4: flooders on the clients' own edge switch cost the clients 47\,\% of their packets. The app blocks them in 7.1 s and loss falls to 4\,\%
+  \item With all three problems at once (TC7), fairness rises from 0.60 to 0.95 and flood traffic at the victim falls from 2.8 to 0.1 Mbit/s
   \item The new pipeline beats the 16 Nov version where it matters:
-  \begin{itemize}\small
+  \begin{itemize}\footnotesize
     \item TC9: a lone heavy user keeps 6.3 Mbit/s. The old fixed cap cut it to 4.9 and metered 2 hosts
     \item TC11: all 5 hidden flooders stopped, 0 false positives. The old rule stopped none and blocked the VoIP host
   \end{itemize}

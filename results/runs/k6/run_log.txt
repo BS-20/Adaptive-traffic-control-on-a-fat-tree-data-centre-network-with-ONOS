@@ -199,3 +199,5 @@ rep 1 pingall loss %: 0.0
 | rules | - | 45 | flow rules the app installed during the phase (after only) |
 
 figures: python3 analyse.py results/runs/k6_s3
+
+# 2026-11-28: flood scenarios re-recorded with {'ddos_flooders': 'h21:h46,h37:h46'} (flooders on the clients' edge switch). Old runs in _archive/runs_before_flood_fix_2026-11-28/k6

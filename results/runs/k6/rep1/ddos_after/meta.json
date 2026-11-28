@@ -1,65 +1,65 @@
 {
- "scenario": "ddos",
- "phase": "after",
- "rep": 1,
- "settle": 15,
- "duration": 40,
- "flows": [
-  {
-   "src": "h19",
-   "dst": "h46",
-   "rate": 2.0,
-   "role": "legit",
-   "pkt": 1470,
-   "offset": 0.0,
-   "port": 5001,
-   "log": "iperf_0_h19-h46.log"
+  "scenario": "ddos",
+  "phase": "after",
+  "rep": 1,
+  "settle": 15,
+  "duration": 40,
+  "flows": [
+    {
+      "src": "h19",
+      "dst": "h46",
+      "rate": 2.0,
+      "role": "legit",
+      "pkt": 1470,
+      "offset": 0.0,
+      "port": 5001,
+      "log": "iperf_0_h19-h46.log"
+    },
+    {
+      "src": "h20",
+      "dst": "h46",
+      "rate": 2.0,
+      "role": "legit",
+      "pkt": 1470,
+      "offset": 0.0,
+      "port": 5002,
+      "log": "iperf_1_h20-h46.log"
+    },
+    {
+      "src": "h28",
+      "dst": "h29",
+      "rate": 30.0,
+      "role": "bulk",
+      "pkt": 1470,
+      "offset": 0.0,
+      "port": 5003,
+      "log": "iperf_2_h28-h29.log"
+    },
+    {
+      "src": "h21",
+      "dst": "h46",
+      "rate": 4.0,
+      "role": "flood",
+      "pkt": 64,
+      "offset": 10.0,
+      "port": 5004,
+      "log": "iperf_3_h21-h46.log"
+    },
+    {
+      "src": "h37",
+      "dst": "h46",
+      "rate": 4.0,
+      "role": "flood",
+      "pkt": 64,
+      "offset": 10.0,
+      "port": 5005,
+      "log": "iperf_4_h37-h46.log"
+    }
+  ],
+  "ping": {
+    "src": "h22",
+    "dst": "h46",
+    "log": "ping_h22-h46.log"
   },
-  {
-   "src": "h20",
-   "dst": "h46",
-   "rate": 2.0,
-   "role": "legit",
-   "pkt": 1470,
-   "offset": 0.0,
-   "port": 5002,
-   "log": "iperf_1_h20-h46.log"
-  },
-  {
-   "src": "h28",
-   "dst": "h29",
-   "rate": 30.0,
-   "role": "bulk",
-   "pkt": 1470,
-   "offset": 0.0,
-   "port": 5003,
-   "log": "iperf_2_h28-h29.log"
-  },
-  {
-   "src": "h37",
-   "dst": "h46",
-   "rate": 4.0,
-   "role": "flood",
-   "pkt": 64,
-   "offset": 10.0,
-   "port": 5004,
-   "log": "iperf_3_h37-h46.log"
-  },
-  {
-   "src": "h40",
-   "dst": "h46",
-   "rate": 4.0,
-   "role": "flood",
-   "pkt": 64,
-   "offset": 10.0,
-   "port": 5005,
-   "log": "iperf_4_h40-h46.log"
-  }
- ],
- "ping": {
-  "src": "h22",
-  "dst": "h46",
-  "log": "ping_h22-h46.log"
- },
- "t0": 1795574081.924862
+  "t0": 1795868812.523353
 }

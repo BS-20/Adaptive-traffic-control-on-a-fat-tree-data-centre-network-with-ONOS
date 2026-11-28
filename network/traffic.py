@@ -73,7 +73,7 @@ def plan(cfg, key, clients, servers, rng):
         for spec, pps in (("hard_slow", cfg["hard_slow_pps"]), ("hard_dist", cfg["hard_dist_pps"])):
             flows += [dict(src=s, dst=d, rate=pps_rate(pps, fp), role="flood", pkt=fp, offset=start)
                       for s, d, _ in config.parse_flows(cfg[spec], 1.0)]
-        ping = cfg["ddos_ping"]
+        ping = cfg["hard_ping"]
     else:
         raise ValueError(f"unknown scenario {key!r}")
     if not flows:

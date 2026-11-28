@@ -123,8 +123,10 @@ def analyse_run(run_dir):
             panels = []
             for rec in [r for r in records if r["scenario"] == sc and r["rep"] == rep]:
                 _, _, timeline = measure.phase_metrics(rec["dir"])
-                series = {}
+                series, bulk = {}, set()
                 for flow, role, t, mbps in timeline:
+                    if role == "bulk":                   # 30 Mbit/s trap flow: it would flatten every other line
+                        bulk.add(flow); continue
                     series.setdefault(flow + (f" ({role})" if role in ("flood", "bulk") else ""), []).append((t, mbps))
                 meta = json.load(open(os.path.join(rec["dir"], "meta.json")))
                 marks = [(f["offset"], "flood start") for f in meta["flows"] if f["role"] == "flood"][:1]
@@ -132,7 +134,8 @@ def analyse_run(run_dir):
                     if e["event"] in ("REROUTE", "METER", "BLOCK", "RESTORE", "RELEASE", "UNBLOCK"):
                         marks.append((round(e["time"] - meta["t0"], 1), f"{e['event']} {e['subject']}"))
                 panels.append((rec["phase"], series, marks))
-            timeline_figure(plt, panels, f"{sc}, rep {rep}: per-second goodput",
+            note = f" (bulk {', '.join(sorted(bulk)).replace('-', '>')} at ~30 Mbit/s not drawn)" if bulk else ""
+            timeline_figure(plt, panels, f"{sc}, rep {rep}: per-second goodput{note}",
                             os.path.join(out, f"{sc}_timeline_rep{rep}.png"))
         bars_figure(plt, sc, stats, os.path.join(out, f"{sc}_before_after.png"), len(reps))
     print("figures in", out)

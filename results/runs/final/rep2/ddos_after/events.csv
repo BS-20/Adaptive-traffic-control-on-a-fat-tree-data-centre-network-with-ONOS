@@ -1,7 +1,7 @@
 time,feature,event,subject,detail
-1795570352.21,app,START,ddos,"poll 2 s, police adaptive, detect xgboost models/xgb.json"
-1795570366.22,ddos,NORMAL,h21,"P=0.00 (pps=2628, over_s=6, growth=31.788)"
-1795570368.22,ddos,NORMAL,h17,"P=0.00 (over_s=6, growth=2.157, dst_share=0.5)"
-1795570368.22,ddos,NORMAL,h18,"P=0.00 (over_s=6, growth=2.157, dst_share=0.5)"
-1795570376.23,ddos,BLOCK,h11,"P=1.00 (avg_bytes=106, over_s=6, growth=6.153) at e3 port 5, hold 10 s"
-1795570376.23,ddos,BLOCK,h15,"P=1.00 (avg_bytes=106, over_s=6, growth=6.372) at e4 port 5, hold 10 s"
+1795867469.38,app,START,ddos,"poll 2 s, police adaptive, detect xgboost models/xgb.json"
+1795867483.41,ddos,NORMAL,h21,"P=0.00 (pps=2632.5, over_s=6, growth=31.841)"
+1795867485.4,ddos,NORMAL,h17,"P=0.00 (over_s=6, growth=2.159, dst_share=0.5)"
+1795867485.4,ddos,NORMAL,h18,"P=0.00 (over_s=6, growth=2.157, dst_share=0.5)"
+1795867493.41,ddos,BLOCK,h19,"P=1.00 (avg_bytes=106, over_s=6, growth=6.699) at e5 port 5, hold 10 s"
+1795867493.41,ddos,BLOCK,h20,"P=1.00 (avg_bytes=106, over_s=6, growth=6.694) at e5 port 6, hold 10 s"

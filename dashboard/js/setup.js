@@ -2,7 +2,7 @@
 // it runs, a Run button, and its output tailed like a terminal.
 import { h, get, post, snack, icon, sourceLine } from "./ui.js";
 
-let el, selected = null, offset = 0, termId = null, tailTimer = 0, lastSig = "";
+let el, store_, selected = null, termId = null, tailTimer = 0, lastSig = "";
 
 export function mount(root, store) {
   el = h("div", { class: "view" },
@@ -26,6 +26,7 @@ function firstOpen(steps) {
 
 export function update(store, why) {
   if (!el) return;
+  store_ = store;
   const steps = store.steps;
   if (!steps.length) return;
   const sig = JSON.stringify(steps.map(s => [s.id, s.state.status, s.blocked])) + selected + JSON.stringify(store.facts);
@@ -64,6 +65,11 @@ function cmdBlock(lines) {
     l.trim().startsWith("#") ? h("span", { class: "c" }, l) : l.startsWith("http") ? l : ["$ ", l]]));
 }
 
+function codeBlock(lines) {           // the bash a step's command runs, shown as-is
+  return h("pre", { class: "cmd" }, lines.map((l, i) => [i ? "\n" : "",
+    l.trim().startsWith("#") ? h("span", { class: "c" }, l) : l]));
+}
+
 function renderDetail(store) {
   const s = store.steps.find(x => x.id === selected);
   const box = el.querySelector("#detail");
@@ -78,7 +84,7 @@ function renderDetail(store) {
       : h("button", { class: "btn filled", disabled: running || !!s.blocked || !store.local || null, onclick: () => run(s) },
           icon("run"), st === "done" || st === "failed" ? "Run again" : "Run"),
     running ? h("button", { class: "btn outlined danger", onclick: () => stop(s) }, icon("stop"), "Stop") : null,
-    s.url && !isOpen && st === "done" ? h("button", { class: "btn tonal", onclick: () => window.open(s.url, "_blank") }, icon("open"), "Open it") : null,
+    s.url && !isOpen && st === "done" ? h("button", { class: "btn tonal", onclick: () => window.open(s.url, "_blank") }, icon("open"), s.url_label || "Open it") : null,
     s.kind === "net" && st === "done" ? h("button", { class: "btn tonal", onclick: () => (location.hash = "network") }, "Go to Network") : null,
     h("span", { class: "grow" }),
     next ? h("button", { class: "btn text", onclick: () => { selected = next.id; lastSig = ""; update(store); } }, `Next: ${next.title}`) : null);
@@ -92,6 +98,7 @@ function renderDetail(store) {
       !store.local ? h("div", { class: "blocked", style: { marginTop: "12px" } }, "This dashboard listens on the network, so it does not run commands. Open it on 127.0.0.1.") : null,
       h("div", { class: "term-head" }, h("h3", {}, isOpen ? "Address" : "Commands this step runs")),
       cmdBlock(s.show),
+      s.code ? [h("div", { class: "term-head" }, h("h3", {}, "What that command runs")), codeBlock(s.code)] : null,
       h("div", { style: { marginTop: "14px" } }, actions),
       isOpen ? null : h("div", {},
         h("div", { class: "term-head" }, h("h3", {}, "Output"), h("span", { class: "small muted", id: "termstate" }, termLabel(s))),
@@ -124,38 +131,48 @@ function colour(text) {
 }
 
 function startTail(s) {
+  // Every second: fetch the whole log and redraw it if it changed. Stateless on purpose: no byte offsets,
+  // so a re-render, a re-run or a slow reply can never leave the terminal empty or doubled.
   clearInterval(tailTimer);
   if (s.kind === "open") return;
   termId = s.id;
-  offset = 0;
   const pull = async () => {
     try {
-      const r = await get(`/api/steps/log?id=${s.id}&since=${offset}`);
-      if (!el || termId !== s.id) return;
-      const t = el.querySelector("#term");
-      if (t && r.text) {
-        offset = r.offset;
+      const r = await get(`/api/steps/log?id=${s.id}&since=0`);
+      const t = el && termId === s.id ? el.querySelector("#term") : null;
+      if (!t) return;
+      if (t._text !== r.text) {
         const atEnd = t.scrollTop + t.clientHeight >= t.scrollHeight - 30;
-        t.append(colour(r.text));
+        t.replaceChildren(colour(r.text));
+        t._text = r.text;
         if (atEnd) t.scrollTop = t.scrollHeight;
       }
       const ts = el.querySelector("#termstate");
       if (ts) ts.textContent = termLabel({ state: r.state });
-      if (r.state.status !== "running") clearInterval(tailTimer);
-    } catch { /* retry next tick */ }
+    } catch { /* server restarting: next tick */ }
   };
   pull();
-  tailTimer = setInterval(pull, 700);
+  tailTimer = setInterval(pull, 1000);
 }
 
 async function run(s) {
   try {
     if (s.kind === "open") window.open(s.url, "_blank");
-    await post("/api/steps/run", { id: s.id });
+    const r = await post("/api/steps/run", { id: s.id });
+    applyState(s, r);
     snack(s.kind === "open" ? `Opened ${s.url}` : `Started: ${s.title}`);
   } catch (e) { snack(e.message, true); }
 }
 async function stop(s) {
-  try { await post("/api/steps/stop", { id: s.id }); snack(`Stopped: ${s.title}`); }
+  try { applyState(s, await post("/api/steps/stop", { id: s.id })); snack(`Stopped: ${s.title}`); }
   catch (e) { snack(e.message, true); }
+}
+// Show the new job at once: fresh terminal, Running chip, tail from byte 0. Without this the view
+// waits for the 2 s steps poll, which misses a job that ends inside 2 s and keeps the old log.
+function applyState(s, r) {
+  if (!r?.state || !store_) return;
+  const live = store_.steps.find(x => x.id === s.id);
+  if (live) live.state = r.state;
+  lastSig = "";
+  update(store_);
 }

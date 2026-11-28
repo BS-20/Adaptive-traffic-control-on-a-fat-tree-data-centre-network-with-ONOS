@@ -2,49 +2,715 @@
 Server listening on UDP port 5001
 UDP buffer size:  208 KByte (default)
 ------------------------------------------------------------
-[  1] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56393
+[  1] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
 [ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
-[  1] 0.0000-1.0000 sec  0.255 MBytes  2.14 Mbits/sec   0.017 ms 0/182 (0%)
-[  1] 0.0000-1.0000 sec  1 datagrams received out-of-order
-[  1] 1.0000-2.0000 sec  0.250 MBytes  2.09 Mbits/sec   0.021 ms 0/178 (0%)
-[  1] 2.0000-3.0000 sec  0.251 MBytes  2.11 Mbits/sec   0.011 ms 0/179 (0%)
-[  1] 3.0000-4.0000 sec  0.250 MBytes  2.09 Mbits/sec   0.013 ms 0/178 (0%)
-[  1] 4.0000-5.0000 sec  0.250 MBytes  2.09 Mbits/sec   0.028 ms 0/178 (0%)
-[  1] 5.0000-6.0000 sec  0.251 MBytes  2.11 Mbits/sec   0.019 ms 0/179 (0%)
-[  1] 6.0000-7.0000 sec  0.250 MBytes  2.09 Mbits/sec   0.018 ms 0/178 (0%)
-[  1] 7.0000-8.0000 sec  0.250 MBytes  2.09 Mbits/sec   0.013 ms 0/178 (0%)
-[  1] 8.0000-9.0000 sec  0.251 MBytes  2.11 Mbits/sec   0.010 ms 0/179 (0%)
-[  1] 9.0000-10.0000 sec  0.250 MBytes  2.09 Mbits/sec   0.012 ms 0/178 (0%)
-[  1] 10.0000-11.0000 sec  0.250 MBytes  2.09 Mbits/sec   0.002 ms 0/178 (0%)
-[  1] 11.0000-12.0000 sec  0.220 MBytes  1.85 Mbits/sec   1.881 ms 0/157 (0%)
-[  1] 12.0000-13.0000 sec  0.185 MBytes  1.55 Mbits/sec   1.925 ms 0/132 (0%)
-[  1] 13.0000-14.0000 sec  0.184 MBytes  1.54 Mbits/sec   2.177 ms 0/131 (0%)
-[  1] 14.0000-15.0000 sec  0.181 MBytes  1.52 Mbits/sec   2.117 ms 0/129 (0%)
-[  1] 15.0000-16.0000 sec  0.186 MBytes  1.56 Mbits/sec   1.750 ms 0/133 (0%)
-[  1] 16.0000-17.0000 sec  0.231 MBytes  1.94 Mbits/sec   0.898 ms 8/173 (4.6%)
-[  1] 17.0000-18.0000 sec  0.222 MBytes  1.86 Mbits/sec   0.916 ms 20/178 (11%)
-[  1] 18.0000-19.0000 sec  0.238 MBytes  2.00 Mbits/sec   0.760 ms 8/178 (4.5%)
-[  1] 19.0000-20.0000 sec  0.227 MBytes  1.91 Mbits/sec   0.883 ms 18/180 (10%)
-[  1] 20.0000-21.0000 sec  0.226 MBytes  1.89 Mbits/sec   0.860 ms 17/178 (9.6%)
-[  1] 21.0000-22.0000 sec  0.241 MBytes  2.02 Mbits/sec   0.740 ms 7/179 (3.9%)
-[  1] 22.0000-23.0000 sec  0.250 MBytes  2.09 Mbits/sec   0.629 ms 0/178 (0%)
-[  1] 23.0000-24.0000 sec  0.245 MBytes  2.06 Mbits/sec   0.543 ms 3/178 (1.7%)
-[  1] 24.0000-25.0000 sec  0.248 MBytes  2.08 Mbits/sec   1.056 ms 1/178 (0.56%)
-[  1] 25.0000-26.0000 sec  0.350 MBytes  2.94 Mbits/sec   2.874 ms 2/252 (0.79%)
-[  1] 26.0000-27.0000 sec  0.449 MBytes  3.76 Mbits/sec   0.054 ms 0/320 (0%)
-[  1] 27.0000-28.0000 sec  0.250 MBytes  2.09 Mbits/sec   0.012 ms 0/178 (0%)
-[  1] 28.0000-29.0000 sec  0.250 MBytes  2.09 Mbits/sec   0.005 ms 0/178 (0%)
-[  1] 29.0000-30.0000 sec  0.251 MBytes  2.11 Mbits/sec   0.010 ms 0/179 (0%)
-[  1] 30.0000-31.0000 sec  0.250 MBytes  2.09 Mbits/sec   0.010 ms 0/178 (0%)
-[  1] 31.0000-32.0000 sec  0.250 MBytes  2.09 Mbits/sec   0.008 ms 0/178 (0%)
-[  1] 32.0000-33.0000 sec  0.251 MBytes  2.11 Mbits/sec   0.006 ms 0/179 (0%)
-[  1] 33.0000-34.0000 sec  0.250 MBytes  2.09 Mbits/sec   0.013 ms 0/178 (0%)
-[  1] 34.0000-35.0000 sec  0.250 MBytes  2.09 Mbits/sec   0.013 ms 0/178 (0%)
-[  1] 35.0000-36.0000 sec  0.251 MBytes  2.11 Mbits/sec   0.020 ms 0/179 (0%)
-[  1] 36.0000-37.0000 sec  0.250 MBytes  2.09 Mbits/sec   0.010 ms 0/178 (0%)
-[  1] 37.0000-38.0000 sec  0.250 MBytes  2.09 Mbits/sec   0.019 ms 0/178 (0%)
-[  1] 38.0000-39.0000 sec  0.251 MBytes  2.11 Mbits/sec   0.010 ms 0/179 (0%)
-[  1] 39.0000-39.9978 sec  0.250 MBytes  2.10 Mbits/sec   0.014 ms 0/178 (0%)
-[  1] 0.0000-39.9978 sec  9.89 MBytes  2.07 Mbits/sec   0.014 ms 84/7137 (1.2%)
-[  1] 0.0000-39.9978 sec  1 datagrams received out-of-order
+[  1] 0.0000-1.0000 sec  0.191 MBytes  1.60 Mbits/sec   1.943 ms 0/136 (0%)
+[  1] 0.0000-1.0000 sec  2 datagrams received out-of-order
+[  1] 1.0000-2.0000 sec  0.186 MBytes  1.56 Mbits/sec   1.933 ms 0/133 (0%)
+[  1] 2.0000-3.0000 sec  0.181 MBytes  1.52 Mbits/sec   2.144 ms 0/129 (0%)
+[  1] 3.0000-4.0000 sec  0.181 MBytes  1.52 Mbits/sec   2.245 ms 0/129 (0%)
+[  1] 4.0000-5.0000 sec  0.202 MBytes  1.69 Mbits/sec   0.766 ms 12/156 (7.7%)
+[  1] 5.0000-6.0000 sec  0.224 MBytes  1.88 Mbits/sec   0.609 ms 18/178 (10%)
+[  1] 6.0000-7.0000 sec  0.227 MBytes  1.91 Mbits/sec   0.566 ms 17/179 (9.5%)
+[  1] 7.0000-8.0000 sec  0.202 MBytes  1.69 Mbits/sec   0.625 ms 35/179 (20%)
+[  1] 8.0000-9.0000 sec  0.181 MBytes  1.52 Mbits/sec   0.560 ms 49/178 (28%)
+[  1] 9.0000-10.0000 sec  0.160 MBytes  1.34 Mbits/sec   0.630 ms 64/178 (36%)
+[  1] 10.0000-11.0000 sec  0.136 MBytes  1.14 Mbits/sec   0.761 ms 81/178 (46%)
+[  1] 11.0000-12.0000 sec  0.129 MBytes  1.08 Mbits/sec   1.636 ms 262/354 (74%)
+[  1] 12.0000-13.0000 sec  0.130 MBytes  1.09 Mbits/sec  17.400 ms 72/165 (44%)
+[  1] 12.0000-13.0000 sec  10 datagrams received out-of-order
+[  1] 13.0000-14.0000 sec  0.069 MBytes  0.576 Mbits/sec   4.306 ms 129/178 (72%)
+[  1] 14.0000-15.0000 sec  0.060 MBytes  0.506 Mbits/sec   4.502 ms 135/178 (76%)
+[  1] 15.0000-16.0000 sec  0.164 MBytes  1.38 Mbits/sec   1.438 ms 54/171 (32%)
+[  1] 16.0000-17.0000 sec  0.202 MBytes  1.69 Mbits/sec   1.151 ms 0/144 (0%)
+[  1] 17.0000-18.0000 sec  0.219 MBytes  1.83 Mbits/sec   0.968 ms 0/156 (0%)
+[  1] 18.0000-19.0000 sec  0.216 MBytes  1.81 Mbits/sec   0.915 ms 0/154 (0%)
+[  1] 19.0000-20.0000 sec  0.224 MBytes  1.88 Mbits/sec   0.711 ms 0/160 (0%)
+[  1] 20.0000-21.0000 sec  0.367 MBytes  3.08 Mbits/sec   3.184 ms 0/262 (0%)
+[  1] 21.0000-22.0000 sec  0.356 MBytes  2.99 Mbits/sec   0.010 ms 0/254 (0%)
+[  1] 22.0000-23.0000 sec  0.250 MBytes  2.09 Mbits/sec   0.020 ms 0/178 (0%)
+[  1] 23.0000-24.0000 sec  0.250 MBytes  2.09 Mbits/sec   0.017 ms 0/178 (0%)
+[  1] 24.0000-25.0000 sec  0.251 MBytes  2.11 Mbits/sec   0.010 ms 0/179 (0%)
+[  1] 25.0000-26.0000 sec  0.250 MBytes  2.09 Mbits/sec   0.016 ms 0/178 (0%)
+[  1] 26.0000-27.0000 sec  0.250 MBytes  2.09 Mbits/sec   0.005 ms 0/178 (0%)
+[  1] 27.0000-28.0000 sec  0.226 MBytes  1.89 Mbits/sec   1.847 ms 0/161 (0%)
+[  1] 28.0000-29.0000 sec  0.185 MBytes  1.55 Mbits/sec   1.935 ms 0/132 (0%)
+[  1] 29.0000-30.0000 sec  0.185 MBytes  1.55 Mbits/sec   2.118 ms 0/132 (0%)
+[  1] 30.0000-31.0000 sec  0.182 MBytes  1.53 Mbits/sec   2.270 ms 0/130 (0%)
+[  1] 31.0000-32.0000 sec  0.212 MBytes  1.78 Mbits/sec   0.716 ms 0/151 (0%)
+[  1] 32.0000-33.0000 sec  0.229 MBytes  1.92 Mbits/sec   0.769 ms 0/163 (0%)
+[  1] 33.0000-34.0000 sec  0.231 MBytes  1.94 Mbits/sec   0.906 ms 0/165 (0%)
+[  1] 34.0000-35.0000 sec  0.248 MBytes  2.08 Mbits/sec   0.607 ms 1/178 (0.56%)
+[  1] 35.0000-36.0000 sec  0.250 MBytes  2.09 Mbits/sec   0.558 ms 1/179 (0.56%)
+[  1] 36.0000-37.0000 sec  0.245 MBytes  2.06 Mbits/sec   0.886 ms 3/178 (1.7%)
+[  1] 37.0000-38.0000 sec  0.244 MBytes  2.05 Mbits/sec   0.837 ms 4/178 (2.2%)
+[  1] 38.0000-39.0000 sec  0.247 MBytes  2.07 Mbits/sec   0.745 ms 3/179 (1.7%)
+[  1] 39.0000-40.0000 sec  0.380 MBytes  3.19 Mbits/sec  653.233 ms 74/345 (21%)
+[  1] 39.0000-40.0000 sec  139 datagrams received out-of-order
+[  1] 40.0000-40.8158 sec  0.597 MBytes  6.14 Mbits/sec  144.242 ms 0/46 (0%)
+[  1] 40.0000-40.8158 sec  380 datagrams received out-of-order
+[  1] 0.0000-40.8158 sec  9.12 MBytes  1.87 Mbits/sec  144.242 ms 634/7137 (8.9%)
+[  1] 0.0000-40.8158 sec  531 datagrams received out-of-order
 [  3] WARNING: ack of last datagram failed.
+[  2] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  2] 0.0000-0.0277 sec  0.028 MBytes  8.49 Mbits/sec  53.499 ms 7118/7138 (1e+02%)
+[  2] 0.0000-0.0277 sec  18 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[  3] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  3] 0.0000-0.0141 sec  0.018 MBytes  10.8 Mbits/sec  62.454 ms 7126/7139 (1e+02%)
+[  3] 0.0000-0.0141 sec  9 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[  4] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  4] 0.0000-0.0133 sec  0.014 MBytes  8.85 Mbits/sec  83.585 ms 7130/7140 (1e+02%)
+[  4] 0.0000-0.0133 sec  8 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[  5] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  5] 0.0000-0.0093 sec  0.010 MBytes  8.87 Mbits/sec  97.962 ms 7134/7141 (1e+02%)
+[  5] 0.0000-0.0093 sec  4 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[  6] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  6] 0.0000-0.0133 sec  0.020 MBytes  12.4 Mbits/sec  84.140 ms 7128/7142 (1e+02%)
+[  6] 0.0000-0.0133 sec  10 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[  7] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  7] 0.0000-0.0105 sec  0.015 MBytes  12.3 Mbits/sec  83.458 ms 7132/7143 (1e+02%)
+[  7] 0.0000-0.0105 sec  7 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[  8] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  8] 0.0000-0.0145 sec  0.014 MBytes  8.11 Mbits/sec  79.771 ms 7134/7144 (1e+02%)
+[  8] 0.0000-0.0145 sec  6 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[  9] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  9] 0.0000-0.0084 sec  0.011 MBytes  11.1 Mbits/sec  81.868 ms 7137/7145 (1e+02%)
+[  9] 0.0000-0.0084 sec  4 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 10] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 10] 0.0000-0.0141 sec  0.014 MBytes  8.32 Mbits/sec  84.685 ms 7136/7146 (1e+02%)
+[ 10] 0.0000-0.0141 sec  5 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 11] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 11] 0.0000-0.0141 sec  0.014 MBytes  8.33 Mbits/sec  95.357 ms 7137/7147 (1e+02%)
+[ 11] 0.0000-0.0141 sec  7 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 12] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 12] 0.0000-0.0129 sec  0.017 MBytes  10.9 Mbits/sec  90.601 ms 7136/7148 (1e+02%)
+[ 12] 0.0000-0.0129 sec  9 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 13] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 13] 0.0000-0.0121 sec  0.013 MBytes  8.76 Mbits/sec  93.582 ms 7140/7149 (1e+02%)
+[ 13] 0.0000-0.0121 sec  6 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 14] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 14] 0.0000-0.0117 sec  0.015 MBytes  11.1 Mbits/sec  97.693 ms 7139/7150 (1e+02%)
+[ 14] 0.0000-0.0117 sec  7 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 15] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 15] 0.0000-0.0081 sec  0.014 MBytes  14.5 Mbits/sec  110.867 ms 7141/7151 (1e+02%)
+[ 15] 0.0000-0.0081 sec  6 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 16] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 16] 0.0000-0.0060 sec  0.013 MBytes  17.5 Mbits/sec  97.764 ms 7143/7152 (1e+02%)
+[ 16] 0.0000-0.0060 sec  6 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 17] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 17] 0.0000-0.0145 sec  0.013 MBytes  7.30 Mbits/sec  97.809 ms 7144/7153 (1e+02%)
+[ 17] 0.0000-0.0145 sec  6 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 18] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 18] 0.0000-0.0109 sec  0.017 MBytes  13.0 Mbits/sec  98.139 ms 7142/7154 (1e+02%)
+[ 18] 0.0000-0.0109 sec  8 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 19] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 19] 0.0000-0.0129 sec  0.014 MBytes  9.11 Mbits/sec  119.178 ms 7145/7155 (1e+02%)
+[ 19] 0.0000-0.0129 sec  5 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 20] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 20] 0.0000-0.0121 sec  0.013 MBytes  8.77 Mbits/sec  110.857 ms 7147/7156 (1e+02%)
+[ 20] 0.0000-0.0121 sec  4 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 21] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 21] 0.0000-0.0109 sec  0.015 MBytes  11.9 Mbits/sec  106.439 ms 7146/7157 (1e+02%)
+[ 21] 0.0000-0.0109 sec  8 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 22] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 22] 0.0000-0.0165 sec  0.017 MBytes  8.53 Mbits/sec  112.024 ms 7146/7158 (1e+02%)
+[ 22] 0.0000-0.0165 sec  8 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 23] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 23] 0.0000-0.0093 sec  0.013 MBytes  11.4 Mbits/sec  145.545 ms 7150/7159 (1e+02%)
+[ 23] 0.0000-0.0093 sec  6 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 24] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 24] 0.0000-0.0056 sec  0.006 MBytes  8.33 Mbits/sec  114.095 ms 7156/7160 (1e+02%)
+[ 24] 0.0000-0.0056 sec  2 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 25] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 25] 0.0000-0.0129 sec  0.014 MBytes  9.11 Mbits/sec  102.656 ms 7151/7161 (1e+02%)
+[ 25] 0.0000-0.0129 sec  8 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 26] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 26] 0.0000-0.0141 sec  0.015 MBytes  9.17 Mbits/sec  131.363 ms 7151/7162 (1e+02%)
+[ 26] 0.0000-0.0141 sec  8 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 27] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 27] 0.0000-0.0157 sec  0.013 MBytes  6.74 Mbits/sec  134.132 ms 7154/7163 (1e+02%)
+[ 27] 0.0000-0.0157 sec  5 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 28] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 28] 0.0000-0.0131 sec  0.015 MBytes  9.86 Mbits/sec  126.660 ms 7153/7164 (1e+02%)
+[ 28] 0.0000-0.0131 sec  7 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 29] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 29] 0.0000-0.0143 sec  0.018 MBytes  10.7 Mbits/sec  126.795 ms 7152/7165 (1e+02%)
+[ 29] 0.0000-0.0143 sec  9 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 30] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 30] 0.0000-0.0071 sec  0.008 MBytes  10.0 Mbits/sec  112.614 ms 7160/7166 (1e+02%)
+[ 30] 0.0000-0.0071 sec  4 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 31] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 31] 0.0000-0.0133 sec  0.018 MBytes  11.5 Mbits/sec  127.050 ms 7154/7167 (1e+02%)
+[ 31] 0.0000-0.0133 sec  9 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 32] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 32] 0.0000-0.0107 sec  0.011 MBytes  8.78 Mbits/sec  102.271 ms 7160/7168 (1e+02%)
+[ 32] 0.0000-0.0107 sec  4 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 33] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 33] 0.0000-0.0084 sec  0.010 MBytes  9.75 Mbits/sec  116.201 ms 7162/7169 (1e+02%)
+[ 33] 0.0000-0.0084 sec  2 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 34] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 34] 0.0000-0.0131 sec  0.014 MBytes  8.96 Mbits/sec  121.905 ms 7160/7170 (1e+02%)
+[ 34] 0.0000-0.0131 sec  7 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 35] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 35] 0.0000-0.0131 sec  0.015 MBytes  9.85 Mbits/sec  145.657 ms 7160/7171 (1e+02%)
+[ 35] 0.0000-0.0131 sec  7 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 36] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 36] 0.0000-0.0107 sec  0.013 MBytes  9.88 Mbits/sec  125.981 ms 7163/7172 (1e+02%)
+[ 36] 0.0000-0.0107 sec  6 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 37] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 37] 0.0000-0.0121 sec  0.018 MBytes  12.7 Mbits/sec  142.122 ms 7160/7173 (1e+02%)
+[ 37] 0.0000-0.0121 sec  7 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 38] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 38] 0.0000-0.0107 sec  0.011 MBytes  8.78 Mbits/sec  125.397 ms 7166/7174 (1e+02%)
+[ 38] 0.0000-0.0107 sec  4 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 39] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 39] 0.0000-0.0109 sec  0.015 MBytes  11.9 Mbits/sec  147.241 ms 7164/7175 (1e+02%)
+[ 39] 0.0000-0.0109 sec  9 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 40] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 40] 0.0000-0.0145 sec  0.020 MBytes  11.4 Mbits/sec  115.704 ms 7162/7176 (1e+02%)
+[ 40] 0.0000-0.0145 sec  11 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 41] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 41] 0.0000-0.0156 sec  0.014 MBytes  7.56 Mbits/sec  138.757 ms 7167/7177 (1e+02%)
+[ 41] 0.0000-0.0156 sec  7 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 42] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 42] 0.0000-0.0014 sec  0.003 MBytes  17.4 Mbits/sec  141.090 ms 7136/7138 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 43] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 43] 0.0000-0.0086 sec  0.008 MBytes  8.20 Mbits/sec  131.288 ms 7133/7139 (1e+02%)
+[ 43] 0.0000-0.0086 sec  1 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 44] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 44] 0.0000-0.0121 sec  0.011 MBytes  7.79 Mbits/sec  127.218 ms 7132/7140 (1e+02%)
+[ 44] 0.0000-0.0121 sec  4 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 45] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 45] 0.0000-0.0071 sec  0.008 MBytes  9.97 Mbits/sec  129.064 ms 7132/7138 (1e+02%)
+[ 45] 0.0000-0.0071 sec  2 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 46] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 46] 0.0000-0.0059 sec  0.008 MBytes  12.0 Mbits/sec  145.288 ms 7175/7181 (1e+02%)
+[ 46] 0.0000-0.0059 sec  3 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 47] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 47] 0.0000-0.0024 sec  0.004 MBytes  14.7 Mbits/sec  146.787 ms 7139/7142 (1e+02%)
+[ 47] 0.0000-0.0024 sec  1 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 48] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 48] 0.0000-0.0036 sec  0.007 MBytes  16.3 Mbits/sec  143.649 ms 7134/7139 (1e+02%)
+[ 48] 0.0000-0.0036 sec  2 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 49] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 49] 0.0000-0.0157 sec  0.020 MBytes  10.5 Mbits/sec  121.933 ms 7130/7144 (1e+02%)
+[ 49] 0.0000-0.0157 sec  12 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 50] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 50] 0.0000-0.0010 sec  0.003 MBytes  22.6 Mbits/sec  161.694 ms 7138/7140 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 51] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 51] 0.0000-0.0022 sec  0.003 MBytes  10.5 Mbits/sec  163.290 ms 7183/7185 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 52] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 52] 0.0000-0.0071 sec  0.007 MBytes  8.30 Mbits/sec  153.169 ms 7181/7186 (1e+02%)
+[ 52] 0.0000-0.0071 sec  1 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 53] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 53] 0.0000-0.0036 sec  0.006 MBytes  13.0 Mbits/sec  149.896 ms 7143/7147 (1e+02%)
+[ 53] 0.0000-0.0036 sec  2 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 54] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 54] 0.0000-0.0110 sec  0.014 MBytes  10.7 Mbits/sec  141.283 ms 7138/7148 (1e+02%)
+[ 54] 0.0000-0.0110 sec  7 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 55] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 55] 0.0000-0.0048 sec  0.006 MBytes  9.74 Mbits/sec  147.508 ms 7138/7142 (1e+02%)
+[ 55] 0.0000-0.0048 sec  2 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 56] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 56] 0.0000-0.0058 sec  0.010 MBytes  14.1 Mbits/sec  129.936 ms 7182/7189 (1e+02%)
+[ 56] 0.0000-0.0058 sec  5 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 57] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 57] 0.0000-0.0022 sec  0.004 MBytes  15.7 Mbits/sec  159.983 ms 7187/7190 (1e+02%)
+[ 57] 0.0000-0.0022 sec  1 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 58] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 58] 0.0000-0.0062 sec  0.007 MBytes  9.51 Mbits/sec  164.319 ms 7146/7151 (1e+02%)
+[ 58] 0.0000-0.0062 sec  1 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 59] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 59] 0.0000-0.0036 sec  0.007 MBytes  16.3 Mbits/sec  147.218 ms 7147/7152 (1e+02%)
+[ 59] 0.0000-0.0036 sec  3 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 60] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 60] 0.0000-0.0024 sec  0.004 MBytes  14.8 Mbits/sec  164.946 ms 7141/7144 (1e+02%)
+[ 60] 0.0000-0.0024 sec  1 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 61] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 61] 0.0000-0.0122 sec  0.017 MBytes  11.6 Mbits/sec  146.128 ms 7142/7154 (1e+02%)
+[ 61] 0.0000-0.0122 sec  9 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 62] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 62] 0.0000-0.0036 sec  0.006 MBytes  13.1 Mbits/sec  149.032 ms 7141/7145 (1e+02%)
+[ 62] 0.0000-0.0036 sec  2 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 63] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 63] 0.0000-0.0147 sec  0.020 MBytes  11.2 Mbits/sec  138.451 ms 7142/7156 (1e+02%)
+[ 63] 0.0000-0.0147 sec  10 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 64] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 64] 0.0000-0.0134 sec  0.018 MBytes  11.4 Mbits/sec  122.315 ms 7144/7157 (1e+02%)
+[ 64] 0.0000-0.0134 sec  7 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 65] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 65] 0.0000-0.0147 sec  0.017 MBytes  9.63 Mbits/sec  148.570 ms 7146/7158 (1e+02%)
+[ 65] 0.0000-0.0147 sec  7 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 66] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 66] 0.0000-0.0147 sec  0.017 MBytes  9.63 Mbits/sec  170.674 ms 7147/7159 (1e+02%)
+[ 66] 0.0000-0.0147 sec  7 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 67] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 67] 0.0000-0.0086 sec  0.013 MBytes  12.3 Mbits/sec  142.106 ms 7151/7160 (1e+02%)
+[ 67] 0.0000-0.0086 sec  5 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 68] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 68] 0.0000-0.0064 sec  0.007 MBytes  9.18 Mbits/sec  157.909 ms 7156/7161 (1e+02%)
+[ 68] 0.0000-0.0064 sec  3 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 69] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 69] 0.0000-0.0145 sec  0.017 MBytes  9.73 Mbits/sec  140.853 ms 7150/7162 (1e+02%)
+[ 69] 0.0000-0.0145 sec  9 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 70] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 70] 0.0000-0.0113 sec  0.014 MBytes  10.5 Mbits/sec  161.406 ms 7153/7163 (1e+02%)
+[ 70] 0.0000-0.0113 sec  7 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 71] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 71] 0.0000-0.0109 sec  0.017 MBytes  13.0 Mbits/sec  167.853 ms 7152/7164 (1e+02%)
+[ 71] 0.0000-0.0109 sec  6 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 72] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 72] 0.0000-0.0161 sec  0.018 MBytes  9.52 Mbits/sec  129.359 ms 7152/7165 (1e+02%)
+[ 72] 0.0000-0.0161 sec  8 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 73] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 73] 0.0000-0.0052 sec  0.010 MBytes  15.9 Mbits/sec  170.307 ms 7159/7166 (1e+02%)
+[ 73] 0.0000-0.0052 sec  4 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 74] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 74] 0.0000-0.0100 sec  0.014 MBytes  11.7 Mbits/sec  146.337 ms 7157/7167 (1e+02%)
+[ 74] 0.0000-0.0100 sec  7 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 75] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 75] 0.0000-0.0149 sec  0.015 MBytes  8.69 Mbits/sec  150.186 ms 7157/7168 (1e+02%)
+[ 75] 0.0000-0.0149 sec  7 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 76] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 76] 0.0000-0.0097 sec  0.008 MBytes  7.30 Mbits/sec  166.616 ms 7163/7169 (1e+02%)
+[ 76] 0.0000-0.0097 sec  2 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 77] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 77] 0.0000-0.0099 sec  0.010 MBytes  8.33 Mbits/sec  152.913 ms 7163/7170 (1e+02%)
+[ 77] 0.0000-0.0099 sec  5 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 78] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+recvmsg failed: Connection refused
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 78] 0.0000-0.0061 sec  0.007 MBytes  9.62 Mbits/sec  155.644 ms 7097/7103 (1e+02%)
+[ 78] 0.0000-0.0061 sec  4 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 79] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 79] 0.0000-0.0217 sec  0.025 MBytes  9.74 Mbits/sec  141.185 ms 7154/7172 (1e+02%)
+[ 79] 0.0000-0.0217 sec  10 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 80] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 80] 0.0000-0.0121 sec  0.017 MBytes  11.7 Mbits/sec  161.197 ms 7161/7173 (1e+02%)
+[ 80] 0.0000-0.0121 sec  9 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 81] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 81] 0.0000-0.0132 sec  0.011 MBytes  7.12 Mbits/sec  182.792 ms 7166/7174 (1e+02%)
+[ 81] 0.0000-0.0132 sec  3 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 82] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 82] 0.0000-0.0109 sec  0.013 MBytes  9.74 Mbits/sec  164.180 ms 7166/7175 (1e+02%)
+[ 82] 0.0000-0.0109 sec  7 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 83] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 83] 0.0000-0.0109 sec  0.017 MBytes  13.0 Mbits/sec  170.865 ms 7164/7176 (1e+02%)
+[ 83] 0.0000-0.0109 sec  6 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 84] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 84] 0.0000-0.0133 sec  0.011 MBytes  7.08 Mbits/sec  157.230 ms 7169/7177 (1e+02%)
+[ 84] 0.0000-0.0133 sec  5 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 85] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 85] 0.0000-0.0109 sec  0.017 MBytes  12.9 Mbits/sec  173.023 ms 7166/7178 (1e+02%)
+[ 85] 0.0000-0.0109 sec  7 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 86] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 86] 0.0000-0.0120 sec  0.013 MBytes  8.84 Mbits/sec  187.883 ms 7170/7179 (1e+02%)
+[ 86] 0.0000-0.0120 sec  4 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 87] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 87] 0.0000-0.0086 sec  0.014 MBytes  13.8 Mbits/sec  160.969 ms 7146/7156 (1e+02%)
+[ 87] 0.0000-0.0086 sec  8 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 88] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 88] 0.0000-0.0122 sec  0.020 MBytes  13.5 Mbits/sec  139.828 ms 7143/7157 (1e+02%)
+[ 88] 0.0000-0.0122 sec  12 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 89] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 89] 0.0000-0.0134 sec  0.014 MBytes  8.79 Mbits/sec  166.886 ms 7148/7158 (1e+02%)
+[ 89] 0.0000-0.0134 sec  7 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 90] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 90] 0.0000-0.0145 sec  0.013 MBytes  7.30 Mbits/sec  178.342 ms 7174/7183 (1e+02%)
+[ 90] 0.0000-0.0145 sec  6 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 91] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 91] 0.0000-0.0134 sec  0.014 MBytes  8.79 Mbits/sec  159.766 ms 7150/7160 (1e+02%)
+[ 91] 0.0000-0.0134 sec  6 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 92] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 92] 0.0000-0.0145 sec  0.013 MBytes  7.30 Mbits/sec  162.905 ms 7152/7161 (1e+02%)
+[ 92] 0.0000-0.0145 sec  6 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 93] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 93] 0.0000-0.0145 sec  0.015 MBytes  8.93 Mbits/sec  184.988 ms 7175/7186 (1e+02%)
+[ 93] 0.0000-0.0145 sec  7 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 94] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 94] 0.0000-0.0181 sec  0.020 MBytes  9.08 Mbits/sec  167.446 ms 7149/7163 (1e+02%)
+[ 94] 0.0000-0.0181 sec  9 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 95] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 95] 0.0000-0.0073 sec  0.013 MBytes  14.4 Mbits/sec  171.712 ms 7155/7164 (1e+02%)
+[ 95] 0.0000-0.0073 sec  4 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 96] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 96] 0.0000-0.0146 sec  0.017 MBytes  9.67 Mbits/sec  160.449 ms 7153/7165 (1e+02%)
+[ 96] 0.0000-0.0146 sec  8 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 97] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 97] 0.0000-0.0049 sec  0.008 MBytes  14.3 Mbits/sec  183.374 ms 7160/7166 (1e+02%)
+[ 97] 0.0000-0.0049 sec  4 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 98] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 98] 0.0000-0.0059 sec  0.007 MBytes  9.89 Mbits/sec  213.473 ms 7186/7191 (1e+02%)
+[ 98] 0.0000-0.0059 sec  2 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 99] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 99] 0.0000-0.0097 sec  0.008 MBytes  7.30 Mbits/sec  197.563 ms 7186/7192 (1e+02%)
+[ 99] 0.0000-0.0097 sec  3 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[100] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[100] 0.0000-0.0024 sec  0.004 MBytes  14.7 Mbits/sec  218.920 ms 7141/7144 (1e+02%)
+[100] 0.0000-0.0024 sec  1 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[101] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[101] 0.0000-0.0205 sec  0.018 MBytes  7.47 Mbits/sec  178.708 ms 7181/7194 (1e+02%)
+[101] 0.0000-0.0205 sec  9 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[102] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[102] 0.0000-0.0108 sec  0.014 MBytes  10.9 Mbits/sec  183.227 ms 7185/7195 (1e+02%)
+[102] 0.0000-0.0108 sec  7 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[103] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[103] 0.0000-0.0120 sec  0.013 MBytes  8.83 Mbits/sec  185.153 ms 7137/7146 (1e+02%)
+[103] 0.0000-0.0120 sec  4 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[104] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[104] 0.0000-0.0168 sec  0.018 MBytes  9.09 Mbits/sec  162.848 ms 7134/7147 (1e+02%)
+[104] 0.0000-0.0168 sec  8 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[105] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[105] 0.0000-0.0072 sec  0.008 MBytes  9.75 Mbits/sec  199.023 ms 7142/7148 (1e+02%)
+[105] 0.0000-0.0072 sec  2 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[106] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[106] 0.0000-0.0121 sec  0.014 MBytes  9.72 Mbits/sec  187.110 ms 7139/7149 (1e+02%)
+[106] 0.0000-0.0121 sec  7 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[107] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[107] 0.0000-0.0157 sec  0.020 MBytes  10.5 Mbits/sec  171.517 ms 7136/7150 (1e+02%)
+[107] 0.0000-0.0157 sec  8 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[108] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[108] 0.0000-0.0096 sec  0.010 MBytes  8.60 Mbits/sec  182.136 ms 7144/7151 (1e+02%)
+[108] 0.0000-0.0096 sec  5 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[109] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[109] 0.0000-0.0072 sec  0.013 MBytes  14.6 Mbits/sec  180.021 ms 7143/7152 (1e+02%)
+[109] 0.0000-0.0072 sec  4 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[110] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[110] 0.0000-0.0145 sec  0.011 MBytes  6.49 Mbits/sec  186.204 ms 7145/7153 (1e+02%)
+[110] 0.0000-0.0145 sec  4 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[111] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[111] 0.0000-0.0109 sec  0.015 MBytes  11.9 Mbits/sec  178.089 ms 7143/7154 (1e+02%)
+[111] 0.0000-0.0109 sec  7 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[112] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[112] 0.0000-0.0012 sec  0.004 MBytes  29.5 Mbits/sec  234.439 ms 7135/7138 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[113] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[113] 0.0000-0.0145 sec  0.018 MBytes  10.5 Mbits/sec  184.854 ms 7143/7156 (1e+02%)
+[113] 0.0000-0.0145 sec  9 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[114] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[114] 0.0000-0.0013 sec  0.006 MBytes  36.8 Mbits/sec  223.498 ms 7135/7139 (1e+02%)
+[114] 0.0000-0.0013 sec  1 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[115] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[115] 0.0000-0.0001 sec  0.003 MBytes  0.000 Mbits/sec  249.630 ms 7181/7183 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[116] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[116] 0.0000-0.0012 sec  0.003 MBytes  19.6 Mbits/sec  254.696 ms 7156/7158 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[117] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[117] 0.0000-0.0096 sec  0.011 MBytes  9.83 Mbits/sec  215.410 ms 7151/7159 (1e+02%)
+[117] 0.0000-0.0096 sec  6 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[118] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[118] 0.0000-0.0049 sec  0.010 MBytes  16.8 Mbits/sec  198.785 ms 7139/7146 (1e+02%)
+[118] 0.0000-0.0049 sec  3 datagrams received out-of-order
+write-ackfin failed: Connection refused
+[  4] WARNING: ack of last datagram failed.
+[119] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[119] 0.0000-0.0109 sec  0.011 MBytes  8.65 Mbits/sec  195.820 ms 7139/7147 (1e+02%)
+[119] 0.0000-0.0109 sec  4 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[120] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[120] 0.0000-0.0121 sec  0.015 MBytes  10.6 Mbits/sec  204.073 ms 7137/7148 (1e+02%)
+[120] 0.0000-0.0121 sec  7 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[121] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[121] 0.0000-0.0072 sec  0.011 MBytes  13.0 Mbits/sec  210.183 ms 7144/7152 (1e+02%)
+[121] 0.0000-0.0072 sec  5 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[122] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[122] 0.0000-0.0132 sec  0.014 MBytes  8.90 Mbits/sec  202.989 ms 7143/7153 (1e+02%)
+[122] 0.0000-0.0132 sec  5 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[123] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[123] 0.0000-0.0084 sec  0.011 MBytes  11.1 Mbits/sec  188.744 ms 7146/7154 (1e+02%)
+[123] 0.0000-0.0084 sec  6 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[124] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[124] 0.0000-0.0120 sec  0.011 MBytes  7.83 Mbits/sec  217.076 ms 7147/7155 (1e+02%)
+[124] 0.0000-0.0120 sec  4 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[125] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[125] 0.0000-0.0084 sec  0.011 MBytes  11.2 Mbits/sec  215.716 ms 7148/7156 (1e+02%)
+[125] 0.0000-0.0084 sec  4 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[126] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[126] 0.0000-0.0109 sec  0.015 MBytes  11.9 Mbits/sec  193.286 ms 7146/7157 (1e+02%)
+[126] 0.0000-0.0109 sec  7 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[127] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[127] 0.0000-0.0181 sec  0.018 MBytes  8.44 Mbits/sec  176.620 ms 7145/7158 (1e+02%)
+[127] 0.0000-0.0181 sec  10 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[128] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[128] 0.0000-0.0097 sec  0.013 MBytes  11.0 Mbits/sec  212.072 ms 7147/7156 (1e+02%)
+[128] 0.0000-0.0097 sec  5 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[129] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[129] 0.0000-0.0096 sec  0.013 MBytes  11.0 Mbits/sec  182.828 ms 7137/7146 (1e+02%)
+[129] 0.0000-0.0096 sec  3 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[130] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+recvmsg failed: Connection refused
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[130] 0.0000-0.0025 sec  0.006 MBytes  18.5 Mbits/sec  236.159 ms 7105/7110 (1e+02%)
+[130] 0.0000-0.0025 sec  3 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[131] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[131] 0.0000-0.0012 sec  0.004 MBytes  29.4 Mbits/sec  258.831 ms 7155/7158 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[132] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[132] 0.0000-0.0036 sec  0.006 MBytes  13.0 Mbits/sec  246.166 ms 7144/7148 (1e+02%)
+[132] 0.0000-0.0036 sec  2 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[133] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[133] 0.0000-0.0087 sec  0.011 MBytes  10.8 Mbits/sec  201.955 ms 7141/7149 (1e+02%)
+[133] 0.0000-0.0087 sec  3 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[134] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 56852
+Waiting for server threads to complete. Interrupt again to force quit.
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[134] 0.0000-0.0075 sec  0.013 MBytes  14.1 Mbits/sec  211.652 ms 7107/7116 (1e+02%)
+[134] 0.0000-0.0075 sec  5 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
