@@ -1,0 +1,10 @@
+------------------------------------------------------------
+Server listening on UDP port 5028
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.28 port 5028 connected with 10.0.0.20 port 34273
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-1.0000 sec  1.09 MBytes  9.10 Mbits/sec   1.116 ms 18/792 (2.3%)
+[  1] 1.0000-2.0000 sec  1.03 MBytes  8.67 Mbits/sec   0.066 ms 0/737 (0%)
+[  1] 2.0000-2.2799 sec  0.161 MBytes  4.83 Mbits/sec   0.018 ms 0/115 (0%)
+[  1] 0.0000-2.2799 sec  2.28 MBytes  8.39 Mbits/sec   0.018 ms 18/1644 (1.1%)

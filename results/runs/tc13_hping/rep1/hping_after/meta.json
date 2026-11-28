@@ -1,0 +1,49 @@
+{
+  "scenario": "hping",
+  "phase": "after",
+  "rep": 1,
+  "settle": 15,
+  "duration": 40,
+  "flows": [
+    {
+      "src": "h1",
+      "dst": "h9",
+      "rate": 2.0,
+      "role": "legit",
+      "pkt": 1470,
+      "offset": 0.0,
+      "port": 5001,
+      "log": "iperf_0_h1-h9.log"
+    },
+    {
+      "src": "h2",
+      "dst": "h9",
+      "rate": 2.0,
+      "role": "legit",
+      "pkt": 1470,
+      "offset": 0.0,
+      "port": 5002,
+      "log": "iperf_1_h2-h9.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h9",
+      "rate": 10.0,
+      "role": "flood",
+      "proto": "hping",
+      "mode": "udp",
+      "pkt": 106,
+      "offset": 5.0,
+      "dport": 9999,
+      "count_s": 47,
+      "port": 5003,
+      "log": "iperf_2_h4-h9.log"
+    }
+  ],
+  "ping": {
+    "src": "h3",
+    "dst": "h9",
+    "log": "ping_h3-h9.log"
+  },
+  "t0": 1795850630.0372758
+}

@@ -1,0 +1,422 @@
+{
+  "devices": {
+    "of:0000000000001001": {
+      "basic": {
+        "name": "c1",
+        "locType": "grid",
+        "gridX": 200,
+        "gridY": 100
+      }
+    },
+    "of:0000000000001002": {
+      "basic": {
+        "name": "c2",
+        "locType": "grid",
+        "gridX": 600,
+        "gridY": 100
+      }
+    },
+    "of:0000000000001003": {
+      "basic": {
+        "name": "c3",
+        "locType": "grid",
+        "gridX": 1000,
+        "gridY": 100
+      }
+    },
+    "of:0000000000001004": {
+      "basic": {
+        "name": "c4",
+        "locType": "grid",
+        "gridX": 1400,
+        "gridY": 100
+      }
+    },
+    "of:0000000000002001": {
+      "basic": {
+        "name": "a1",
+        "locType": "grid",
+        "gridX": 100,
+        "gridY": 300
+      }
+    },
+    "of:0000000000002002": {
+      "basic": {
+        "name": "a2",
+        "locType": "grid",
+        "gridX": 300,
+        "gridY": 300
+      }
+    },
+    "of:0000000000003001": {
+      "basic": {
+        "name": "e1",
+        "locType": "grid",
+        "gridX": 100,
+        "gridY": 480
+      }
+    },
+    "of:0000000000003002": {
+      "basic": {
+        "name": "e2",
+        "locType": "grid",
+        "gridX": 300,
+        "gridY": 480
+      }
+    },
+    "of:0000000000002003": {
+      "basic": {
+        "name": "a3",
+        "locType": "grid",
+        "gridX": 500,
+        "gridY": 300
+      }
+    },
+    "of:0000000000002004": {
+      "basic": {
+        "name": "a4",
+        "locType": "grid",
+        "gridX": 700,
+        "gridY": 300
+      }
+    },
+    "of:0000000000003003": {
+      "basic": {
+        "name": "e3",
+        "locType": "grid",
+        "gridX": 500,
+        "gridY": 480
+      }
+    },
+    "of:0000000000003004": {
+      "basic": {
+        "name": "e4",
+        "locType": "grid",
+        "gridX": 700,
+        "gridY": 480
+      }
+    },
+    "of:0000000000002005": {
+      "basic": {
+        "name": "a5",
+        "locType": "grid",
+        "gridX": 900,
+        "gridY": 300
+      }
+    },
+    "of:0000000000002006": {
+      "basic": {
+        "name": "a6",
+        "locType": "grid",
+        "gridX": 1100,
+        "gridY": 300
+      }
+    },
+    "of:0000000000003005": {
+      "basic": {
+        "name": "e5",
+        "locType": "grid",
+        "gridX": 900,
+        "gridY": 480
+      }
+    },
+    "of:0000000000003006": {
+      "basic": {
+        "name": "e6",
+        "locType": "grid",
+        "gridX": 1100,
+        "gridY": 480
+      }
+    },
+    "of:0000000000002007": {
+      "basic": {
+        "name": "a7",
+        "locType": "grid",
+        "gridX": 1300,
+        "gridY": 300
+      }
+    },
+    "of:0000000000002008": {
+      "basic": {
+        "name": "a8",
+        "locType": "grid",
+        "gridX": 1500,
+        "gridY": 300
+      }
+    },
+    "of:0000000000003007": {
+      "basic": {
+        "name": "e7",
+        "locType": "grid",
+        "gridX": 1300,
+        "gridY": 480
+      }
+    },
+    "of:0000000000003008": {
+      "basic": {
+        "name": "e8",
+        "locType": "grid",
+        "gridX": 1500,
+        "gridY": 480
+      }
+    }
+  },
+  "hosts": {
+    "00:00:00:00:00:01/None": {
+      "basic": {
+        "name": "h1",
+        "locType": "grid",
+        "gridX": 25,
+        "gridY": 680
+      }
+    },
+    "00:00:00:00:00:02/None": {
+      "basic": {
+        "name": "h2",
+        "locType": "grid",
+        "gridX": 75,
+        "gridY": 640
+      }
+    },
+    "00:00:00:00:00:03/None": {
+      "basic": {
+        "name": "h3",
+        "locType": "grid",
+        "gridX": 125,
+        "gridY": 680
+      }
+    },
+    "00:00:00:00:00:04/None": {
+      "basic": {
+        "name": "h4",
+        "locType": "grid",
+        "gridX": 175,
+        "gridY": 640
+      }
+    },
+    "00:00:00:00:00:05/None": {
+      "basic": {
+        "name": "h5",
+        "locType": "grid",
+        "gridX": 225,
+        "gridY": 680
+      }
+    },
+    "00:00:00:00:00:06/None": {
+      "basic": {
+        "name": "h6",
+        "locType": "grid",
+        "gridX": 275,
+        "gridY": 640
+      }
+    },
+    "00:00:00:00:00:07/None": {
+      "basic": {
+        "name": "h7",
+        "locType": "grid",
+        "gridX": 325,
+        "gridY": 680
+      }
+    },
+    "00:00:00:00:00:08/None": {
+      "basic": {
+        "name": "h8",
+        "locType": "grid",
+        "gridX": 375,
+        "gridY": 640
+      }
+    },
+    "00:00:00:00:00:09/None": {
+      "basic": {
+        "name": "h9",
+        "locType": "grid",
+        "gridX": 425,
+        "gridY": 680
+      }
+    },
+    "00:00:00:00:00:0a/None": {
+      "basic": {
+        "name": "h10",
+        "locType": "grid",
+        "gridX": 475,
+        "gridY": 640
+      }
+    },
+    "00:00:00:00:00:0b/None": {
+      "basic": {
+        "name": "h11",
+        "locType": "grid",
+        "gridX": 525,
+        "gridY": 680
+      }
+    },
+    "00:00:00:00:00:0c/None": {
+      "basic": {
+        "name": "h12",
+        "locType": "grid",
+        "gridX": 575,
+        "gridY": 640
+      }
+    },
+    "00:00:00:00:00:0d/None": {
+      "basic": {
+        "name": "h13",
+        "locType": "grid",
+        "gridX": 625,
+        "gridY": 680
+      }
+    },
+    "00:00:00:00:00:0e/None": {
+      "basic": {
+        "name": "h14",
+        "locType": "grid",
+        "gridX": 675,
+        "gridY": 640
+      }
+    },
+    "00:00:00:00:00:0f/None": {
+      "basic": {
+        "name": "h15",
+        "locType": "grid",
+        "gridX": 725,
+        "gridY": 680
+      }
+    },
+    "00:00:00:00:00:10/None": {
+      "basic": {
+        "name": "h16",
+        "locType": "grid",
+        "gridX": 775,
+        "gridY": 640
+      }
+    },
+    "00:00:00:00:00:11/None": {
+      "basic": {
+        "name": "h17",
+        "locType": "grid",
+        "gridX": 825,
+        "gridY": 680
+      }
+    },
+    "00:00:00:00:00:12/None": {
+      "basic": {
+        "name": "h18",
+        "locType": "grid",
+        "gridX": 875,
+        "gridY": 640
+      }
+    },
+    "00:00:00:00:00:13/None": {
+      "basic": {
+        "name": "h19",
+        "locType": "grid",
+        "gridX": 925,
+        "gridY": 680
+      }
+    },
+    "00:00:00:00:00:14/None": {
+      "basic": {
+        "name": "h20",
+        "locType": "grid",
+        "gridX": 975,
+        "gridY": 640
+      }
+    },
+    "00:00:00:00:00:15/None": {
+      "basic": {
+        "name": "h21",
+        "locType": "grid",
+        "gridX": 1025,
+        "gridY": 680
+      }
+    },
+    "00:00:00:00:00:16/None": {
+      "basic": {
+        "name": "h22",
+        "locType": "grid",
+        "gridX": 1075,
+        "gridY": 640
+      }
+    },
+    "00:00:00:00:00:17/None": {
+      "basic": {
+        "name": "h23",
+        "locType": "grid",
+        "gridX": 1125,
+        "gridY": 680
+      }
+    },
+    "00:00:00:00:00:18/None": {
+      "basic": {
+        "name": "h24",
+        "locType": "grid",
+        "gridX": 1175,
+        "gridY": 640
+      }
+    },
+    "00:00:00:00:00:19/None": {
+      "basic": {
+        "name": "h25",
+        "locType": "grid",
+        "gridX": 1225,
+        "gridY": 680
+      }
+    },
+    "00:00:00:00:00:1a/None": {
+      "basic": {
+        "name": "h26",
+        "locType": "grid",
+        "gridX": 1275,
+        "gridY": 640
+      }
+    },
+    "00:00:00:00:00:1b/None": {
+      "basic": {
+        "name": "h27",
+        "locType": "grid",
+        "gridX": 1325,
+        "gridY": 680
+      }
+    },
+    "00:00:00:00:00:1c/None": {
+      "basic": {
+        "name": "h28",
+        "locType": "grid",
+        "gridX": 1375,
+        "gridY": 640
+      }
+    },
+    "00:00:00:00:00:1d/None": {
+      "basic": {
+        "name": "h29",
+        "locType": "grid",
+        "gridX": 1425,
+        "gridY": 680
+      }
+    },
+    "00:00:00:00:00:1e/None": {
+      "basic": {
+        "name": "h30",
+        "locType": "grid",
+        "gridX": 1475,
+        "gridY": 640
+      }
+    },
+    "00:00:00:00:00:1f/None": {
+      "basic": {
+        "name": "h31",
+        "locType": "grid",
+        "gridX": 1525,
+        "gridY": 680
+      }
+    },
+    "00:00:00:00:00:20/None": {
+      "basic": {
+        "name": "h32",
+        "locType": "grid",
+        "gridX": 1575,
+        "gridY": 640
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "source": "/media/azyan/New Volume/University/SEM 5/DCN/Project/datasets_raw/CICDDoS2019/03-11/Portmap.csv",
+  "dataset": "CICDDoS2019",
+  "t0": 1541218696.0,
+  "duration": 2612.0,
+  "flow_rows": {
+    "BENIGN": 4734,
+    "Portmap": 186960
+  },
+  "bad_rows": 0,
+  "attack": {
+    "172.16.0.5": [
+      6,
+      2612
+    ],
+    "192.168.50.4": [
+      804,
+      2612
+    ]
+  }
+}

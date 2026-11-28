@@ -1,0 +1,6 @@
+------------------------------------------------------------
+Server listening on TCP port 5032
+TCP window size: 85.3 KByte (default)
+------------------------------------------------------------
+read tcp flags (runt) failed
+(null)local 10.0.0.31 port 5032 connected with 10.0.0.16 port 42606 (icwnd/mss/irtt=14/1448/1233000)

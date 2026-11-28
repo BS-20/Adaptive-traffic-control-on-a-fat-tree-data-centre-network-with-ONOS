@@ -1,0 +1,55 @@
+2026-11-24 23:43:50 waiting for power
+2026-11-24 23:46:20 power ok
+2026-11-24 23:46:20 starting ONOS
+2026-11-24 23:47:25 ONOS up
+2026-11-24 23:47:25 start collect (try 1): ./run.sh collect --gen-runs 40 --gen-duration 120 --tag data_full
+--- restart after 01:00 power cut
+2026-11-25 05:26:49 starting ONOS
+2026-11-25 05:28:17 ONOS up
+2026-11-25 05:28:17 start collect: collect_resume
+2026-11-25 05:28:17 collect from run 31
+2026-11-25 05:53:38 ok collect
+2026-11-25 05:53:38 start train
+2026-11-25 05:56:02 ok train
+2026-11-25 05:56:02 start probe_linkfail: ./run.sh experiment --scenario linkfail --link-fail e1:a2 --tag probe_linkfail_e1a2
+2026-11-25 05:59:42 ok probe_linkfail
+2026-11-25 05:59:42 TC8 link to fail: e1:a2
+2026-11-25 05:59:42 start final_s1: ./run.sh experiment --scenario te,police,te+police,ddos,ddos+te,ddos+police,ddos+te+police,linkfail,burst,hard --link-fail e1:a2 --seed 1 --repeats 1 --tag final_s1
+2026-11-25 06:23:43 ok final_s1
+2026-11-25 06:23:43 start final_s2: ./run.sh experiment --scenario te,police,te+police,ddos,ddos+te,ddos+police,ddos+te+police,linkfail,burst,hard --link-fail e1:a2 --seed 2 --repeats 1 --tag final_s2
+2026-11-25 06:47:44 ok final_s2
+2026-11-25 06:47:44 start final_s3: ./run.sh experiment --scenario te,police,te+police,ddos,ddos+te,ddos+police,ddos+te+police,linkfail,burst,hard --link-fail e1:a2 --seed 3 --repeats 1 --tag final_s3
+2026-11-25 07:11:24 ok final_s3
+2026-11-25 07:11:24 merged final
+2026-11-25 07:11:33 analysed final
+2026-11-25 07:11:33 start final_old_s1: ./run.sh experiment --scenario hard,burst --police-mode fixed --detect-mode rule --seed 1 --repeats 1 --tag final_old_s1
+2026-11-25 07:17:13 ok final_old_s1
+2026-11-25 07:17:13 start final_old_s2: ./run.sh experiment --scenario hard,burst --police-mode fixed --detect-mode rule --seed 2 --repeats 1 --tag final_old_s2
+2026-11-25 07:22:53 ok final_old_s2
+2026-11-25 07:22:53 start final_old_s3: ./run.sh experiment --scenario hard,burst --police-mode fixed --detect-mode rule --seed 3 --repeats 1 --tag final_old_s3
+2026-11-25 07:28:33 ok final_old_s3
+2026-11-25 07:28:33 merged final_old
+2026-11-25 07:28:35 analysed final_old
+2026-11-25 07:28:35 start k6_s1: ./run.sh experiment --config configs/k6.json --scenario te,ddos,ddos+te+police --seed 1 --repeats 1 --tag k6_s1
+2026-11-25 07:38:15 ok k6_s1
+2026-11-25 07:38:15 start k6_s2: ./run.sh experiment --config configs/k6.json --scenario te,ddos,ddos+te+police --seed 2 --repeats 1 --tag k6_s2
+2026-11-25 07:45:03 stopped by user (laptop off). Rerun results/pipeline_overnight.sh to resume at k6_s2
+2026-11-25 09:28:35 TC8 link to fail: e1:a2
+2026-11-25 09:28:35 starting ONOS
+2026-11-25 09:29:41 ONOS up
+2026-11-25 09:29:41 start k6_s2: ./run.sh experiment --config configs/k6.json --scenario te,ddos,ddos+te+police --seed 2 --repeats 1 --tag k6_s2
+2026-11-25 09:39:41 ok k6_s2
+2026-11-25 09:39:41 skip k6_s3: only 2 GB RAM available
+2026-11-25 09:39:41 merge k6 waits: k6_s3 not done
+2026-11-25 09:39:52 pipeline finished
+2026-11-25 09:40:54 TC8 link to fail: e1:a2
+2026-11-25 09:40:54 starting ONOS
+2026-11-25 09:41:54 ONOS up
+2026-11-25 09:41:54 start k6_s3: ./run.sh experiment --config configs/k6.json --scenario te,ddos,ddos+te+police --seed 3 --repeats 1 --tag k6_s3
+2026-11-25 10:00:55 stopped k6_s3 by hand: ONOS leadership store error, 0 devices connected. Restarting ONOS
+2026-11-25 10:04:58 TC8 link to fail: e1:a2
+2026-11-25 10:04:58 start k6_s3: ./run.sh experiment --config configs/k6.json --scenario te,ddos,ddos+te+police --seed 3 --repeats 1 --tag k6_s3
+2026-11-25 10:15:19 ok k6_s3
+2026-11-25 10:15:19 merged k6
+2026-11-25 10:15:23 analysed k6
+2026-11-25 10:15:34 pipeline finished

@@ -1,0 +1,6 @@
+time,feature,event,subject,detail
+1795850623.15,app,START,ddos,"poll 2 s, police adaptive, detect xgboost models/xgb.json"
+1795850639.19,ddos,NORMAL,h1,"P=0.00 (over_s=6, fan_in=4, dst_share=0.1628)"
+1795850639.19,ddos,NORMAL,h2,"P=0.00 (over_s=6, fan_in=4, dst_share=0.1628)"
+1795850641.19,ddos,BLOCK,h4,"P=1.00 (avg_bytes=106, pps=9292.7, over_s=6) at e1 port 6, hold 10 s"
+1795850687.18,ddos,UNBLOCK,h4,below 0.5 x threshold for 10 s

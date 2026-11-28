@@ -1,0 +1,77 @@
+{
+ "scenario": "linkfail",
+ "phase": "before",
+ "rep": 1,
+ "settle": 15,
+ "duration": 40,
+ "flows": [
+  {
+   "src": "h1",
+   "dst": "h25",
+   "rate": 4.0,
+   "role": "main",
+   "pkt": 1470,
+   "offset": 0.0,
+   "port": 5001,
+   "log": "iperf_0_h1-h25.log"
+  },
+  {
+   "src": "h2",
+   "dst": "h26",
+   "rate": 4.0,
+   "role": "main",
+   "pkt": 1470,
+   "offset": 0.0,
+   "port": 5002,
+   "log": "iperf_1_h2-h26.log"
+  },
+  {
+   "src": "h3",
+   "dst": "h29",
+   "rate": 4.0,
+   "role": "main",
+   "pkt": 1470,
+   "offset": 0.0,
+   "port": 5003,
+   "log": "iperf_2_h3-h29.log"
+  },
+  {
+   "src": "h4",
+   "dst": "h30",
+   "rate": 4.0,
+   "role": "main",
+   "pkt": 1470,
+   "offset": 0.0,
+   "port": 5004,
+   "log": "iperf_3_h4-h30.log"
+  },
+  {
+   "src": "h9",
+   "dst": "h27",
+   "rate": 4.0,
+   "role": "main",
+   "pkt": 1470,
+   "offset": 0.0,
+   "port": 5005,
+   "log": "iperf_4_h9-h27.log"
+  },
+  {
+   "src": "h10",
+   "dst": "h31",
+   "rate": 4.0,
+   "role": "main",
+   "pkt": 1470,
+   "offset": 0.0,
+   "port": 5006,
+   "log": "iperf_5_h10-h31.log"
+  }
+ ],
+ "ping": {
+  "src": "h5",
+  "dst": "h28",
+  "log": "ping_h5-h28.log"
+ },
+ "t0": 1795569397.8789542,
+ "link_fail": "e1:a2",
+ "link_fail_at": 20.0
+}

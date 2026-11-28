@@ -1,0 +1,9 @@
+time,feature,event,subject,detail
+1794808378.04,app,START,te,poll 2 s
+1794808392.07,te,REROUTE,h9>h27,c2-a7 at 95%: e3-a3-c2-a7-e7 -> e3-a4-c4-a8-e7 (max 43%)
+1794808392.08,te,REROUTE,h10>h31,e3-a3 at 86%: e3-a3-c2-a7-e8 -> e3-a3-c1-a7-e8 (max 43%)
+1794808440.12,te,RESTORE,h10>h31,flow ended
+1794808442.11,te,RESTORE,h9>h27,flow ended
+1794808513.33,app,START,police,poll 2 s
+1794808523.36,police,METER,h5,"15.4 Mbit/s > 5, meter 1 on e2"
+1794808577.39,police,RELEASE,h5,below 70 % of limit for 10 s

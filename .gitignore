@@ -1,0 +1,13 @@
+_archive/
+.handoff/
+__pycache__/
+.pytest_cache/
+results/logs/dashboard.log
+results/runs/live/
+results/runs/demo_live/
+slides/*.aux
+slides/*.log
+slides/authors_private.tex
+slides/Task2_Slides_submit.pdf
+docs/ALGORITHM_PROPOSAL.*
+docs/Research_Papers.*

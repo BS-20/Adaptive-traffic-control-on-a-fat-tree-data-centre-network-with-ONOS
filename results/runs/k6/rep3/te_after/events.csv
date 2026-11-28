@@ -1,0 +1,22 @@
+time,feature,event,subject,detail
+1795583348.41,app,START,te,"poll 2 s, police adaptive, detect xgboost models/xgb.json"
+1795583362.47,te,REROUTE,h4>h49,c7-a18 at 89%: e2-a3-c7-a18-e17 -> e2-a1-c1-a16-e17 (max 44%)
+1795583362.48,te,REROUTE,h1>h46,a3-c7 at 89%: e1-a3-c7-a18-e16 -> e1-a2-c5-a17-e16 (max 44%)
+1795583364.46,te,REROUTE,h2>h47,a3-c7 at 100%: e1-a3-c7-a18-e16 -> e1-a1-c3-a16-e16 (max 44%)
+1795583364.47,te,REROUTE,h11>h53,c7-a18 at 100%: e4-a6-c7-a18-e18 -> e4-a4-c2-a16-e18 (max 44%)
+1795583366.46,te,LINK_LOST,c7-a18,"LLDP lost but port up: congestion, not a failure"
+1795583366.47,te,LINK_LOST,a3-c7,"LLDP lost but port up: congestion, not a failure"
+1795583366.47,te,REROUTE,h10>h52,a6-c7 at 85%: e4-a6-c7-a3-c9-a18-e18 -> e4-a5-c4-a17-e18 (max 44%)
+1795583384.49,te,RESTORE,h1>h46,a3-c7 has room
+1795583384.51,te,RESTORE,h2>h47,a3-c7 has room
+1795583384.54,te,RESTORE,h10>h52,a6-c7 has room
+1795583386.47,te,RESTORE,h4>h49,c7-a18 has room
+1795583386.49,te,RESTORE,h11>h53,c7-a18 has room
+1795583392.46,te,REROUTE,h11>h53,c7-a18 at 100%: e4-a6-c7-a18-e18 -> e4-a5-c4-a17-e18 (max 44%)
+1795583392.47,te,REROUTE,h4>h49,a3-c7 at 96%: e2-a3-c7-a18-e17 -> e2-a2-c5-a17-e17 (max 44%)
+1795583394.46,te,REROUTE,h1>h46,a3-c7 at 100%: e1-a3-c7-a18-e16 -> e1-a1-c1-a16-e16 (max 43%)
+1795583394.47,te,REROUTE,h2>h47,c7-a18 at 100%: e1-a3-c7-a18-e16 -> e1-a2-c6-a17-e16 (max 43%)
+1795583396.46,te,LINK_LOST,c7-a18,"LLDP lost but port up: congestion, not a failure"
+1795583412.51,te,RESTORE,h11>h53,flow ended
+1795583412.53,te,RESTORE,h4>h49,flow ended
+1795583412.55,te,RESTORE,h1>h46,flow ended

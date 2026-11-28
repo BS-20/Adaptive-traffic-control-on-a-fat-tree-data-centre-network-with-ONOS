@@ -1,0 +1,52 @@
+------------------------------------------------------------
+Server listening on UDP port 5003
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.31 port 5003 connected with 10.0.0.3 port 44575
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-1.0000 sec  0.041 MBytes  0.348 Mbits/sec   0.984 ms 603/1282 (47%)
+[  1] 0.0000-1.0000 sec  1 datagrams received out-of-order
+[  1] 1.0000-2.0000 sec  0.030 MBytes  0.253 Mbits/sec   1.325 ms 791/1285 (62%)
+[  1] 2.0000-3.0000 sec  0.027 MBytes  0.229 Mbits/sec   1.673 ms 1213/1660 (73%)
+[  1] 3.0000-4.0000 sec  0.034 MBytes  0.284 Mbits/sec   4.414 ms 2172/2726 (80%)
+[  1] 4.0000-5.0000 sec  0.062 MBytes  0.520 Mbits/sec   0.889 ms 856/1871 (46%)
+[  1] 5.0000-6.0000 sec  0.064 MBytes  0.533 Mbits/sec   0.738 ms 702/1743 (40%)
+[  1] 6.0000-7.0000 sec  0.065 MBytes  0.544 Mbits/sec   0.737 ms 672/1735 (39%)
+[  1] 7.0000-8.0000 sec  0.063 MBytes  0.531 Mbits/sec   1.078 ms 730/1768 (41%)
+[  1] 8.0000-9.0000 sec  0.032 MBytes  0.272 Mbits/sec   0.697 ms 1234/1766 (70%)
+[  1] 8.0000-9.0000 sec  1 datagrams received out-of-order
+[  1] 9.0000-10.0000 sec  0.078 MBytes  0.654 Mbits/sec   0.662 ms 344/1622 (21%)
+[  1] 10.0000-11.0000 sec  0.076 MBytes  0.634 Mbits/sec   0.637 ms 502/1740 (29%)
+[  1] 11.0000-12.0000 sec  0.074 MBytes  0.619 Mbits/sec   0.690 ms 645/1854 (35%)
+[  1] 12.0000-13.0000 sec  0.061 MBytes  0.513 Mbits/sec   0.667 ms 775/1776 (44%)
+[  1] 13.0000-14.0000 sec  0.035 MBytes  0.295 Mbits/sec   1.280 ms 463/1039 (45%)
+[  1] 14.0000-15.0000 sec  0.032 MBytes  0.267 Mbits/sec   1.031 ms 888/1409 (63%)
+[  1] 15.0000-16.0000 sec  0.030 MBytes  0.251 Mbits/sec   1.379 ms 1162/1652 (70%)
+[  1] 16.0000-17.0000 sec  0.045 MBytes  0.379 Mbits/sec   0.676 ms 2123/2863 (74%)
+[  1] 17.0000-18.0000 sec  0.069 MBytes  0.575 Mbits/sec   0.617 ms 655/1778 (37%)
+[  1] 18.0000-19.0000 sec  0.069 MBytes  0.579 Mbits/sec   0.556 ms 615/1746 (35%)
+[  1] 19.0000-20.0000 sec  0.066 MBytes  0.553 Mbits/sec   0.605 ms 685/1765 (39%)
+[  1] 20.0000-21.0000 sec  0.065 MBytes  0.541 Mbits/sec   0.872 ms 661/1718 (38%)
+[  1] 21.0000-22.0000 sec  0.064 MBytes  0.538 Mbits/sec   0.749 ms 724/1775 (41%)
+[  1] 22.0000-23.0000 sec  0.065 MBytes  0.546 Mbits/sec   0.666 ms 714/1781 (40%)
+[  1] 23.0000-24.0000 sec  0.070 MBytes  0.586 Mbits/sec   0.589 ms 599/1743 (34%)
+[  1] 24.0000-25.0000 sec  0.069 MBytes  0.577 Mbits/sec   0.748 ms 639/1766 (36%)
+[  1] 25.0000-26.0000 sec  0.063 MBytes  0.526 Mbits/sec   2.418 ms 566/1593 (36%)
+[  1] 26.0000-27.0000 sec  0.026 MBytes  0.222 Mbits/sec   1.548 ms 661/1094 (60%)
+[  1] 27.0000-28.0000 sec  0.031 MBytes  0.258 Mbits/sec   1.355 ms 947/1450 (65%)
+[  1] 28.0000-29.0000 sec  0.026 MBytes  0.222 Mbits/sec   2.074 ms 1339/1772 (76%)
+[  1] 29.0000-30.0000 sec  0.047 MBytes  0.394 Mbits/sec   0.797 ms 2031/2801 (73%)
+[  1] 30.0000-31.0000 sec  0.064 MBytes  0.535 Mbits/sec   0.714 ms 732/1776 (41%)
+[  1] 31.0000-32.0000 sec  0.064 MBytes  0.539 Mbits/sec   0.576 ms 718/1771 (41%)
+[  1] 32.0000-33.0000 sec  0.064 MBytes  0.535 Mbits/sec   0.494 ms 690/1735 (40%)
+[  1] 33.0000-34.0000 sec  0.063 MBytes  0.532 Mbits/sec   0.769 ms 704/1744 (40%)
+[  1] 34.0000-35.0000 sec  0.061 MBytes  0.511 Mbits/sec   0.684 ms 755/1754 (43%)
+[  1] 35.0000-36.0000 sec  0.061 MBytes  0.511 Mbits/sec   0.604 ms 756/1755 (43%)
+[  1] 36.0000-37.0000 sec  0.065 MBytes  0.549 Mbits/sec   0.557 ms 679/1751 (39%)
+[  1] 37.0000-38.0000 sec  0.064 MBytes  0.539 Mbits/sec   0.731 ms 692/1744 (40%)
+[  1] 38.0000-39.0000 sec  0.050 MBytes  0.420 Mbits/sec   1.043 ms 555/1376 (40%)
+[  1] 39.0000-40.0000 sec  0.031 MBytes  0.264 Mbits/sec   1.295 ms 740/1255 (59%)
+[  1] 40.0000-40.7962 sec  0.030 MBytes  0.315 Mbits/sec   2.785 ms 379/869 (44%)
+[  1] 0.0000-40.7962 sec  2.20 MBytes  0.452 Mbits/sec   2.785 ms 34111/70103 (49%)
+[  1] 0.0000-40.7962 sec  2 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.

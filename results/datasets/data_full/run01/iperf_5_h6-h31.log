@@ -1,0 +1,52 @@
+------------------------------------------------------------
+Server listening on UDP port 5006
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.31 port 5006 connected with 10.0.0.6 port 32947
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-1.0000 sec  0.037 MBytes  0.311 Mbits/sec   0.954 ms 432/1039 (42%)
+[  1] 0.0000-1.0000 sec  1 datagrams received out-of-order
+[  1] 1.0000-2.0000 sec  0.036 MBytes  0.300 Mbits/sec   1.270 ms 556/1142 (49%)
+[  1] 2.0000-3.0000 sec  0.037 MBytes  0.313 Mbits/sec   1.320 ms 708/1320 (54%)
+[  1] 3.0000-4.0000 sec  0.035 MBytes  0.296 Mbits/sec   6.567 ms 1049/1628 (64%)
+[  1] 4.0000-5.0000 sec  0.045 MBytes  0.379 Mbits/sec   1.034 ms 669/1409 (47%)
+[  1] 5.0000-6.0000 sec  0.047 MBytes  0.398 Mbits/sec   0.939 ms 522/1299 (40%)
+[  1] 6.0000-7.0000 sec  0.047 MBytes  0.394 Mbits/sec   0.991 ms 518/1288 (40%)
+[  1] 7.0000-8.0000 sec  0.047 MBytes  0.397 Mbits/sec   0.903 ms 536/1311 (41%)
+[  1] 8.0000-9.0000 sec  0.027 MBytes  0.225 Mbits/sec   0.744 ms 867/1308 (66%)
+[  1] 8.0000-9.0000 sec  1 datagrams received out-of-order
+[  1] 9.0000-10.0000 sec  0.058 MBytes  0.485 Mbits/sec   0.714 ms 259/1206 (21%)
+[  1] 10.0000-11.0000 sec  0.057 MBytes  0.478 Mbits/sec   0.653 ms 355/1288 (28%)
+[  1] 11.0000-12.0000 sec  0.054 MBytes  0.453 Mbits/sec   0.690 ms 493/1377 (36%)
+[  1] 12.0000-13.0000 sec  0.044 MBytes  0.365 Mbits/sec   0.813 ms 604/1317 (46%)
+[  1] 13.0000-14.0000 sec  0.036 MBytes  0.305 Mbits/sec   1.236 ms 311/907 (34%)
+[  1] 14.0000-15.0000 sec  0.038 MBytes  0.317 Mbits/sec   1.315 ms 638/1258 (51%)
+[  1] 15.0000-16.0000 sec  0.036 MBytes  0.306 Mbits/sec   1.617 ms 632/1230 (51%)
+[  1] 16.0000-17.0000 sec  0.042 MBytes  0.354 Mbits/sec   0.900 ms 1078/1770 (61%)
+[  1] 17.0000-18.0000 sec  0.049 MBytes  0.413 Mbits/sec   0.774 ms 513/1319 (39%)
+[  1] 18.0000-19.0000 sec  0.051 MBytes  0.432 Mbits/sec   0.577 ms 451/1294 (35%)
+[  1] 19.0000-20.0000 sec  0.050 MBytes  0.416 Mbits/sec   0.849 ms 498/1311 (38%)
+[  1] 20.0000-21.0000 sec  0.048 MBytes  0.402 Mbits/sec   0.814 ms 487/1272 (38%)
+[  1] 21.0000-22.0000 sec  0.048 MBytes  0.399 Mbits/sec   1.016 ms 534/1313 (41%)
+[  1] 22.0000-23.0000 sec  0.049 MBytes  0.410 Mbits/sec   0.743 ms 522/1323 (39%)
+[  1] 23.0000-24.0000 sec  0.052 MBytes  0.434 Mbits/sec   0.932 ms 447/1295 (35%)
+[  1] 24.0000-25.0000 sec  0.050 MBytes  0.420 Mbits/sec   0.831 ms 489/1310 (37%)
+[  1] 25.0000-26.0000 sec  0.046 MBytes  0.387 Mbits/sec   2.249 ms 438/1193 (37%)
+[  1] 26.0000-27.0000 sec  0.034 MBytes  0.285 Mbits/sec   1.314 ms 420/976 (43%)
+[  1] 27.0000-28.0000 sec  0.034 MBytes  0.287 Mbits/sec   1.359 ms 694/1254 (55%)
+[  1] 28.0000-29.0000 sec  0.035 MBytes  0.291 Mbits/sec   1.396 ms 756/1325 (57%)
+[  1] 29.0000-30.0000 sec  0.040 MBytes  0.337 Mbits/sec   1.016 ms 1053/1712 (62%)
+[  1] 30.0000-31.0000 sec  0.046 MBytes  0.388 Mbits/sec   0.917 ms 560/1317 (43%)
+[  1] 31.0000-32.0000 sec  0.047 MBytes  0.396 Mbits/sec   0.887 ms 542/1315 (41%)
+[  1] 32.0000-33.0000 sec  0.045 MBytes  0.381 Mbits/sec   0.973 ms 542/1286 (42%)
+[  1] 33.0000-34.0000 sec  0.046 MBytes  0.388 Mbits/sec   0.943 ms 538/1295 (42%)
+[  1] 34.0000-35.0000 sec  0.043 MBytes  0.362 Mbits/sec   1.034 ms 591/1298 (46%)
+[  1] 35.0000-36.0000 sec  0.044 MBytes  0.372 Mbits/sec   0.805 ms 577/1303 (44%)
+[  1] 36.0000-37.0000 sec  0.049 MBytes  0.413 Mbits/sec   0.639 ms 493/1300 (38%)
+[  1] 37.0000-38.0000 sec  0.048 MBytes  0.400 Mbits/sec   0.834 ms 512/1293 (40%)
+[  1] 38.0000-39.0000 sec  0.041 MBytes  0.340 Mbits/sec   0.728 ms 408/1072 (38%)
+[  1] 39.0000-40.0000 sec  0.037 MBytes  0.308 Mbits/sec   1.571 ms 517/1118 (46%)
+[  1] 40.0000-40.3299 sec  0.012 MBytes  0.295 Mbits/sec   2.109 ms 218/408 (53%)
+[  1] 0.0000-40.3299 sec  1.77 MBytes  0.368 Mbits/sec   2.109 ms 23027/51999 (44%)
+[  1] 0.0000-40.3299 sec  2 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.

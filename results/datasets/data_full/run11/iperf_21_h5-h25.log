@@ -1,0 +1,17 @@
+------------------------------------------------------------
+Server listening on UDP port 5022
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.25 port 5022 connected with 10.0.0.5 port 51016
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-1.0000 sec  0.150 MBytes  1.26 Mbits/sec   7.784 ms 1238/1345 (92%)
+[  1] 1.0000-2.0000 sec  0.149 MBytes  1.25 Mbits/sec   7.820 ms 0/106 (0%)
+[  1] 2.0000-3.0000 sec  0.112 MBytes  0.941 Mbits/sec   4.245 ms 282/362 (78%)
+[  1] 3.0000-4.0000 sec  0.137 MBytes  1.15 Mbits/sec  655.674 ms 356/454 (78%)
+[  1] 3.0000-4.0000 sec  26 datagrams received out-of-order
+[  1] 4.0000-5.0000 sec  0.122 MBytes  1.02 Mbits/sec  1234.492 ms 518/605 (86%)
+[  1] 4.0000-5.0000 sec  17 datagrams received out-of-order
+[  1] 5.0000-5.4550 sec  0.060 MBytes  1.11 Mbits/sec  1559.924 ms 254/297 (86%)
+[  1] 5.0000-5.4550 sec  12 datagrams received out-of-order
+[  1] 0.0000-5.4550 sec  0.730 MBytes  1.12 Mbits/sec  1559.924 ms 2648/3169 (84%)
+[  1] 0.0000-5.4550 sec  55 datagrams received out-of-order

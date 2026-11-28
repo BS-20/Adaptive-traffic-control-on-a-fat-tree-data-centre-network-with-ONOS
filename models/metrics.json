@@ -1,0 +1,2155 @@
+{
+  "rows": 23887,
+  "runs": 40,
+  "attack_rows": 2146,
+  "cv": [
+    {
+      "f1": 0.9877,
+      "std": 0.0148,
+      "n_estimators": 100,
+      "max_depth": 3,
+      "learning_rate": 0.1
+    },
+    {
+      "f1": 0.9918,
+      "std": 0.0078,
+      "n_estimators": 100,
+      "max_depth": 4,
+      "learning_rate": 0.1
+    },
+    {
+      "f1": 0.9719,
+      "std": 0.0223,
+      "n_estimators": 100,
+      "max_depth": 6,
+      "learning_rate": 0.1
+    },
+    {
+      "f1": 0.9933,
+      "std": 0.0071,
+      "n_estimators": 200,
+      "max_depth": 3,
+      "learning_rate": 0.1
+    },
+    {
+      "f1": 0.9926,
+      "std": 0.0083,
+      "n_estimators": 200,
+      "max_depth": 4,
+      "learning_rate": 0.1
+    },
+    {
+      "f1": 0.9716,
+      "std": 0.0235,
+      "n_estimators": 200,
+      "max_depth": 6,
+      "learning_rate": 0.1
+    }
+  ],
+  "chosen": {
+    "n_estimators": 200,
+    "max_depth": 3,
+    "learning_rate": 0.1
+  },
+  "entropy_thresholds": [
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.85,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.85,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.85,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.9,
+    0.85,
+    0.9
+  ],
+  "scorer_gap": 1.0201355948868951e-07,
+  "detectors": {
+    "fixed rule": {
+      "active rows": {
+        "accuracy": 0.9192,
+        "precision": 0.5779,
+        "recall": 0.3733,
+        "f1": 0.4536,
+        "fpr": 0.02691,
+        "tp": 801,
+        "fp": 585,
+        "fn": 1345,
+        "tn": 21156
+      },
+      "flagged rows (tvc>=3)": {
+        "accuracy": 0.8945,
+        "precision": 0.5789,
+        "recall": 0.3784,
+        "f1": 0.4577,
+        "fpr": 0.03671,
+        "tp": 800,
+        "fp": 582,
+        "fn": 1314,
+        "tn": 15274
+      }
+    },
+    "entropy": {
+      "active rows": {
+        "accuracy": 0.7725,
+        "precision": 0.2091,
+        "recall": 0.5508,
+        "f1": 0.3032,
+        "fpr": 0.2056,
+        "tp": 1182,
+        "fp": 4470,
+        "fn": 964,
+        "tn": 17271
+      },
+      "flagged rows (tvc>=3)": {
+        "accuracy": 0.739,
+        "precision": 0.2381,
+        "recall": 0.5539,
+        "f1": 0.333,
+        "fpr": 0.23638,
+        "tp": 1171,
+        "fp": 3748,
+        "fn": 943,
+        "tn": 12108
+      }
+    },
+    "random forest": {
+      "active rows": {
+        "accuracy": 0.9883,
+        "precision": 0.9451,
+        "recall": 0.9231,
+        "f1": 0.934,
+        "fpr": 0.00529,
+        "tp": 1981,
+        "fp": 115,
+        "fn": 165,
+        "tn": 21626
+      },
+      "flagged rows (tvc>=3)": {
+        "accuracy": 0.9848,
+        "precision": 0.9458,
+        "recall": 0.9238,
+        "f1": 0.9347,
+        "fpr": 0.00706,
+        "tp": 1953,
+        "fp": 112,
+        "fn": 161,
+        "tn": 15744
+      }
+    },
+    "xgboost": {
+      "active rows": {
+        "accuracy": 0.9994,
+        "precision": 0.9967,
+        "recall": 0.9963,
+        "f1": 0.9965,
+        "fpr": 0.00032,
+        "tp": 2138,
+        "fp": 7,
+        "fn": 8,
+        "tn": 21734
+      },
+      "flagged rows (tvc>=3)": {
+        "accuracy": 0.9995,
+        "precision": 0.9972,
+        "recall": 0.9986,
+        "f1": 0.9979,
+        "fpr": 0.00038,
+        "tp": 2111,
+        "fp": 6,
+        "fn": 3,
+        "tn": 15850
+      }
+    }
+  },
+  "per_run": [
+    {
+      "run": "data_full/run01",
+      "kind": "6 x 1804 pkt/s, 64 B",
+      "fixed rule": {
+        "accuracy": 0.796,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 101,
+        "tn": 394
+      },
+      "entropy": {
+        "accuracy": 0.6707,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.15736,
+        "tp": 0,
+        "fp": 62,
+        "fn": 101,
+        "tn": 332
+      },
+      "random forest": {
+        "accuracy": 0.996,
+        "precision": 1.0,
+        "recall": 0.9802,
+        "f1": 0.99,
+        "fpr": 0.0,
+        "tp": 99,
+        "fp": 0,
+        "fn": 2,
+        "tn": 394
+      },
+      "xgboost": {
+        "accuracy": 0.996,
+        "precision": 1.0,
+        "recall": 0.9802,
+        "f1": 0.99,
+        "fpr": 0.0,
+        "tp": 99,
+        "fp": 0,
+        "fn": 2,
+        "tn": 394
+      }
+    },
+    {
+      "run": "data_full/run02",
+      "kind": "no attack",
+      "fixed rule": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 437
+      },
+      "entropy": {
+        "accuracy": 0.7849,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.2151,
+        "tp": 0,
+        "fp": 94,
+        "fn": 0,
+        "tn": 343
+      },
+      "random forest": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 437
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 437
+      }
+    },
+    {
+      "run": "data_full/run03",
+      "kind": "3 x 2200 pkt/s, 64 B",
+      "fixed rule": {
+        "accuracy": 0.9939,
+        "precision": 1.0,
+        "recall": 0.8857,
+        "f1": 0.9394,
+        "fpr": 0.0,
+        "tp": 31,
+        "fp": 0,
+        "fn": 4,
+        "tn": 622
+      },
+      "entropy": {
+        "accuracy": 0.7534,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.20418,
+        "tp": 0,
+        "fp": 127,
+        "fn": 35,
+        "tn": 495
+      },
+      "random forest": {
+        "accuracy": 0.9985,
+        "precision": 0.9722,
+        "recall": 1.0,
+        "f1": 0.9859,
+        "fpr": 0.00161,
+        "tp": 35,
+        "fp": 1,
+        "fn": 0,
+        "tn": 621
+      },
+      "xgboost": {
+        "accuracy": 0.9985,
+        "precision": 1.0,
+        "recall": 0.9714,
+        "f1": 0.9855,
+        "fpr": 0.0,
+        "tp": 34,
+        "fp": 0,
+        "fn": 1,
+        "tn": 622
+      }
+    },
+    {
+      "run": "data_full/run04",
+      "kind": "4 x 1605 pkt/s, 64 B",
+      "fixed rule": {
+        "accuracy": 0.7987,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 92,
+        "tn": 365
+      },
+      "entropy": {
+        "accuracy": 0.6411,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.19726,
+        "tp": 0,
+        "fp": 72,
+        "fn": 92,
+        "tn": 293
+      },
+      "random forest": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 92,
+        "fp": 0,
+        "fn": 0,
+        "tn": 365
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 92,
+        "fp": 0,
+        "fn": 0,
+        "tn": 365
+      }
+    },
+    {
+      "run": "data_full/run05",
+      "kind": "6 x 4121 pkt/s, 32 B",
+      "fixed rule": {
+        "accuracy": 0.9613,
+        "precision": 1.0,
+        "recall": 0.8235,
+        "f1": 0.9032,
+        "fpr": 0.0,
+        "tp": 168,
+        "fp": 0,
+        "fn": 36,
+        "tn": 726
+      },
+      "entropy": {
+        "accuracy": 0.8022,
+        "precision": 0.541,
+        "recall": 0.6471,
+        "f1": 0.5893,
+        "fpr": 0.15427,
+        "tp": 132,
+        "fp": 112,
+        "fn": 72,
+        "tn": 614
+      },
+      "random forest": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 204,
+        "fp": 0,
+        "fn": 0,
+        "tn": 726
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 204,
+        "fp": 0,
+        "fn": 0,
+        "tn": 726
+      }
+    },
+    {
+      "run": "data_full/run06",
+      "kind": "no attack",
+      "fixed rule": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 678
+      },
+      "entropy": {
+        "accuracy": 0.8879,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.11209,
+        "tp": 0,
+        "fp": 76,
+        "fn": 0,
+        "tn": 602
+      },
+      "random forest": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 678
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 678
+      }
+    },
+    {
+      "run": "data_full/run07",
+      "kind": "no attack",
+      "fixed rule": {
+        "accuracy": 0.9319,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.06808,
+        "tp": 0,
+        "fp": 45,
+        "fn": 0,
+        "tn": 616
+      },
+      "entropy": {
+        "accuracy": 0.888,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.11195,
+        "tp": 0,
+        "fp": 74,
+        "fn": 0,
+        "tn": 587
+      },
+      "random forest": {
+        "accuracy": 0.9985,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.00151,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "tn": 660
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 661
+      }
+    },
+    {
+      "run": "data_full/run08",
+      "kind": "no attack",
+      "fixed rule": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 549
+      },
+      "entropy": {
+        "accuracy": 0.8452,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.15483,
+        "tp": 0,
+        "fp": 85,
+        "fn": 0,
+        "tn": 464
+      },
+      "random forest": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 549
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 549
+      }
+    },
+    {
+      "run": "data_full/run09",
+      "kind": "5 x 2600 pkt/s, 64 B",
+      "fixed rule": {
+        "accuracy": 0.9983,
+        "precision": 1.0,
+        "recall": 0.9941,
+        "f1": 0.9971,
+        "fpr": 0.0,
+        "tp": 169,
+        "fp": 0,
+        "fn": 1,
+        "tn": 432
+      },
+      "entropy": {
+        "accuracy": 0.8206,
+        "precision": 0.6384,
+        "recall": 0.8412,
+        "f1": 0.7259,
+        "fpr": 0.1875,
+        "tp": 143,
+        "fp": 81,
+        "fn": 27,
+        "tn": 351
+      },
+      "random forest": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 170,
+        "fp": 0,
+        "fn": 0,
+        "tn": 432
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 170,
+        "fp": 0,
+        "fn": 0,
+        "tn": 432
+      }
+    },
+    {
+      "run": "data_full/run10",
+      "kind": "5 x 1519 pkt/s, 256 B",
+      "fixed rule": {
+        "accuracy": 0.7488,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.07976,
+        "tp": 0,
+        "fp": 54,
+        "fn": 155,
+        "tn": 623
+      },
+      "entropy": {
+        "accuracy": 0.631,
+        "precision": 0.3355,
+        "recall": 1.0,
+        "f1": 0.5024,
+        "fpr": 0.45347,
+        "tp": 155,
+        "fp": 307,
+        "fn": 0,
+        "tn": 370
+      },
+      "random forest": {
+        "accuracy": 0.9363,
+        "precision": 0.7452,
+        "recall": 1.0,
+        "f1": 0.854,
+        "fpr": 0.07829,
+        "tp": 155,
+        "fp": 53,
+        "fn": 0,
+        "tn": 624
+      },
+      "xgboost": {
+        "accuracy": 0.9964,
+        "precision": 0.981,
+        "recall": 1.0,
+        "f1": 0.9904,
+        "fpr": 0.00443,
+        "tp": 155,
+        "fp": 3,
+        "fn": 0,
+        "tn": 674
+      }
+    },
+    {
+      "run": "data_full/run11",
+      "kind": "5 x 3508 pkt/s, 32 B",
+      "fixed rule": {
+        "accuracy": 0.9623,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75,
+        "fpr": 0.0,
+        "tp": 42,
+        "fp": 0,
+        "fn": 28,
+        "tn": 673
+      },
+      "entropy": {
+        "accuracy": 0.751,
+        "precision": 0.04,
+        "recall": 0.0714,
+        "f1": 0.0513,
+        "fpr": 0.17831,
+        "tp": 5,
+        "fp": 120,
+        "fn": 65,
+        "tn": 553
+      },
+      "random forest": {
+        "accuracy": 0.9987,
+        "precision": 0.9859,
+        "recall": 1.0,
+        "f1": 0.9929,
+        "fpr": 0.00149,
+        "tp": 70,
+        "fp": 1,
+        "fn": 0,
+        "tn": 672
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 70,
+        "fp": 0,
+        "fn": 0,
+        "tn": 673
+      }
+    },
+    {
+      "run": "data_full/run12",
+      "kind": "no attack",
+      "fixed rule": {
+        "accuracy": 0.9295,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.07051,
+        "tp": 0,
+        "fp": 44,
+        "fn": 0,
+        "tn": 580
+      },
+      "entropy": {
+        "accuracy": 0.8654,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.13462,
+        "tp": 0,
+        "fp": 84,
+        "fn": 0,
+        "tn": 540
+      },
+      "random forest": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 624
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 624
+      }
+    },
+    {
+      "run": "data_full/run13",
+      "kind": "3 x 3349 pkt/s, 512 B",
+      "fixed rule": {
+        "accuracy": 0.9314,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 42,
+        "tn": 570
+      },
+      "entropy": {
+        "accuracy": 0.8333,
+        "precision": 0.2917,
+        "recall": 1.0,
+        "f1": 0.4516,
+        "fpr": 0.17895,
+        "tp": 42,
+        "fp": 102,
+        "fn": 0,
+        "tn": 468
+      },
+      "random forest": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 42,
+        "fp": 0,
+        "fn": 0,
+        "tn": 570
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 42,
+        "fp": 0,
+        "fn": 0,
+        "tn": 570
+      }
+    },
+    {
+      "run": "data_full/run14",
+      "kind": "5 x 1105 pkt/s, 256 B",
+      "fixed rule": {
+        "accuracy": 0.8652,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.06154,
+        "tp": 0,
+        "fp": 40,
+        "fn": 55,
+        "tn": 610
+      },
+      "entropy": {
+        "accuracy": 0.8652,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.06154,
+        "tp": 0,
+        "fp": 40,
+        "fn": 55,
+        "tn": 610
+      },
+      "random forest": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 55,
+        "fp": 0,
+        "fn": 0,
+        "tn": 650
+      },
+      "xgboost": {
+        "accuracy": 0.9957,
+        "precision": 1.0,
+        "recall": 0.9455,
+        "f1": 0.972,
+        "fpr": 0.0,
+        "tp": 52,
+        "fp": 0,
+        "fn": 3,
+        "tn": 650
+      }
+    },
+    {
+      "run": "data_full/run15",
+      "kind": "5 x 3076 pkt/s, 128 B",
+      "fixed rule": {
+        "accuracy": 0.8711,
+        "precision": 0.6536,
+        "recall": 0.8,
+        "f1": 0.7194,
+        "fpr": 0.11042,
+        "tp": 100,
+        "fp": 53,
+        "fn": 25,
+        "tn": 427
+      },
+      "entropy": {
+        "accuracy": 0.8017,
+        "precision": 0.5116,
+        "recall": 0.88,
+        "f1": 0.6471,
+        "fpr": 0.21875,
+        "tp": 110,
+        "fp": 105,
+        "fn": 15,
+        "tn": 375
+      },
+      "random forest": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 125,
+        "fp": 0,
+        "fn": 0,
+        "tn": 480
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 125,
+        "fp": 0,
+        "fn": 0,
+        "tn": 480
+      }
+    },
+    {
+      "run": "data_full/run16",
+      "kind": "3 x 1978 pkt/s, 64 B",
+      "fixed rule": {
+        "accuracy": 0.9651,
+        "precision": 1.0,
+        "recall": 0.6667,
+        "f1": 0.8,
+        "fpr": 0.0,
+        "tp": 40,
+        "fp": 0,
+        "fn": 20,
+        "tn": 513
+      },
+      "entropy": {
+        "accuracy": 0.712,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.20468,
+        "tp": 0,
+        "fp": 105,
+        "fn": 60,
+        "tn": 408
+      },
+      "random forest": {
+        "accuracy": 0.9983,
+        "precision": 0.9836,
+        "recall": 1.0,
+        "f1": 0.9917,
+        "fpr": 0.00195,
+        "tp": 60,
+        "fp": 1,
+        "fn": 0,
+        "tn": 512
+      },
+      "xgboost": {
+        "accuracy": 0.9983,
+        "precision": 0.9836,
+        "recall": 1.0,
+        "f1": 0.9917,
+        "fpr": 0.00195,
+        "tp": 60,
+        "fp": 1,
+        "fn": 0,
+        "tn": 512
+      }
+    },
+    {
+      "run": "data_full/run17",
+      "kind": "no attack",
+      "fixed rule": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 569
+      },
+      "entropy": {
+        "accuracy": 0.6573,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.34271,
+        "tp": 0,
+        "fp": 195,
+        "fn": 0,
+        "tn": 374
+      },
+      "random forest": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 569
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 569
+      }
+    },
+    {
+      "run": "data_full/run18",
+      "kind": "2 x 3406 pkt/s, 256 B",
+      "fixed rule": {
+        "accuracy": 0.8795,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 74,
+        "tn": 540
+      },
+      "entropy": {
+        "accuracy": 0.8844,
+        "precision": 0.5103,
+        "recall": 1.0,
+        "f1": 0.6758,
+        "fpr": 0.13148,
+        "tp": 74,
+        "fp": 71,
+        "fn": 0,
+        "tn": 469
+      },
+      "random forest": {
+        "accuracy": 0.8844,
+        "precision": 1.0,
+        "recall": 0.0405,
+        "f1": 0.0779,
+        "fpr": 0.0,
+        "tp": 3,
+        "fp": 0,
+        "fn": 71,
+        "tn": 540
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 74,
+        "fp": 0,
+        "fn": 0,
+        "tn": 540
+      }
+    },
+    {
+      "run": "data_full/run19",
+      "kind": "no attack",
+      "fixed rule": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 509
+      },
+      "entropy": {
+        "accuracy": 0.7996,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.20039,
+        "tp": 0,
+        "fp": 102,
+        "fn": 0,
+        "tn": 407
+      },
+      "random forest": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 509
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 509
+      }
+    },
+    {
+      "run": "data_full/run20",
+      "kind": "1 x 5392 pkt/s, 64 B",
+      "fixed rule": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "tn": 542
+      },
+      "entropy": {
+        "accuracy": 0.6552,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.33026,
+        "tp": 0,
+        "fp": 179,
+        "fn": 12,
+        "tn": 363
+      },
+      "random forest": {
+        "accuracy": 0.9783,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 12,
+        "tn": 542
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "tn": 542
+      }
+    },
+    {
+      "run": "data_full/run21",
+      "kind": "3 x 1767 pkt/s, 128 B",
+      "fixed rule": {
+        "accuracy": 0.8859,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 63,
+        "tn": 489
+      },
+      "entropy": {
+        "accuracy": 0.6576,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.25767,
+        "tp": 0,
+        "fp": 126,
+        "fn": 63,
+        "tn": 363
+      },
+      "random forest": {
+        "accuracy": 0.9004,
+        "precision": 1.0,
+        "recall": 0.127,
+        "f1": 0.2254,
+        "fpr": 0.0,
+        "tp": 8,
+        "fp": 0,
+        "fn": 55,
+        "tn": 489
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 63,
+        "fp": 0,
+        "fn": 0,
+        "tn": 489
+      }
+    },
+    {
+      "run": "data_full/run22",
+      "kind": "no attack",
+      "fixed rule": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 418
+      },
+      "entropy": {
+        "accuracy": 0.8254,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.17464,
+        "tp": 0,
+        "fp": 73,
+        "fn": 0,
+        "tn": 345
+      },
+      "random forest": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 418
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 418
+      }
+    },
+    {
+      "run": "data_full/run23",
+      "kind": "1 x 1623 pkt/s, 64 B",
+      "fixed rule": {
+        "accuracy": 0.9569,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 24,
+        "tn": 533
+      },
+      "entropy": {
+        "accuracy": 0.7953,
+        "precision": 0.0109,
+        "recall": 0.0417,
+        "f1": 0.0172,
+        "fpr": 0.17073,
+        "tp": 1,
+        "fp": 91,
+        "fn": 23,
+        "tn": 442
+      },
+      "random forest": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 24,
+        "fp": 0,
+        "fn": 0,
+        "tn": 533
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 24,
+        "fp": 0,
+        "fn": 0,
+        "tn": 533
+      }
+    },
+    {
+      "run": "data_full/run24",
+      "kind": "5 x 1884 pkt/s, 256 B",
+      "fixed rule": {
+        "accuracy": 0.7276,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.11727,
+        "tp": 0,
+        "fp": 55,
+        "fn": 100,
+        "tn": 414
+      },
+      "entropy": {
+        "accuracy": 0.6696,
+        "precision": 0.051,
+        "recall": 0.05,
+        "f1": 0.0505,
+        "fpr": 0.19829,
+        "tp": 5,
+        "fp": 93,
+        "fn": 95,
+        "tn": 376
+      },
+      "random forest": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 100,
+        "fp": 0,
+        "fn": 0,
+        "tn": 469
+      },
+      "xgboost": {
+        "accuracy": 0.9982,
+        "precision": 1.0,
+        "recall": 0.99,
+        "f1": 0.995,
+        "fpr": 0.0,
+        "tp": 99,
+        "fp": 0,
+        "fn": 1,
+        "tn": 469
+      }
+    },
+    {
+      "run": "data_full/run25",
+      "kind": "5 x 3644 pkt/s, 64 B",
+      "fixed rule": {
+        "accuracy": 0.9724,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8889,
+        "fpr": 0.0,
+        "tp": 64,
+        "fp": 0,
+        "fn": 16,
+        "tn": 500
+      },
+      "entropy": {
+        "accuracy": 0.8328,
+        "precision": 0.452,
+        "recall": 1.0,
+        "f1": 0.6226,
+        "fpr": 0.194,
+        "tp": 80,
+        "fp": 97,
+        "fn": 0,
+        "tn": 403
+      },
+      "random forest": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 80,
+        "fp": 0,
+        "fn": 0,
+        "tn": 500
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 80,
+        "fp": 0,
+        "fn": 0,
+        "tn": 500
+      }
+    },
+    {
+      "run": "data_full/run26",
+      "kind": "6 x 1605 pkt/s, 512 B",
+      "fixed rule": {
+        "accuracy": 0.7497,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 195,
+        "tn": 584
+      },
+      "entropy": {
+        "accuracy": 0.7754,
+        "precision": 0.527,
+        "recall": 1.0,
+        "f1": 0.6903,
+        "fpr": 0.29966,
+        "tp": 195,
+        "fp": 175,
+        "fn": 0,
+        "tn": 409
+      },
+      "random forest": {
+        "accuracy": 0.9974,
+        "precision": 1.0,
+        "recall": 0.9897,
+        "f1": 0.9948,
+        "fpr": 0.0,
+        "tp": 193,
+        "fp": 0,
+        "fn": 2,
+        "tn": 584
+      },
+      "xgboost": {
+        "accuracy": 0.9949,
+        "precision": 0.9848,
+        "recall": 0.9949,
+        "f1": 0.9898,
+        "fpr": 0.00514,
+        "tp": 194,
+        "fp": 3,
+        "fn": 1,
+        "tn": 581
+      }
+    },
+    {
+      "run": "data_full/run27",
+      "kind": "no attack",
+      "fixed rule": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 475
+      },
+      "entropy": {
+        "accuracy": 0.8653,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.13474,
+        "tp": 0,
+        "fp": 64,
+        "fn": 0,
+        "tn": 411
+      },
+      "random forest": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 475
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 475
+      }
+    },
+    {
+      "run": "data_full/run28",
+      "kind": "2 x 1171 pkt/s, 256 B",
+      "fixed rule": {
+        "accuracy": 0.8927,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.06447,
+        "tp": 0,
+        "fp": 43,
+        "fn": 32,
+        "tn": 624
+      },
+      "entropy": {
+        "accuracy": 0.7754,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.18741,
+        "tp": 0,
+        "fp": 125,
+        "fn": 32,
+        "tn": 542
+      },
+      "random forest": {
+        "accuracy": 0.9714,
+        "precision": 1.0,
+        "recall": 0.375,
+        "f1": 0.5455,
+        "fpr": 0.0,
+        "tp": 12,
+        "fp": 0,
+        "fn": 20,
+        "tn": 667
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 32,
+        "fp": 0,
+        "fn": 0,
+        "tn": 667
+      }
+    },
+    {
+      "run": "data_full/run29",
+      "kind": "no attack",
+      "fixed rule": {
+        "accuracy": 0.8914,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.10857,
+        "tp": 0,
+        "fp": 38,
+        "fn": 0,
+        "tn": 312
+      },
+      "entropy": {
+        "accuracy": 0.9886,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.01143,
+        "tp": 0,
+        "fp": 4,
+        "fn": 0,
+        "tn": 346
+      },
+      "random forest": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 350
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 350
+      }
+    },
+    {
+      "run": "data_full/run30",
+      "kind": "4 x 1434 pkt/s, 64 B",
+      "fixed rule": {
+        "accuracy": 0.8763,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 92,
+        "tn": 652
+      },
+      "entropy": {
+        "accuracy": 0.7997,
+        "precision": 0.3733,
+        "recall": 0.913,
+        "f1": 0.53,
+        "fpr": 0.21626,
+        "tp": 84,
+        "fp": 141,
+        "fn": 8,
+        "tn": 511
+      },
+      "random forest": {
+        "accuracy": 0.9597,
+        "precision": 0.7541,
+        "recall": 1.0,
+        "f1": 0.8598,
+        "fpr": 0.04601,
+        "tp": 92,
+        "fp": 30,
+        "fn": 0,
+        "tn": 622
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 92,
+        "fp": 0,
+        "fn": 0,
+        "tn": 652
+      }
+    },
+    {
+      "run": "data_full/run31",
+      "kind": "6 x 1379 pkt/s, 32 B",
+      "fixed rule": {
+        "accuracy": 0.9153,
+        "precision": 0.594,
+        "recall": 0.8229,
+        "f1": 0.69,
+        "fpr": 0.07278,
+        "tp": 79,
+        "fp": 54,
+        "fn": 17,
+        "tn": 688
+      },
+      "entropy": {
+        "accuracy": 0.7112,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.19677,
+        "tp": 0,
+        "fp": 146,
+        "fn": 96,
+        "tn": 596
+      },
+      "random forest": {
+        "accuracy": 0.969,
+        "precision": 0.7869,
+        "recall": 1.0,
+        "f1": 0.8807,
+        "fpr": 0.03504,
+        "tp": 96,
+        "fp": 26,
+        "fn": 0,
+        "tn": 716
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 96,
+        "fp": 0,
+        "fn": 0,
+        "tn": 742
+      }
+    },
+    {
+      "run": "data_full/run32",
+      "kind": "no attack",
+      "fixed rule": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 467
+      },
+      "entropy": {
+        "accuracy": 0.788,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.21199,
+        "tp": 0,
+        "fp": 99,
+        "fn": 0,
+        "tn": 368
+      },
+      "random forest": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 467
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 467
+      }
+    },
+    {
+      "run": "data_full/run33",
+      "kind": "4 x 3980 pkt/s, 512 B",
+      "fixed rule": {
+        "accuracy": 0.7442,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.12045,
+        "tp": 0,
+        "fp": 53,
+        "fn": 80,
+        "tn": 387
+      },
+      "entropy": {
+        "accuracy": 0.8788,
+        "precision": 0.5594,
+        "recall": 1.0,
+        "f1": 0.7175,
+        "fpr": 0.14318,
+        "tp": 80,
+        "fp": 63,
+        "fn": 0,
+        "tn": 377
+      },
+      "random forest": {
+        "accuracy": 0.9981,
+        "precision": 0.9877,
+        "recall": 1.0,
+        "f1": 0.9938,
+        "fpr": 0.00227,
+        "tp": 80,
+        "fp": 1,
+        "fn": 0,
+        "tn": 439
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 80,
+        "fp": 0,
+        "fn": 0,
+        "tn": 440
+      }
+    },
+    {
+      "run": "data_full/run34",
+      "kind": "no attack",
+      "fixed rule": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 537
+      },
+      "entropy": {
+        "accuracy": 0.8101,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.18994,
+        "tp": 0,
+        "fp": 102,
+        "fn": 0,
+        "tn": 435
+      },
+      "random forest": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 537
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 537
+      }
+    },
+    {
+      "run": "data_full/run35",
+      "kind": "4 x 1853 pkt/s, 32 B",
+      "fixed rule": {
+        "accuracy": 0.9176,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 64,
+        "tn": 713
+      },
+      "entropy": {
+        "accuracy": 0.619,
+        "precision": 0.0972,
+        "recall": 0.4375,
+        "f1": 0.1591,
+        "fpr": 0.36466,
+        "tp": 28,
+        "fp": 260,
+        "fn": 36,
+        "tn": 453
+      },
+      "random forest": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 64,
+        "fp": 0,
+        "fn": 0,
+        "tn": 713
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 64,
+        "fp": 0,
+        "fn": 0,
+        "tn": 713
+      }
+    },
+    {
+      "run": "data_full/run36",
+      "kind": "no attack",
+      "fixed rule": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 430
+      },
+      "entropy": {
+        "accuracy": 0.6488,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.35116,
+        "tp": 0,
+        "fp": 151,
+        "fn": 0,
+        "tn": 279
+      },
+      "random forest": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 430
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 430
+      }
+    },
+    {
+      "run": "data_full/run37",
+      "kind": "no attack",
+      "fixed rule": {
+        "accuracy": 0.8448,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.1552,
+        "tp": 0,
+        "fp": 106,
+        "fn": 0,
+        "tn": 577
+      },
+      "entropy": {
+        "accuracy": 0.8141,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.18594,
+        "tp": 0,
+        "fp": 127,
+        "fn": 0,
+        "tn": 556
+      },
+      "random forest": {
+        "accuracy": 0.9985,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.00146,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "tn": 682
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 683
+      }
+    },
+    {
+      "run": "data_full/run38",
+      "kind": "no attack",
+      "fixed rule": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 383
+      },
+      "entropy": {
+        "accuracy": 0.7311,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.26893,
+        "tp": 0,
+        "fp": 103,
+        "fn": 0,
+        "tn": 280
+      },
+      "random forest": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 383
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 383
+      }
+    },
+    {
+      "run": "data_full/run39",
+      "kind": "6 x 4368 pkt/s, 128 B",
+      "fixed rule": {
+        "accuracy": 0.9449,
+        "precision": 1.0,
+        "recall": 0.768,
+        "f1": 0.8688,
+        "fpr": 0.0,
+        "tp": 96,
+        "fp": 0,
+        "fn": 29,
+        "tn": 401
+      },
+      "entropy": {
+        "accuracy": 0.7148,
+        "precision": 0.3967,
+        "recall": 0.384,
+        "f1": 0.3902,
+        "fpr": 0.18204,
+        "tp": 48,
+        "fp": 73,
+        "fn": 77,
+        "tn": 328
+      },
+      "random forest": {
+        "accuracy": 0.9943,
+        "precision": 1.0,
+        "recall": 0.976,
+        "f1": 0.9879,
+        "fpr": 0.0,
+        "tp": 122,
+        "fp": 0,
+        "fn": 3,
+        "tn": 401
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0,
+        "tp": 125,
+        "fp": 0,
+        "fn": 0,
+        "tn": 401
+      }
+    },
+    {
+      "run": "data_full/run40",
+      "kind": "no attack",
+      "fixed rule": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 597
+      },
+      "entropy": {
+        "accuracy": 0.7253,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.27471,
+        "tp": 0,
+        "fp": 164,
+        "fn": 0,
+        "tn": 433
+      },
+      "random forest": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 597
+      },
+      "xgboost": {
+        "accuracy": 1.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 597
+      }
+    }
+  ],
+  "importance_gain": [
+    [
+      "avg_bytes",
+      575.61
+    ],
+    [
+      "fan_in",
+      318.83
+    ],
+    [
+      "dst_share",
+      292.56
+    ],
+    [
+      "pps",
+      67.72
+    ],
+    [
+      "mbps",
+      31.03
+    ],
+    [
+      "growth",
+      24.8
+    ],
+    [
+      "over_s",
+      13.98
+    ],
+    [
+      "n_dst",
+      0.55
+    ],
+    [
+      "reverse",
+      0.0
+    ]
+  ]
+}

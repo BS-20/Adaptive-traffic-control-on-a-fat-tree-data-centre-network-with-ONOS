@@ -1,0 +1,2703 @@
+2026-11-25 05:28:17 collect from run 31
+pingall loss %: 0.0
+run 31/40: 55 flows ['bulk', 'burst', 'flood', 'legit', 'voip'], flooders ['h11', 'h18', 'h19', 'h2', 'h21', 'h23']
+run 32/40: 33 flows ['bulk', 'burst', 'legit'], flooders []
+run 33/40: 21 flows ['bulk', 'burst', 'flood', 'legit', 'voip'], flooders ['h15', 'h21', 'h7', 'h9']
+run 34/40: 46 flows ['bulk', 'burst', 'legit'], flooders []
+run 35/40: 25 flows ['bulk', 'burst', 'flood', 'legit', 'voip'], flooders ['h15', 'h21', 'h5', 'h9']
+run 36/40: 8 flows ['bulk', 'legit', 'voip'], flooders []
+run 37/40: 38 flows ['bulk', 'burst', 'legit', 'voip'], flooders []
+run 38/40: 36 flows ['bulk', 'burst', 'legit', 'voip'], flooders []
+run 39/40: 48 flows ['bulk', 'burst', 'flood', 'legit'], flooders ['h2', 'h22', 'h24', 'h4', 'h6', 'h7']
+run 40/40: 28 flows ['bulk', 'burst', 'legit', 'voip'], flooders []
+done: 40 runs in results/datasets/data_full. Train: ~/.venvs/dcn-task2/bin/python train.py results/datasets/data_full
+23887 rows from 40 runs, 2146 attack
+cv {'n_estimators': 100, 'max_depth': 3, 'learning_rate': 0.1}: F1 0.9877 ± 0.0148 over 5 folds
+cv {'n_estimators': 100, 'max_depth': 4, 'learning_rate': 0.1}: F1 0.9918 ± 0.0078 over 5 folds
+cv {'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.1}: F1 0.9719 ± 0.0223 over 5 folds
+cv {'n_estimators': 200, 'max_depth': 3, 'learning_rate': 0.1}: F1 0.9933 ± 0.0071 over 5 folds
+cv {'n_estimators': 200, 'max_depth': 4, 'learning_rate': 0.1}: F1 0.9926 ± 0.0083 over 5 folds
+cv {'n_estimators': 200, 'max_depth': 6, 'learning_rate': 0.1}: F1 0.9716 ± 0.0235 over 5 folds
+held out data_full/run01: 6 x 1804 pkt/s, 64 B
+held out data_full/run02: no attack
+held out data_full/run03: 3 x 2200 pkt/s, 64 B
+held out data_full/run04: 4 x 1605 pkt/s, 64 B
+held out data_full/run05: 6 x 4121 pkt/s, 32 B
+held out data_full/run06: no attack
+held out data_full/run07: no attack
+held out data_full/run08: no attack
+held out data_full/run09: 5 x 2600 pkt/s, 64 B
+held out data_full/run10: 5 x 1519 pkt/s, 256 B
+held out data_full/run11: 5 x 3508 pkt/s, 32 B
+held out data_full/run12: no attack
+held out data_full/run13: 3 x 3349 pkt/s, 512 B
+held out data_full/run14: 5 x 1105 pkt/s, 256 B
+held out data_full/run15: 5 x 3076 pkt/s, 128 B
+held out data_full/run16: 3 x 1978 pkt/s, 64 B
+held out data_full/run17: no attack
+held out data_full/run18: 2 x 3406 pkt/s, 256 B
+held out data_full/run19: no attack
+held out data_full/run20: 1 x 5392 pkt/s, 64 B
+held out data_full/run21: 3 x 1767 pkt/s, 128 B
+held out data_full/run22: no attack
+held out data_full/run23: 1 x 1623 pkt/s, 64 B
+held out data_full/run24: 5 x 1884 pkt/s, 256 B
+held out data_full/run25: 5 x 3644 pkt/s, 64 B
+held out data_full/run26: 6 x 1605 pkt/s, 512 B
+held out data_full/run27: no attack
+held out data_full/run28: 2 x 1171 pkt/s, 256 B
+held out data_full/run29: no attack
+held out data_full/run30: 4 x 1434 pkt/s, 64 B
+held out data_full/run31: 6 x 1379 pkt/s, 32 B
+held out data_full/run32: no attack
+held out data_full/run33: 4 x 3980 pkt/s, 512 B
+held out data_full/run34: no attack
+held out data_full/run35: 4 x 1853 pkt/s, 32 B
+held out data_full/run36: no attack
+held out data_full/run37: no attack
+held out data_full/run38: no attack
+held out data_full/run39: 6 x 4368 pkt/s, 128 B
+held out data_full/run40: no attack
+# TC10: detector comparison
+
+Data: results/datasets/data_full. 23887 host-rounds from 40 runs, 2146 attack (rows under 10 pkt/s dropped as idle).
+
+Evaluation: leave-one-run-out. Each run is scored by detectors trained on the other 39 runs, and the held-out predictions are pooled. The entropy threshold is tuned on the training runs each time (chosen: [0.85, 0.9]). XGBoost settings come from grouped 5-fold CV on all runs: {'n_estimators': 200, 'max_depth': 3, 'learning_rate': 0.1}, so the XGBoost numbers are slightly optimistic.
+
+Deployed model: fit on all 40 runs, `models/xgb.json`. The plain-Python scorer in detect.py matches xgboost to 1.0e-07.
+
+## active rows
+
+| Detector | Accuracy | Precision | Recall | F1 | FPR | TP | FP | FN | TN |
+|---|---|---|---|---|---|---|---|---|---|
+| fixed rule | 0.9192 | 0.5779 | 0.3733 | 0.4536 | 0.02691 | 801 | 585 | 1345 | 21156 |
+| entropy | 0.7725 | 0.2091 | 0.5508 | 0.3032 | 0.2056 | 1182 | 4470 | 964 | 17271 |
+| random forest | 0.9883 | 0.9451 | 0.9231 | 0.934 | 0.00529 | 1981 | 115 | 165 | 21626 |
+| xgboost | 0.9994 | 0.9967 | 0.9963 | 0.9965 | 0.00032 | 2138 | 7 | 8 | 21734 |
+
+## flagged rows (tvc>=3)
+
+| Detector | Accuracy | Precision | Recall | F1 | FPR | TP | FP | FN | TN |
+|---|---|---|---|---|---|---|---|---|---|
+| fixed rule | 0.8945 | 0.5789 | 0.3784 | 0.4577 | 0.03671 | 800 | 582 | 1314 | 15274 |
+| entropy | 0.739 | 0.2381 | 0.5539 | 0.333 | 0.23638 | 1171 | 3748 | 943 | 12108 |
+| random forest | 0.9848 | 0.9458 | 0.9238 | 0.9347 | 0.00706 | 1953 | 112 | 161 | 15744 |
+| xgboost | 0.9995 | 0.9972 | 0.9986 | 0.9979 | 0.00038 | 2111 | 6 | 3 | 15850 |
+
+## Per held-out run (TP / FN / FP)
+
+| Run | Attack | fixed rule | entropy | random forest | xgboost |
+|---|---|---|---|---|---|
+| data_full/run01 | 6 x 1804 pkt/s, 64 B | 0 / 101 / 0 | 0 / 101 / 62 | 99 / 2 / 0 | 99 / 2 / 0 |
+| data_full/run02 | no attack | 0 / 0 / 0 | 0 / 0 / 94 | 0 / 0 / 0 | 0 / 0 / 0 |
+| data_full/run03 | 3 x 2200 pkt/s, 64 B | 31 / 4 / 0 | 0 / 35 / 127 | 35 / 0 / 1 | 34 / 1 / 0 |
+| data_full/run04 | 4 x 1605 pkt/s, 64 B | 0 / 92 / 0 | 0 / 92 / 72 | 92 / 0 / 0 | 92 / 0 / 0 |
+| data_full/run05 | 6 x 4121 pkt/s, 32 B | 168 / 36 / 0 | 132 / 72 / 112 | 204 / 0 / 0 | 204 / 0 / 0 |
+| data_full/run06 | no attack | 0 / 0 / 0 | 0 / 0 / 76 | 0 / 0 / 0 | 0 / 0 / 0 |
+| data_full/run07 | no attack | 0 / 0 / 45 | 0 / 0 / 74 | 0 / 0 / 1 | 0 / 0 / 0 |
+| data_full/run08 | no attack | 0 / 0 / 0 | 0 / 0 / 85 | 0 / 0 / 0 | 0 / 0 / 0 |
+| data_full/run09 | 5 x 2600 pkt/s, 64 B | 169 / 1 / 0 | 143 / 27 / 81 | 170 / 0 / 0 | 170 / 0 / 0 |
+| data_full/run10 | 5 x 1519 pkt/s, 256 B | 0 / 155 / 54 | 155 / 0 / 307 | 155 / 0 / 53 | 155 / 0 / 3 |
+| data_full/run11 | 5 x 3508 pkt/s, 32 B | 42 / 28 / 0 | 5 / 65 / 120 | 70 / 0 / 1 | 70 / 0 / 0 |
+| data_full/run12 | no attack | 0 / 0 / 44 | 0 / 0 / 84 | 0 / 0 / 0 | 0 / 0 / 0 |
+| data_full/run13 | 3 x 3349 pkt/s, 512 B | 0 / 42 / 0 | 42 / 0 / 102 | 42 / 0 / 0 | 42 / 0 / 0 |
+| data_full/run14 | 5 x 1105 pkt/s, 256 B | 0 / 55 / 40 | 0 / 55 / 40 | 55 / 0 / 0 | 52 / 3 / 0 |
+| data_full/run15 | 5 x 3076 pkt/s, 128 B | 100 / 25 / 53 | 110 / 15 / 105 | 125 / 0 / 0 | 125 / 0 / 0 |
+| data_full/run16 | 3 x 1978 pkt/s, 64 B | 40 / 20 / 0 | 0 / 60 / 105 | 60 / 0 / 1 | 60 / 0 / 1 |
+| data_full/run17 | no attack | 0 / 0 / 0 | 0 / 0 / 195 | 0 / 0 / 0 | 0 / 0 / 0 |
+| data_full/run18 | 2 x 3406 pkt/s, 256 B | 0 / 74 / 0 | 74 / 0 / 71 | 3 / 71 / 0 | 74 / 0 / 0 |
+| data_full/run19 | no attack | 0 / 0 / 0 | 0 / 0 / 102 | 0 / 0 / 0 | 0 / 0 / 0 |
+| data_full/run20 | 1 x 5392 pkt/s, 64 B | 12 / 0 / 0 | 0 / 12 / 179 | 0 / 12 / 0 | 12 / 0 / 0 |
+| data_full/run21 | 3 x 1767 pkt/s, 128 B | 0 / 63 / 0 | 0 / 63 / 126 | 8 / 55 / 0 | 63 / 0 / 0 |
+| data_full/run22 | no attack | 0 / 0 / 0 | 0 / 0 / 73 | 0 / 0 / 0 | 0 / 0 / 0 |
+| data_full/run23 | 1 x 1623 pkt/s, 64 B | 0 / 24 / 0 | 1 / 23 / 91 | 24 / 0 / 0 | 24 / 0 / 0 |
+| data_full/run24 | 5 x 1884 pkt/s, 256 B | 0 / 100 / 55 | 5 / 95 / 93 | 100 / 0 / 0 | 99 / 1 / 0 |
+| data_full/run25 | 5 x 3644 pkt/s, 64 B | 64 / 16 / 0 | 80 / 0 / 97 | 80 / 0 / 0 | 80 / 0 / 0 |
+| data_full/run26 | 6 x 1605 pkt/s, 512 B | 0 / 195 / 0 | 195 / 0 / 175 | 193 / 2 / 0 | 194 / 1 / 3 |
+| data_full/run27 | no attack | 0 / 0 / 0 | 0 / 0 / 64 | 0 / 0 / 0 | 0 / 0 / 0 |
+| data_full/run28 | 2 x 1171 pkt/s, 256 B | 0 / 32 / 43 | 0 / 32 / 125 | 12 / 20 / 0 | 32 / 0 / 0 |
+| data_full/run29 | no attack | 0 / 0 / 38 | 0 / 0 / 4 | 0 / 0 / 0 | 0 / 0 / 0 |
+| data_full/run30 | 4 x 1434 pkt/s, 64 B | 0 / 92 / 0 | 84 / 8 / 141 | 92 / 0 / 30 | 92 / 0 / 0 |
+| data_full/run31 | 6 x 1379 pkt/s, 32 B | 79 / 17 / 54 | 0 / 96 / 146 | 96 / 0 / 26 | 96 / 0 / 0 |
+| data_full/run32 | no attack | 0 / 0 / 0 | 0 / 0 / 99 | 0 / 0 / 0 | 0 / 0 / 0 |
+| data_full/run33 | 4 x 3980 pkt/s, 512 B | 0 / 80 / 53 | 80 / 0 / 63 | 80 / 0 / 1 | 80 / 0 / 0 |
+| data_full/run34 | no attack | 0 / 0 / 0 | 0 / 0 / 102 | 0 / 0 / 0 | 0 / 0 / 0 |
+| data_full/run35 | 4 x 1853 pkt/s, 32 B | 0 / 64 / 0 | 28 / 36 / 260 | 64 / 0 / 0 | 64 / 0 / 0 |
+| data_full/run36 | no attack | 0 / 0 / 0 | 0 / 0 / 151 | 0 / 0 / 0 | 0 / 0 / 0 |
+| data_full/run37 | no attack | 0 / 0 / 106 | 0 / 0 / 127 | 0 / 0 / 1 | 0 / 0 / 0 |
+| data_full/run38 | no attack | 0 / 0 / 0 | 0 / 0 / 103 | 0 / 0 / 0 | 0 / 0 / 0 |
+| data_full/run39 | 6 x 4368 pkt/s, 128 B | 96 / 29 / 0 | 48 / 77 / 73 | 122 / 3 / 0 | 125 / 0 / 0 |
+| data_full/run40 | no attack | 0 / 0 / 0 | 0 / 0 / 164 | 0 / 0 / 0 | 0 / 0 / 0 |
+
+## XGBoost feature importance (gain, deployed model)
+
+| Feature | Gain |
+|---|---|
+| avg_bytes | 575.61 |
+| fan_in | 318.83 |
+| dst_share | 292.56 |
+| pps | 67.72 |
+| mbps | 31.03 |
+| growth | 24.8 |
+| over_s | 13.98 |
+| n_dst | 0.55 |
+| reverse | 0.0 |
+
+## Cross-validation (grouped by run)
+
+| Trees | Depth | F1 mean | F1 std |
+|---|---|---|---|
+| 100 | 3 | 0.9877 | 0.0148 |
+| 100 | 4 | 0.9918 | 0.0078 |
+| 100 | 6 | 0.9719 | 0.0223 |
+| 200 | 3 | 0.9933 | 0.0071 |
+| 200 | 4 | 0.9926 | 0.0083 |
+| 200 | 6 | 0.9716 | 0.0235 |
+
+model: models/xgb.json
+k=4: 20 switches (4 core), 32 hosts, 32 fabric links
+oversubscription edge 20:1, agg 1:1, pod 20:1 (ports only 2:1)
+rep 1 pingall loss %: 0.0
+*** rep 1 linkfail_before: 40 s of traffic
+*** link e1-a2 down at 20.0 s
+*** rep 1 linkfail_after: 40 s of traffic
+1795568292.46 app START te poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795568304.55 te REROUTE h3>h29 e1-a1 at 85%: e1-a1-c2-a7-e8 -> e1-a2-c4-a8-e8 (max 75%)
+1795568306.52 te REROUTE h2>h26 e1-a1 at 100%: e1-a1-c2-a7-e7 -> e1-a2-c4-a8-e7 (max 55%)
+1795568306.55 te REROUTE h9>h27 c2-a7 at 100%: e3-a3-c2-a7-e7 -> e3-a3-c1-a7-e7 (max 45%)
+1795568308.55 te REROUTE h1>h25 c2-a7 at 100%: e1-a1-c2-a7-e7 -> e1-a2-c4-a8-e7 (max 72%)
+1795568308.56 te REROUTE h4>h30 e1-a1 at 100%: e1-a1-c2-a7-e8 -> e1-a1-c1-a7-e8 (max 59%)
+1795568310.52 te LINK_LOST c2-a7 LLDP lost but port up: congestion, not a failure
+*** link e1-a2 down at 20.0 s
+1795568320.49 te LINK_DOWN a2-e1 
+1795568320.49 te LINK_DOWN e1-a2 
+1795568320.5 te REPATH h3>h29 a2-e1 down: -> e1-a1-c2-a7-e8 (max 86%)
+1795568320.51 te REPATH h1>h25 a2-e1 down: -> e1-a1-c1-a7-e7 (max 130%)
+1795568320.53 te REPATH h2>h26 a2-e1 down: -> e1-a1-c1-a7-e7 (max 173%)
+1795568334.49 te LINK_LOST e1-a1 LLDP lost but port up: congestion, not a failure
+1795568336.49 te LINK_LOST c1-a7 LLDP lost but port up: congestion, not a failure
+1795568344.51 te LINK_UP a2-e1 
+1795568344.51 te LINK_UP e1-a2 
+1795568354.56 te RESTORE h9>h27 flow ended
+1795568354.59 te RESTORE h3>h29 flow ended
+1795568354.63 te RESTORE h1>h25 flow ended
+1795568354.67 te RESTORE h2>h26 flow ended
+1795568356.56 te RESTORE h4>h30 flow ended
+*** linkfail: own rules left after quiet period: 0, after app exit: 0
+# Results: mean ± sample standard deviation over repeat runs
+
+## linkfail (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 15.08 | 16.88 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 38.7 | 30.39 | mean UDP loss over the measured flows, percent |
+| jain | 0.806 | 0.89 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.59 | 1.35 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 814.075 | 595.928 | average RTT of the probe ping, ms |
+| ping_loss | 13.75 | 23.75 | probe ping loss, percent |
+| outage_s | 0 | 1 | worst flow: seconds after the link failure with goodput under 10 % of before (blackholed, linkfail) |
+| repath_s | - | 1.2 | seconds from the link failure to the app's first REPATH (linkfail after only) |
+| actions | 0 | 8 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 48 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 40 | flow rules the app installed during the phase (after only) |
+
+figures: python3 analyse.py results/runs/probe_linkfail_e1a2
+k=4: 20 switches (4 core), 32 hosts, 32 fabric links
+oversubscription edge 20:1, agg 1:1, pod 20:1 (ports only 2:1)
+rep 1 pingall loss %: 0.0
+*** rep 1 te_before: 40 s of traffic
+*** rep 1 te_after: 40 s of traffic
+1795568506.95 app START te poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795568518.97 te REROUTE h9>h27 c2-a7 at 82%: e3-a3-c2-a7-e7 -> e3-a3-c1-a7-e7 (max 51%)
+1795568520.99 te REROUTE h2>h26 c2-a7 at 100%: e1-a1-c2-a7-e7 -> e1-a2-c4-a8-e7 (max 45%)
+1795568522.98 te REROUTE h1>h25 a1-c2 at 100%: e1-a1-c2-a7-e7 -> e1-a2-c4-a8-e7 (max 55%)
+1795568526.99 te REROUTE h3>h29 a1-c2 at 100%: e1-a1-c2-a5-c1-a7-e8 -> e1-a2-c3-a8-e8 (max 80%)
+1795568527.0 te REROUTE h4>h30 e1-a1 at 100%: e1-a1-c2-a5-c1-a7-e8 -> e1-a1-c1-a7-e8 (max 64%)
+1795568542.99 te RESTORE h9>h27 c2-a7 has room
+1795568543.0 te RESTORE h2>h26 c2-a7 has room
+1795568544.97 te LINK_LOST e1-a2 LLDP lost but port up: congestion, not a failure
+1795568569.0 te RESTORE h1>h25 flow ended
+1795568569.02 te RESTORE h3>h29 flow ended
+1795568571.01 te RESTORE h4>h30 flow ended
+*** te: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 police_before: 40 s of traffic
+*** rep 1 police_after: 40 s of traffic
+1795568642.08 app START police poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795568654.12 police NO_METER h5 23.1 Mbit/s, busiest link a1-c2 at 75%
+1795568656.11 police NO_METER h6 3.2 Mbit/s, within its fair share 3.2 of e2-a1
+1795568656.11 police NO_METER h7 3.2 Mbit/s, busiest link a2-c4 at 32%
+1795568660.16 police METER h5 32.4 Mbit/s, c2-a7 at 100%, fair share 4.8, meter 16.2 Mbit/s
+1795568666.1 police DECREASE h5 a2-c4 at 92%: 17.2 -> 8.6 Mbit/s (share 2.7)
+1795568668.1 police DECREASE h5 c4-a8 at 100%: 8.6 -> 4.3 Mbit/s (share 2.7)
+1795568670.1 police METER h6 3.2 Mbit/s, c4-a8 at 100%, fair share 2.7, meter 2.7 Mbit/s
+1795568670.11 police METER h7 3.2 Mbit/s, c4-a8 at 100%, fair share 2.7, meter 2.7 Mbit/s
+1795568670.11 police DECREASE h5 c4-a8 at 100%: 4.3 -> 2.7 Mbit/s (share 2.7)
+1795568678.13 police DECREASE h5 a1-c2 at 87%: 3.7 -> 2.7 Mbit/s (share 2.7)
+1795568678.15 police DECREASE h6 a1-c2 at 87%: 3.7 -> 2.7 Mbit/s (share 2.7)
+1795568678.18 police DECREASE h7 a1-c2 at 87%: 3.7 -> 2.7 Mbit/s (share 2.7)
+1795568702.14 police RELEASE h6 meter above demand 0.0 Mbit/s for 10 s
+1795568702.16 police RELEASE h7 meter above demand 0.0 Mbit/s for 10 s
+1795568706.17 police RELEASE h5 meter above demand 0.0 Mbit/s for 10 s
+*** police: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 te+police_before: 40 s of traffic
+*** rep 1 te+police_after: 40 s of traffic
+1795568777.6 app START police,te poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795568789.63 police METER h5 25.9 Mbit/s, a1-c2 at 83%, fair share 5.4, meter 12.9 Mbit/s
+1795568789.64 te REROUTE h1>h25 a1-c1 at 84%: e1-a1-c1-a7-e7 -> e1-a2-c4-a8-e7 (max 75%)
+1795568789.64 te REROUTE h6>h28 a1-c2 at 83%: e2-a1-c2-a7-e7 -> e2-a1-c1-a7-e7 (max 80%)
+1795568791.62 police NO_METER h1 4.3 Mbit/s, busiest link a2-c4 at 46%
+1795568791.63 police METER h2 4.3 Mbit/s, e1-a1 at 100%, fair share 2.7, meter 2.7 Mbit/s
+1795568791.64 police METER h3 4.3 Mbit/s, e1-a1 at 100%, fair share 2.7, meter 2.7 Mbit/s
+1795568791.64 police METER h4 4.3 Mbit/s, e1-a1 at 100%, fair share 2.7, meter 2.7 Mbit/s
+1795568791.64 police NO_METER h6 3.2 Mbit/s, within its fair share 3.2 of e2-a1
+1795568791.64 police NO_METER h7 3.2 Mbit/s, busiest link a8-e8 at 75%
+1795568791.64 police NO_METER h9 4.3 Mbit/s, within its fair share 4.0 of c2-a7
+1795568791.64 police NO_METER h10 4.3 Mbit/s, busiest link a8-e8 at 75%
+1795568791.64 police DECREASE h5 e2-a1 at 100%: 12.9 -> 6.5 Mbit/s (share 4.8)
+1795568793.62 police DECREASE h5 e2-a1 at 100%: 6.5 -> 5.2 Mbit/s (share 5.2)
+1795568793.64 te REROUTE h2>h26 e1-a1 at 100%: e1-a1-c1-a7-e7 -> e1-a2-c3-a8-e7 (max 67%)
+1795568795.63 police DECREASE h5 a7-e7 at 100%: 5.2 -> 2.6 Mbit/s (share 2.1)
+1795568795.64 police DECREASE h2 a7-e7 at 100%: 2.7 -> 2.1 Mbit/s (share 2.1)
+1795568795.66 police DECREASE h3 c1-a7 at 100%: 2.7 -> 2.1 Mbit/s (share 2.1)
+1795568795.68 police DECREASE h4 c1-a7 at 100%: 2.7 -> 2.1 Mbit/s (share 2.1)
+1795568797.68 te REROUTE h9>h27 a7-e7 at 100%: e3-a3-c2-a7-e7 -> e3-a4-c3-a8-e7 (max 70%)
+1795568799.75 police DECREASE h3 c1-a7 at 84%: 3.2 -> 3.0 Mbit/s (share 3.0)
+1795568799.79 police DECREASE h4 c1-a7 at 84%: 3.2 -> 3.0 Mbit/s (share 3.0)
+1795568801.64 police DECREASE h5 a7-e7 at 100%: 6.0 -> 5.0 Mbit/s (share 5.0)
+1795568801.68 police DECREASE h3 a1-c1 at 91%: 3.0 -> 2.7 Mbit/s (share 2.7)
+1795568801.72 police DECREASE h4 a1-c1 at 91%: 3.0 -> 2.7 Mbit/s (share 2.7)
+1795568803.67 police DECREASE h5 a7-e7 at 100%: 5.0 -> 4.8 Mbit/s (share 4.8)
+1795568803.69 police DECREASE h2 c3-a8 at 95%: 3.1 -> 2.7 Mbit/s (share 2.7)
+1795568807.7 police METER h1 4.3 Mbit/s, a8-e7 at 100%, fair share 2.7, meter 2.7 Mbit/s
+1795568807.71 police METER h9 4.3 Mbit/s, a8-e7 at 100%, fair share 2.7, meter 2.7 Mbit/s
+1795568807.72 police METER h10 4.3 Mbit/s, c3-a8 at 100%, fair share 2.7, meter 2.7 Mbit/s
+1795568811.63 police METER h6 3.2 Mbit/s, c1-a7 at 86%, fair share 2.7, meter 2.7 Mbit/s
+1795568819.63 police DECREASE h5 e2-a1 at 82%: 5.8 -> 4.8 Mbit/s (share 4.8)
+1795568821.65 police DECREASE h3 a1-c1 at 86%: 3.2 -> 2.7 Mbit/s (share 2.7)
+1795568821.67 police DECREASE h4 a1-c1 at 86%: 3.2 -> 2.7 Mbit/s (share 2.7)
+1795568823.67 police DECREASE h10 c3-a8 at 82%: 3.2 -> 2.7 Mbit/s (share 2.7)
+1795568823.72 police DECREASE h6 a1-c1 at 91%: 3.2 -> 2.7 Mbit/s (share 2.7)
+1795568837.65 police RELEASE h2 meter above demand 0.0 Mbit/s for 10 s
+1795568837.68 police RELEASE h3 meter above demand 0.0 Mbit/s for 10 s
+1795568837.7 police RELEASE h4 meter above demand 0.0 Mbit/s for 10 s
+1795568837.71 police RELEASE h1 meter above demand 0.0 Mbit/s for 10 s
+1795568837.73 police RELEASE h9 meter above demand 0.0 Mbit/s for 10 s
+1795568837.76 police RELEASE h10 meter above demand 0.0 Mbit/s for 10 s
+1795568837.78 police RELEASE h6 meter above demand 0.0 Mbit/s for 10 s
+1795568837.84 te RESTORE h6>h28 flow ended
+1795568837.89 te RESTORE h2>h26 flow ended
+1795568839.67 te RESTORE h1>h25 flow ended
+1795568839.7 te RESTORE h9>h27 flow ended
+1795568841.63 police RELEASE h5 meter above demand 0.0 Mbit/s for 10 s
+*** te+police: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 ddos_before: 40 s of traffic
+*** rep 1 ddos_after: 40 s of traffic
+1795568912.71 app START ddos poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795568924.74 ddos NORMAL h21 P=0.00 (pps=1908.5, over_s=6, growth=23.085)
+1795568928.8 ddos NORMAL h17 P=0.00 (over_s=6, growth=2.159, dst_share=0.5)
+1795568928.8 ddos NORMAL h18 P=0.00 (over_s=6, growth=2.157, dst_share=0.5)
+1795568930.75 ddos NORMAL h21 P=0.00 (pps=2677.3, over_s=12, growth=11.223)
+1795568936.73 ddos BLOCK h11 P=1.00 (avg_bytes=106, over_s=6, growth=6.717) at e3 port 5, hold 10 s
+1795568936.74 ddos BLOCK h15 P=1.00 (avg_bytes=106, over_s=6, growth=6.891) at e4 port 5, hold 10 s
+1795568976.75 ddos UNBLOCK h15 below 0.5 x threshold for 10 s
+*** ddos: own rules left after quiet period: 1, after app exit: 0
+*** rep 1 ddos+te_before: 40 s of traffic
+*** rep 1 ddos+te_after: 40 s of traffic
+1795569048.12 app START ddos,te poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795569060.14 ddos NORMAL h21 P=0.00 (pps=2219.8, over_s=6, growth=26.851)
+1795569062.14 ddos NORMAL h1 P=0.00 (over_s=6, fan_in=3, growth=4.314)
+1795569062.14 ddos NORMAL h2 P=0.00 (over_s=6, growth=4.312, n_dst=1)
+1795569062.14 ddos NORMAL h3 P=0.00 (over_s=6, growth=4.314, n_dst=1)
+1795569062.14 ddos NORMAL h4 P=0.00 (over_s=6, growth=4.314, n_dst=1)
+1795569062.14 ddos NORMAL h9 P=0.00 (over_s=6, growth=4.314, n_dst=1)
+1795569062.14 ddos NORMAL h10 P=0.00 (over_s=6, growth=4.314, n_dst=1)
+1795569062.14 ddos NORMAL h17 P=0.00 (over_s=6, fan_in=3, growth=2.157)
+1795569062.14 ddos NORMAL h18 P=0.00 (over_s=6, fan_in=3, growth=2.157)
+1795569062.15 te REROUTE h3>h29 a1-c2 at 100%: e1-a1-c2-a7-e8 -> e1-a2-c4-a8-e8 (max 79%)
+1795569062.15 te REROUTE h2>h26 e1-a1 at 100%: e1-a1-c2-a7-e7 -> e1-a1-c1-a7-e7 (max 60%)
+1795569064.15 te REROUTE h9>h27 c2-a7 at 100%: e3-a3-c2-a7-e7 -> e3-a3-c1-a7-e7 (max 61%)
+1795569064.15 te REROUTE h10>h31 c3-a8 at 86%: e3-a4-c3-a8-e8 -> e3-a4-c4-a8-e8 (max 50%)
+1795569066.15 te REROUTE h17>h25 c3-a8 at 81%: e5-a6-c3-a8-e7 -> e5-a6-c4-a8-e7 (max 43%)
+1795569070.2 ddos BLOCK h11 P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e3 port 5, hold 10 s
+1795569070.21 ddos BLOCK h15 P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e4 port 5, hold 10 s
+1795569074.18 te REROUTE h4>h30 c4-a8 at 100%: e1-a2-c4-a8-e8 -> e1-a1-c2-a7-e8 (max 71%)
+1795569078.26 te LINK_LOST c4-a8 LLDP lost but port up: congestion, not a failure
+1795569078.28 te LINK_LOST e1-a2 LLDP lost but port up: congestion, not a failure
+1795569086.23 te REROUTE h1>h25 e1-a1 at 100%: e1-a1-c2-a7-e7 -> e1-a2-c3-a8-e7 (max 73%)
+1795569086.24 te REROUTE h15>h25 a7-e7 at 93%: e4-a3-c2-a5-c1-a7-e7 -> e4-a3-c2-a7-e7 (max 75%)
+1795569088.16 te REROUTE h11>h25 a7-e7 at 93%: e3-a3-c2-a5-c1-a7-e7 -> e3-a4-c3-a8-e7 (max 65%)
+1795569090.17 te LINK_LOST e1-a1 LLDP lost but port up: congestion, not a failure
+1795569096.22 te RESTORE h15>h25 flow ended
+1795569098.18 te REROUTE h18>h25 a8-e7 at 84%: e5-a6-c3-a8-e7 -> e5-a5-c2-a7-e7 (max 55%)
+1795569098.2 te RESTORE h11>h25 flow ended
+1795569106.18 te RESTORE h3>h29 flow ended
+1795569106.19 te RESTORE h1>h25 flow ended
+1795569108.17 te RESTORE h2>h26 flow ended
+1795569108.18 te RESTORE h9>h27 flow ended
+1795569108.2 te RESTORE h18>h25 flow ended
+1795569112.15 ddos UNBLOCK h11 below 0.5 x threshold for 10 s
+1795569112.15 ddos UNBLOCK h15 below 0.5 x threshold for 10 s
+1795569112.17 te RESTORE h10>h31 flow ended
+1795569112.18 te RESTORE h17>h25 flow ended
+1795569112.19 te RESTORE h4>h30 flow ended
+*** ddos+te: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 ddos+police_before: 40 s of traffic
+*** rep 1 ddos+police_after: 40 s of traffic
+1795569183.52 app START ddos,police poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795569195.54 ddos NORMAL h5 P=0.00 (pps=2210.8, over_s=6, growth=26.742)
+1795569195.55 police METER h5 26.7 Mbit/s, a1-c2 at 86%, fair share 5.3, meter 13.4 Mbit/s
+1795569197.58 ddos NORMAL h6 P=0.00 (over_s=6, growth=3.236, n_dst=1)
+1795569197.58 ddos NORMAL h7 P=0.00 (over_s=6, growth=3.236, n_dst=1)
+1795569197.58 ddos NORMAL h21 P=0.00 (pps=2495, over_s=6, growth=30.178)
+1795569197.58 police NO_METER h6 3.2 Mbit/s, within its fair share 3.2 of e2-a1
+1795569197.58 police NO_METER h7 3.2 Mbit/s, busiest link c4-a8 at 32%
+1795569197.58 police NO_METER h21 30.2 Mbit/s, busiest link - at 0%
+1795569197.58 police DECREASE h5 e2-a1 at 100%: 13.4 -> 6.7 Mbit/s (share 4.8)
+1795569199.58 ddos NORMAL h17 P=0.00 (over_s=6, growth=2.157, dst_share=0.5)
+1795569199.58 ddos NORMAL h18 P=0.00 (over_s=6, growth=2.157, dst_share=0.5)
+1795569199.58 police NO_METER h17 2.2 Mbit/s, busiest link e5-a6 at 43%
+1795569199.58 police NO_METER h18 2.2 Mbit/s, busiest link e5-a6 at 43%
+1795569199.58 police DECREASE h5 c2-a7 at 100%: 6.7 -> 4.8 Mbit/s (share 4.8)
+1795569205.56 ddos BLOCK h11 P=1.00 (avg_bytes=106, over_s=6, growth=5.923) at e3 port 5, hold 10 s
+1795569205.57 police DECREASE h5 e2-a2 at 89%: 5.8 -> 2.9 Mbit/s (share 2.7)
+1795569207.56 ddos BLOCK h15 P=1.00 (avg_bytes=106, over_s=6, growth=6.097) at e4 port 5, hold 10 s
+1795569207.56 police DECREASE h5 c4-a8 at 100%: 2.9 -> 2.7 Mbit/s (share 2.7)
+1795569209.56 police METER h6 3.2 Mbit/s, a2-c4 at 100%, fair share 2.7, meter 2.7 Mbit/s
+1795569209.56 police METER h7 3.2 Mbit/s, a2-c4 at 100%, fair share 2.7, meter 2.7 Mbit/s
+1795569211.6 police DECREASE h5 a8-e7 at 100%: 2.7 -> 2.0 Mbit/s (share 2.0)
+1795569211.62 police DECREASE h6 a8-e7 at 100%: 2.7 -> 2.0 Mbit/s (share 2.0)
+1795569217.57 police DECREASE h5 a1-c2 at 87%: 3.0 -> 2.7 Mbit/s (share 2.7)
+1795569217.6 police DECREASE h6 a1-c2 at 87%: 3.0 -> 2.7 Mbit/s (share 2.7)
+1795569217.62 police DECREASE h7 a1-c2 at 87%: 3.7 -> 2.7 Mbit/s (share 2.7)
+1795569221.59 police DECREASE h5 a1-c2 at 100%: 2.7 -> 1.3 Mbit/s (share 0.0)
+1795569221.63 police DECREASE h6 a1-c2 at 100%: 2.7 -> 1.3 Mbit/s (share 0.0)
+1795569223.6 police DECREASE h5 a1-c2 at 91%: 1.3 -> 0.7 Mbit/s (share 0.0)
+1795569223.62 police DECREASE h6 a1-c2 at 91%: 1.3 -> 0.7 Mbit/s (share 0.0)
+1795569223.65 police DECREASE h7 c2-a7 at 97%: 3.2 -> 3.2 Mbit/s (share 3.2)
+1795569233.58 police DECREASE h6 a8-e7 at 100%: 2.0 -> 1.9 Mbit/s (share 1.9)
+1795569237.57 police RELEASE h7 meter above demand 0.0 Mbit/s for 10 s
+1795569245.66 police RELEASE h6 meter above demand 0.0 Mbit/s for 10 s
+1795569247.58 ddos UNBLOCK h11 below 0.5 x threshold for 10 s
+1795569247.59 police RELEASE h5 meter above demand 0.0 Mbit/s for 10 s
+*** ddos+police: own rules left after quiet period: 1, after app exit: 0
+*** rep 1 ddos+te+police_before: 40 s of traffic
+*** rep 1 ddos+te+police_after: 40 s of traffic
+1795569318.88 app START ddos,police,te poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795569330.9 ddos NORMAL h21 P=0.00 (pps=1881.8, over_s=6, growth=22.763)
+1795569330.9 police NO_METER h21 22.8 Mbit/s, busiest link - at 0%
+1795569330.91 te REROUTE h1>h25 c2-a7 at 83%: e1-a1-c2-a7-e7 -> e1-a1-c1-a7-e7 (max 57%)
+1795569332.9 ddos NORMAL h1 P=0.00 (over_s=6, fan_in=4, dst_share=0.1859)
+1795569332.9 ddos NORMAL h2 P=0.00 (over_s=6, growth=3.903, n_dst=1)
+1795569332.9 ddos NORMAL h3 P=0.00 (over_s=6, growth=3.903, n_dst=1)
+1795569332.9 ddos NORMAL h4 P=0.00 (over_s=6, growth=3.905, n_dst=1)
+1795569332.9 ddos NORMAL h5 P=0.00 (pps=2482.3, over_s=6, growth=30.024)
+1795569332.9 ddos NORMAL h9 P=0.00 (over_s=6, dst_share=0.1153, growth=4.125)
+1795569332.9 ddos NORMAL h10 P=0.00 (over_s=6, growth=4.125, n_dst=1)
+1795569332.9 police METER h1 3.9 Mbit/s, e1-a1 at 90%, fair share 2.0, meter 2.0 Mbit/s
+1795569332.91 police METER h2 3.9 Mbit/s, c2-a7 at 100%, fair share 1.1, meter 2.0 Mbit/s
+1795569332.91 police METER h3 3.9 Mbit/s, c2-a7 at 100%, fair share 1.1, meter 2.0 Mbit/s
+1795569332.92 police METER h4 3.9 Mbit/s, c2-a7 at 100%, fair share 1.1, meter 2.0 Mbit/s
+1795569332.93 police METER h5 30.0 Mbit/s, c2-a7 at 100%, fair share 1.1, meter 15.0 Mbit/s
+1795569332.93 police METER h9 4.1 Mbit/s, c2-a7 at 100%, fair share 1.1, meter 2.1 Mbit/s
+1795569332.94 police METER h10 4.1 Mbit/s, c3-a8 at 86%, fair share 3.7, meter 3.7 Mbit/s
+1795569332.96 te REROUTE h9>h27 c2-a7 at 100%: e3-a3-c2-a7-e7 -> e3-a3-c1-a7-e7 (max 70%)
+1795569332.96 te REROUTE h7>h31 a1-c2 at 96%: e2-a1-c2-a7-e8 -> e2-a2-c4-a8-e8 (max 76%)
+1795569334.9 ddos NORMAL h6 P=0.00 (over_s=6, growth=3.236, n_dst=1)
+1795569334.9 ddos NORMAL h7 P=0.00 (over_s=6, dst_share=0.0876, growth=3.236)
+1795569334.9 ddos NORMAL h17 P=0.00 (over_s=6, fan_in=3, growth=2.157)
+1795569334.9 ddos NORMAL h18 P=0.00 (over_s=6, fan_in=3, growth=2.157)
+1795569334.9 police METER h6 3.2 Mbit/s, c2-a7 at 100%, fair share 1.6, meter 1.6 Mbit/s
+1795569334.9 police NO_METER h7 3.2 Mbit/s, busiest link a8-e8 at 51%
+1795569334.9 police NO_METER h17 2.2 Mbit/s, within its fair share 2.2 of c3-a8
+1795569334.9 police NO_METER h18 2.2 Mbit/s, within its fair share 2.2 of c3-a8
+1795569334.94 police DECREASE h5 c2-a7 at 100%: 15.0 -> 7.5 Mbit/s (share 1.6)
+1795569334.97 te REROUTE h2>h26 e1-a1 at 100%: e1-a1-c2-a7-e7 -> e1-a2-c4-a8-e7 (max 76%)
+1795569334.98 te REROUTE h4>h30 a1-c2 at 100%: e1-a1-c2-a7-e8 -> e1-a1-c1-a7-e8 (max 67%)
+1795569336.91 te LINK_LOST a1-c2 LLDP lost but port up: congestion, not a failure
+1795569336.91 ddos NORMAL h21 P=0.00 (pps=2675.2, over_s=12, growth=11.372)
+1795569336.91 police NO_METER h21 32.4 Mbit/s, busiest link - at 0%
+1795569336.99 te REROUTE h5>h27 c2-a7 at 100%: e2-a1-c1-a7-e7 -> e2-a2-c4-a8-e7 (max 73%)
+1795569337.0 te REROUTE h3>h29 e1-a1 at 100%: e1-a1-c1-a7-e8 -> e1-a2-c4-a8-e8 (max 77%)
+1795569338.98 police DECREASE h9 a7-e7 at 89%: 3.1 -> 1.6 Mbit/s (share 1.6)
+1795569339.03 te REROUTE h10>h31 c3-a8 at 81%: e3-a4-c3-a8-e8 -> e3-a4-c4-a8-e8 (max 78%)
+1795569340.97 police DECREASE h1 a7-e7 at 96%: 2.7 -> 2.0 Mbit/s (share 2.0)
+1795569341.07 police DECREASE h4 c1-a7 at 96%: 2.7 -> 1.6 Mbit/s (share 1.6)
+1795569342.95 ddos BLOCK h11 P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e3 port 5, hold 10 s
+1795569342.96 ddos BLOCK h15 P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e4 port 5, hold 10 s
+1795569342.99 police DECREASE h2 a8-e7 at 89%: 3.0 -> 1.6 Mbit/s (share 1.6)
+1795569343.02 police DECREASE h3 a2-c4 at 84%: 3.2 -> 1.6 Mbit/s (share 1.6)
+1795569343.09 police DECREASE h5 a8-e7 at 89%: 8.5 -> 4.2 Mbit/s (share 1.6)
+1795569343.14 police DECREASE h9 c1-a7 at 100%: 2.0 -> 1.6 Mbit/s (share 1.6)
+1795569343.22 police DECREASE h6 a8-e7 at 89%: 3.1 -> 1.6 Mbit/s (share 1.6)
+1795569344.94 police DECREASE h1 c1-a7 at 100%: 3.8 -> 1.9 Mbit/s (share 1.6)
+1795569344.96 police DECREASE h4 c1-a7 at 100%: 4.2 -> 2.1 Mbit/s (share 1.6)
+1795569344.99 police DECREASE h5 a2-c4 at 94%: 4.2 -> 2.1 Mbit/s (share 1.6)
+1795569345.01 police DECREASE h10 c4-a8 at 92%: 4.7 -> 2.3 Mbit/s (share 1.3)
+1795569346.94 police METER h7 3.2 Mbit/s, e2-a2 at 100%, fair share 2.7, meter 2.7 Mbit/s
+1795569346.96 police METER h17 2.2 Mbit/s, a8-e7 at 96%, fair share 1.6, meter 1.6 Mbit/s
+1795569346.97 police METER h18 2.2 Mbit/s, a8-e7 at 96%, fair share 1.6, meter 1.6 Mbit/s
+1795569346.97 police DECREASE h1 c1-a7 at 92%: 1.9 -> 1.6 Mbit/s (share 1.6)
+1795569347.0 police DECREASE h2 c4-a8 at 100%: 1.6 -> 1.3 Mbit/s (share 1.3)
+1795569347.03 police DECREASE h3 c4-a8 at 100%: 1.6 -> 1.3 Mbit/s (share 1.3)
+1795569347.09 police DECREASE h4 c1-a7 at 92%: 2.1 -> 1.6 Mbit/s (share 1.6)
+1795569347.18 police DECREASE h10 c4-a8 at 100%: 2.3 -> 1.3 Mbit/s (share 1.3)
+1795569347.34 te REROUTE h15>h25 c1-a7 at 92%: e4-a3-c2-a5-c1-a7-e7 -> e4-a3-c2-a7-e7 (max 70%)
+1795569349.02 te REROUTE h6>h28 e2-a2 at 100%: e2-a2-c4-a8-e7 -> e2-a1-c2-a7-e7 (max 70%)
+1795569350.93 te LINK_LOST c4-a8 LLDP lost but port up: congestion, not a failure
+1795569351.05 police DECREASE h5 e2-a2 at 100%: 2.7 -> 1.3 Mbit/s (share 0.0)
+1795569351.16 police DECREASE h7 e2-a2 at 100%: 2.7 -> 1.3 Mbit/s (share 0.0)
+1795569351.28 te REROUTE h17>h25 a8-e7 at 99%: e5-a6-c3-a8-e7 -> e5-a5-c2-a7-e7 (max 63%)
+1795569353.1 police DECREASE h5 e2-a2 at 96%: 1.3 -> 0.7 Mbit/s (share 0.0)
+1795569353.23 police DECREASE h7 e2-a2 at 96%: 1.3 -> 0.7 Mbit/s (share 0.0)
+1795569353.29 te REROUTE h18>h25 a8-e7 at 99%: e5-a6-c3-a8-e7 -> e5-a5-c2-a7-e7 (max 67%)
+1795569353.33 te RESTORE h1>h25 c2-a7 has room
+1795569353.38 te RESTORE h4>h30 a1-c2 has room
+1795569354.9 police DECREASE h1 c1-a7 at 81%: 3.1 -> 2.0 Mbit/s (share 2.0)
+1795569354.93 police DECREASE h4 c1-a7 at 81%: 3.1 -> 2.0 Mbit/s (share 2.0)
+1795569354.96 police DECREASE h9 c1-a7 at 81%: 3.1 -> 2.0 Mbit/s (share 2.0)
+1795569355.02 te REROUTE h11>h25 c1-a7 at 81%: e3-a3-c2-a5-c1-a7-e7 -> e3-a3-c2-a7-e7 (max 69%)
+1795569356.9 police DECREASE h1 a7-e7 at 88%: 2.0 -> 1.1 Mbit/s (share 1.1)
+1795569356.95 police DECREASE h9 a7-e7 at 88%: 2.0 -> 1.1 Mbit/s (share 1.1)
+1795569356.97 police DECREASE h6 a7-e7 at 88%: 3.7 -> 1.9 Mbit/s (share 1.1)
+1795569357.0 police DECREASE h17 a7-e7 at 88%: 2.7 -> 1.3 Mbit/s (share 1.1)
+1795569357.01 police DECREASE h18 a7-e7 at 88%: 2.2 -> 1.1 Mbit/s (share 1.1)
+1795569357.04 te RESTORE h15>h25 flow ended
+1795569358.99 police DECREASE h6 a7-e7 at 98%: 1.9 -> 1.3 Mbit/s (share 1.3)
+1795569365.17 te RESTORE h11>h25 flow ended
+1795569370.91 police DECREASE h2 c4-a8 at 100%: 4.3 -> 2.2 Mbit/s (share 1.6)
+1795569370.92 police DECREASE h3 c4-a8 at 100%: 4.3 -> 2.2 Mbit/s (share 1.6)
+1795569370.93 police DECREASE h5 c4-a8 at 100%: 4.7 -> 2.3 Mbit/s (share 1.6)
+1795569370.94 police RELEASE h10 meter above demand 1.9 Mbit/s for 10 s
+1795569374.91 police RELEASE h4 meter above demand 0.0 Mbit/s for 10 s
+1795569374.91 police RELEASE h7 meter above demand 0.1 Mbit/s for 10 s
+1795569376.94 police RELEASE h17 meter above demand 0.0 Mbit/s for 10 s
+1795569376.95 police RELEASE h18 meter above demand 0.0 Mbit/s for 10 s
+1795569378.94 police RELEASE h6 meter above demand 0.0 Mbit/s for 10 s
+1795569378.96 te RESTORE h9>h27 flow ended
+1795569380.93 police RELEASE h1 meter above demand 0.0 Mbit/s for 10 s
+1795569380.95 police RELEASE h9 meter above demand 0.0 Mbit/s for 10 s
+1795569380.97 te RESTORE h7>h31 flow ended
+1795569380.99 te RESTORE h5>h27 flow ended
+1795569381.01 te RESTORE h3>h29 flow ended
+1795569381.03 te RESTORE h10>h31 flow ended
+1795569381.06 te RESTORE h6>h28 flow ended
+1795569381.08 te RESTORE h17>h25 flow ended
+1795569381.1 te RESTORE h18>h25 flow ended
+1795569382.93 police RELEASE h2 meter above demand 0.0 Mbit/s for 10 s
+1795569382.94 police RELEASE h3 meter above demand 0.0 Mbit/s for 10 s
+1795569382.95 police RELEASE h5 meter above demand 0.0 Mbit/s for 10 s
+1795569382.96 te RESTORE h2>h26 flow ended
+*** ddos+te+police: own rules left after quiet period: 2, after app exit: 0
+*** rep 1 linkfail_before: 40 s of traffic
+*** link e1-a2 down at 20.0 s
+*** rep 1 linkfail_after: 40 s of traffic
+1795569459.08 app START te poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795569473.14 te REROUTE h9>h27 c2-a7 at 100%: e3-a3-c2-a7-e7 -> e3-a3-c1-a7-e7 (max 64%)
+1795569473.15 te REROUTE h2>h26 a1-c2 at 92%: e1-a1-c2-a7-e7 -> e1-a2-c4-a8-e7 (max 44%)
+1795569475.12 te REROUTE h1>h25 a1-c2 at 100%: e1-a1-c2-a7-e7 -> e1-a2-c4-a8-e7 (max 55%)
+1795569475.12 te REROUTE h3>h29 c2-a7 at 100%: e1-a1-c2-a7-e8 -> e1-a1-c1-a7-e8 (max 54%)
+1795569477.11 te LINK_LOST c2-a7 LLDP lost but port up: congestion, not a failure
+1795569477.12 te REROUTE h4>h30 a1-c2 at 100%: e1-a1-c2-a5-c1-a7-e8 -> e1-a2-e2-a1-c1-a7-e8 (max 48%)
+*** link e1-a2 down at 20.0 s
+1795569487.12 te LINK_DOWN a2-e1 
+1795569487.13 te LINK_DOWN e1-a2 
+1795569487.15 te REPATH h4>h30 a2-e1 down: -> e1-a1-c2-a7-e8 (max 109%)
+1795569487.18 te REPATH h1>h25 a2-e1 down: -> e1-a1-c2-a7-e7 (max 131%)
+1795569487.21 te REPATH h2>h26 a2-e1 down: -> e1-a1-c1-a7-e7 (max 170%)
+1795569501.13 te LINK_LOST e1-a1 LLDP lost but port up: congestion, not a failure
+1795569511.14 te LINK_UP a2-e1 
+1795569511.14 te LINK_UP e1-a2 
+1795569521.11 te RESTORE h9>h27 flow ended
+1795569521.13 te RESTORE h3>h29 flow ended
+1795569521.14 te RESTORE h4>h30 flow ended
+1795569521.15 te RESTORE h1>h25 flow ended
+1795569521.16 te RESTORE h2>h26 flow ended
+*** linkfail: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 burst_before: 40 s of traffic
+*** rep 1 burst_after: 40 s of traffic
+1795569599.3 app START police poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795569613.33 police NO_METER h13 5.8 Mbit/s, busiest link c3-a8 at 65%
+1795569613.33 police NO_METER h17 5.8 Mbit/s, busiest link a5-c2 at 58%
+*** burst: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 hard_before: 40 s of traffic
+*** rep 1 hard_after: 40 s of traffic
+1795569734.48 app START ddos poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795569746.5 ddos NORMAL h21 P=0.00 (pps=2499.3, avg_bytes=162, over_s=6)
+1795569750.55 ddos NORMAL h17 P=0.00 (over_s=6, growth=2.157, n_dst=1)
+1795569750.55 ddos NORMAL h18 P=0.00 (over_s=6, growth=2.157, n_dst=1)
+1795569758.52 ddos BLOCK h11 P=1.00 (avg_bytes=106, over_s=6, pps=1573) at e3 port 5, hold 10 s
+1795569758.52 ddos BLOCK h23 P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e6 port 5, hold 10 s
+1795569758.52 ddos BLOCK h24 P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e6 port 6, hold 10 s
+1795569760.51 ddos BLOCK h15 P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e4 port 5, hold 10 s
+1795569760.52 ddos BLOCK h16 P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e4 port 6, hold 10 s
+1795569798.5 ddos UNBLOCK h11 below 0.5 x threshold for 10 s
+1795569798.51 ddos UNBLOCK h23 below 0.5 x threshold for 10 s
+1795569798.51 ddos UNBLOCK h24 below 0.5 x threshold for 10 s
+1795569798.51 ddos UNBLOCK h15 below 0.5 x threshold for 10 s
+1795569798.51 ddos UNBLOCK h16 below 0.5 x threshold for 10 s
+*** hard: own rules left after quiet period: 0, after app exit: 0
+# Results: mean ± sample standard deviation over repeat runs
+
+## burst (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 6.29 | 6.29 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 0 | 0 | mean UDP loss over the measured flows, percent |
+| jain | 1 | 1 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 6.29 | 6.29 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.439 | 20.73 | average RTT of the probe ping, ms |
+| ping_loss | 0 | 0 | probe ping loss, percent |
+| heavy_goodput | 6.29 | 6.29 | goodput of the steady heavy user, Mbit/s (burst) |
+| metered | 0 | 0 | hosts that got a bandwidth meter (burst, police) |
+| actions | 0 | 0 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 28.1 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 0 | flow rules the app installed during the phase (after only) |
+
+## ddos (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 4.2 | 4.2 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 0 | 0 | mean UDP loss over the measured flows, percent |
+| jain | 1 | 1 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 2.1 | 2.1 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.431 | 20.325 | average RTT of the probe ping, ms |
+| ping_loss | 0 | 0 | probe ping loss, percent |
+| flood_goodput | 6.04 | 0.44 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 7.11 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| blocked | 0 | 2 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 | 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| actions | 0 | 2 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 43 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 2 | flow rules the app installed during the phase (after only) |
+
+## ddos+police (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 10.23 | 17.3 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 69.64 | 34.61 | mean UDP loss over the measured flows, percent |
+| jain | 0.396 | 0.93 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.34 | 2.14 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 282.794 | 5369.33 | average RTT of the probe ping, ms |
+| ping_loss | 30 | 17.5 | probe ping loss, percent |
+| flood_goodput | 4.47 | 0.37 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 5.25 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| blocked | 0 | 2 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 | 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| metered | 0 | 3 | hosts that got a bandwidth meter (burst, police) |
+| actions | 0 | 5 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 77.5 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 40 | flow rules the app installed during the phase (after only) |
+
+## ddos+te (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 18.83 | 22.52 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 32.34 | 24.97 | mean UDP loss over the measured flows, percent |
+| jain | 0.817 | 0.877 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.83 | 1.45 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.657 | 31.316 | average RTT of the probe ping, ms |
+| ping_loss | 0 | 0 | probe ping loss, percent |
+| flood_goodput | 3.73 | 0 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 5.28 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| blocked | 0 | 2 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 | 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| actions | 0 | 12 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 62.3 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 52 | flow rules the app installed during the phase (after only) |
+
+## ddos+te+police (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 21.19 | 21.48 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 65.04 | 47.52 | mean UDP loss over the measured flows, percent |
+| jain | 0.468 | 0.97 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.29 | 1.61 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 714.884 | 59.552 | average RTT of the probe ping, ms |
+| ping_loss | 30 | 0 | probe ping loss, percent |
+| flood_goodput | 2.87 | 0.16 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 7.27 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| blocked | 0 | 2 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 | 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| metered | 0 | 11 | hosts that got a bandwidth meter (burst, police) |
+| actions | 0 | 26 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 155.9 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 211 | flow rules the app installed during the phase (after only) |
+
+## hard (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 4.2 | 4.2 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 0 | 0 | mean UDP loss over the measured flows, percent |
+| jain | 1 | 1 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 2.1 | 2.1 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.406 | 20.351 | average RTT of the probe ping, ms |
+| ping_loss | 0 | 0 | probe ping loss, percent |
+| flood_goodput | 2.32 | 0.22 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 7.19 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| blocked | 0 | 5 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 | 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| voip_goodput | 3.15 | 3.15 | goodput of the VoIP-like legitimate host, Mbit/s (hard) |
+| actions | 0 | 5 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 30.2 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 5 | flow rules the app installed during the phase (after only) |
+
+## linkfail (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 14.86 | 18.5 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 41.53 | 26.73 | mean UDP loss over the measured flows, percent |
+| jain | 0.792 | 0.89 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.63 | 1.53 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 1175.46 | 938.83 | average RTT of the probe ping, ms |
+| ping_loss | 11.25 | 10 | probe ping loss, percent |
+| outage_s | 1 | 2 | worst flow: seconds after the link failure with goodput under 10 % of before (blackholed, linkfail) |
+| repath_s | - | 1.22 | seconds from the link failure to the app's first REPATH (linkfail after only) |
+| actions | 0 | 8 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 43.8 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 42 | flow rules the app installed during the phase (after only) |
+
+## police (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 11.72 | 9.78 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 73.19 | 45.73 | mean UDP loss over the measured flows, percent |
+| jain | 0.431 | 0.893 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.32 | 2.37 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 319.5 | 546.416 | average RTT of the probe ping, ms |
+| ping_loss | 60 | 13.75 | probe ping loss, percent |
+| metered | 0 | 3 | hosts that got a bandwidth meter (burst, police) |
+| actions | 0 | 3 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 70.7 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 23 | flow rules the app installed during the phase (after only) |
+
+## te (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 17.31 | 24.21 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 34.22 | 5.58 | mean UDP loss over the measured flows, percent |
+| jain | 0.844 | 0.985 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 1.13 | 2.91 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 623.483 | 373.813 | average RTT of the probe ping, ms |
+| ping_loss | 11.25 | 2.5 | probe ping loss, percent |
+| actions | 0 | 5 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 42 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 25 | flow rules the app installed during the phase (after only) |
+
+## te+police (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 24.12 | 28.95 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 57.67 | 29.89 | mean UDP loss over the measured flows, percent |
+| jain | 0.597 | 0.955 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.28 | 2.69 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 570.057 | 21.919 | average RTT of the probe ping, ms |
+| ping_loss | 66.25 | 0 | probe ping loss, percent |
+| metered | 0 | 8 | hosts that got a bandwidth meter (burst, police) |
+| actions | 0 | 12 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 92 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 66 | flow rules the app installed during the phase (after only) |
+
+figures: python3 analyse.py results/runs/final_s1
+k=4: 20 switches (4 core), 32 hosts, 32 fabric links
+oversubscription edge 20:1, agg 1:1, pod 20:1 (ports only 2:1)
+rep 1 pingall loss %: 0.0
+*** rep 1 te_before: 40 s of traffic
+*** rep 1 te_after: 40 s of traffic
+1795569946.72 app START te poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795569958.75 te REROUTE h3>h29 a1-c2 at 83%: e1-a1-c2-a7-e8 -> e1-a2-c4-a8-e8 (max 70%)
+1795569960.75 te REROUTE h2>h26 e1-a1 at 100%: e1-a1-c2-a7-e7 -> e1-a2-c4-a8-e7 (max 58%)
+1795569960.75 te REROUTE h1>h25 a1-c2 at 100%: e1-a1-c2-a7-e7 -> e1-a1-c1-a7-e7 (max 56%)
+1795569962.75 te LINK_LOST e1-a1 LLDP lost but port up: congestion, not a failure
+1795569962.75 te REROUTE h9>h27 c2-a7 at 100%: e3-a3-c2-a7-e7 -> e3-a3-c1-a7-e7 (max 70%)
+1795569968.75 te REROUTE h4>h30 a2-c4 at 97%: e1-a2-c4-a8-e8 -> e1-a1-c1-a7-e8 (max 74%)
+1795569972.82 te LINK_LOST e1-a2 LLDP lost but port up: congestion, not a failure
+1795569984.75 te LINK_LOST e1-a1 LLDP lost but port up: congestion, not a failure
+1795569998.76 te RESTORE h3>h29 a1-c2 has room
+1795569998.77 te RESTORE h1>h25 a1-c2 has room
+1795570000.78 te RESTORE h2>h26 e1-a1 has room
+1795570002.76 te RESTORE h9>h27 flow ended
+1795570010.79 te RESTORE h4>h30 flow ended
+*** te: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 police_before: 40 s of traffic
+*** rep 1 police_after: 40 s of traffic
+1795570081.97 app START police poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795570096.02 police METER h5 29.0 Mbit/s, c2-a7 at 100%, fair share 5.1, meter 14.5 Mbit/s
+1795570098.01 police NO_METER h6 3.2 Mbit/s, within its fair share 3.2 of c2-a7
+1795570098.01 police NO_METER h7 3.2 Mbit/s, busiest link c4-a8 at 32%
+1795570098.01 police DECREASE h5 c2-a7 at 100%: 14.5 -> 7.3 Mbit/s (share 4.8)
+1795570100.01 police DECREASE h5 c2-a7 at 100%: 7.3 -> 5.3 Mbit/s (share 5.3)
+1795570106.01 police DECREASE h5 c4-a8 at 94%: 6.3 -> 3.2 Mbit/s (share 2.7)
+1795570108.01 police DECREASE h5 c4-a8 at 100%: 3.2 -> 2.7 Mbit/s (share 2.7)
+1795570116.01 police DECREASE h5 c2-a7 at 100%: 4.2 -> 2.7 Mbit/s (share 2.7)
+1795570124.01 police DECREASE h5 c4-a8 at 92%: 3.7 -> 2.7 Mbit/s (share 2.7)
+1795570146.01 police RELEASE h5 meter above demand 0.0 Mbit/s for 10 s
+*** police: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 te+police_before: 40 s of traffic
+*** rep 1 te+police_after: 40 s of traffic
+1795570216.99 app START police,te poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795570229.02 police NO_METER h5 23.0 Mbit/s, busiest link a1-c2 at 79%
+1795570231.04 police METER h1 4.3 Mbit/s, e1-a1 at 100%, fair share 2.0, meter 2.2 Mbit/s
+1795570231.05 police METER h2 4.3 Mbit/s, e1-a1 at 100%, fair share 2.0, meter 2.2 Mbit/s
+1795570231.06 police METER h3 4.3 Mbit/s, e1-a1 at 100%, fair share 2.0, meter 2.2 Mbit/s
+1795570231.07 police METER h4 4.3 Mbit/s, e1-a1 at 100%, fair share 2.0, meter 2.2 Mbit/s
+1795570231.07 police NO_METER h6 3.2 Mbit/s, within its fair share 3.2 of e2-a1
+1795570231.07 police NO_METER h7 3.2 Mbit/s, busiest link a8-e8 at 68%
+1795570231.08 police METER h9 4.3 Mbit/s, c2-a7 at 93%, fair share 1.1, meter 2.2 Mbit/s
+1795570231.08 police NO_METER h10 4.3 Mbit/s, busiest link a8-e8 at 68%
+1795570231.11 te REROUTE h2>h26 e1-a1 at 100%: e1-a1-c2-a7-e7 -> e1-a2-c4-a8-e7 (max 76%)
+1795570231.12 te REROUTE h6>h28 e2-a1 at 100%: e2-a1-c2-a7-e7 -> e2-a2-c3-a8-e7 (max 76%)
+1795570233.01 te LINK_LOST e2-a1 LLDP lost but port up: congestion, not a failure
+1795570233.01 police DECREASE h1 c2-a7 at 100%: 2.2 -> 1.6 Mbit/s (share 1.6)
+1795570233.02 police DECREASE h2 c2-a7 at 100%: 2.2 -> 1.6 Mbit/s (share 1.6)
+1795570233.03 police DECREASE h3 c2-a7 at 100%: 2.2 -> 1.6 Mbit/s (share 1.6)
+1795570233.04 police DECREASE h4 c2-a7 at 100%: 2.2 -> 1.6 Mbit/s (share 1.6)
+1795570233.05 police DECREASE h9 c2-a7 at 100%: 2.2 -> 1.6 Mbit/s (share 1.6)
+1795570233.07 te REROUTE h1>h25 c2-a7 at 100%: e1-a1-c2-a7-e7 -> e1-a2-c4-a8-e7 (max 75%)
+1795570233.07 te REROUTE h3>h29 e1-a1 at 100%: e1-a1-c2-a7-e8 -> e1-a1-c1-a7-e8 (max 60%)
+1795570235.07 te REROUTE h9>h27 c2-a7 at 100%: e3-a3-c2-a7-e7 -> e3-a4-c4-a8-e7 (max 79%)
+1795570239.01 police DECREASE h1 a2-c4 at 92%: 3.2 -> 2.0 Mbit/s (share 2.0)
+1795570239.03 police DECREASE h2 a2-c4 at 92%: 2.6 -> 2.0 Mbit/s (share 2.0)
+1795570239.05 police DECREASE h9 c4-a8 at 83%: 4.3 -> 2.2 Mbit/s (share 1.6)
+1795570239.07 te REROUTE h7>h31 a2-c4 at 92%: e2-a2-c4-a8-e8 -> e2-a1-c1-a7-e8 (max 78%)
+1795570241.04 police DECREASE h9 c4-a8 at 100%: 2.2 -> 2.0 Mbit/s (share 2.0)
+1795570243.02 te LINK_LOST e2-a2 LLDP lost but port up: congestion, not a failure
+1795570243.04 police DECREASE h3 c1-a7 at 96%: 4.7 -> 2.7 Mbit/s (share 2.7)
+1795570243.05 police DECREASE h4 c1-a7 at 96%: 4.2 -> 2.7 Mbit/s (share 2.7)
+1795570245.01 police DECREASE h1 c4-a8 at 100%: 4.0 -> 2.7 Mbit/s (share 2.7)
+1795570245.02 police DECREASE h2 c4-a8 at 100%: 4.0 -> 2.7 Mbit/s (share 2.7)
+1795570247.02 police METER h7 3.2 Mbit/s, a7-e8 at 91%, fair share 2.7, meter 2.7 Mbit/s
+1795570249.01 te LINK_LOST c4-a8 LLDP lost but port up: congestion, not a failure
+1795570251.03 police METER h5 32.4 Mbit/s, e2-a1 at 100%, fair share 2.7, meter 16.2 Mbit/s
+1795570251.03 police METER h6 3.2 Mbit/s, e2-a1 at 100%, fair share 2.7, meter 2.7 Mbit/s
+1795570251.03 police DECREASE h1 a8-e7 at 100%: 3.2 -> 2.7 Mbit/s (share 2.7)
+1795570251.04 police DECREASE h2 a8-e7 at 100%: 3.2 -> 2.7 Mbit/s (share 2.7)
+1795570251.07 police DECREASE h9 a8-e7 at 100%: 3.2 -> 2.7 Mbit/s (share 2.7)
+1795570253.03 police DECREASE h5 e2-a1 at 100%: 16.2 -> 8.1 Mbit/s (share 2.7)
+1795570255.01 te LINK_LOST e2-a1 LLDP lost but port up: congestion, not a failure
+1795570255.01 police DECREASE h1 c4-a8 at 100%: 2.7 -> 1.6 Mbit/s (share 1.6)
+1795570255.02 police DECREASE h2 c4-a8 at 100%: 2.7 -> 1.6 Mbit/s (share 1.6)
+1795570255.03 police DECREASE h3 a1-c1 at 85%: 4.2 -> 4.0 Mbit/s (share 4.0)
+1795570255.04 police DECREASE h4 a1-c1 at 85%: 4.2 -> 4.0 Mbit/s (share 4.0)
+1795570255.05 police DECREASE h9 c4-a8 at 100%: 2.7 -> 1.6 Mbit/s (share 1.6)
+1795570255.06 police DECREASE h7 c4-a8 at 100%: 2.7 -> 1.6 Mbit/s (share 1.6)
+1795570255.07 police DECREASE h5 c4-a8 at 100%: 8.1 -> 4.0 Mbit/s (share 1.6)
+1795570255.08 police DECREASE h6 a8-e7 at 100%: 2.7 -> 1.6 Mbit/s (share 1.6)
+1795570257.01 police DECREASE h5 c4-a8 at 100%: 4.0 -> 2.0 Mbit/s (share 1.6)
+1795570259.01 police DECREASE h5 a8-e7 at 100%: 2.0 -> 1.6 Mbit/s (share 1.6)
+1795570261.01 te REROUTE h5>h27 c4-a8 at 100%: e2-a2-c4-a8-e7 -> e2-a1-c2-a7-e7 (max 76%)
+1795570271.02 te RESTORE h6>h28 e2-a1 has room
+1795570271.03 te RESTORE h1>h25 c2-a7 has room
+1795570271.04 te RESTORE h9>h27 c2-a7 has room
+1795570277.02 police RELEASE h3 meter above demand 0.0 Mbit/s for 10 s
+1795570277.02 police RELEASE h4 meter above demand 0.0 Mbit/s for 10 s
+1795570279.01 police RELEASE h1 meter above demand 0.0 Mbit/s for 10 s
+1795570279.02 police RELEASE h2 meter above demand 0.0 Mbit/s for 10 s
+1795570279.03 police RELEASE h9 meter above demand 0.0 Mbit/s for 10 s
+1795570279.03 police RELEASE h7 meter above demand 0.0 Mbit/s for 10 s
+1795570279.04 police RELEASE h6 meter above demand 0.0 Mbit/s for 10 s
+1795570279.05 te RESTORE h2>h26 flow ended
+1795570279.06 te RESTORE h3>h29 flow ended
+1795570279.07 te RESTORE h7>h31 flow ended
+1795570281.01 police RELEASE h5 meter above demand 0.0 Mbit/s for 10 s
+1795570281.02 te RESTORE h5>h27 flow ended
+*** te+police: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 ddos_before: 40 s of traffic
+*** rep 1 ddos_after: 40 s of traffic
+1795570352.21 app START ddos poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795570366.22 ddos NORMAL h21 P=0.00 (pps=2628, over_s=6, growth=31.788)
+1795570368.22 ddos NORMAL h17 P=0.00 (over_s=6, growth=2.157, dst_share=0.5)
+1795570368.22 ddos NORMAL h18 P=0.00 (over_s=6, growth=2.157, dst_share=0.5)
+1795570376.23 ddos BLOCK h11 P=1.00 (avg_bytes=106, over_s=6, growth=6.153) at e3 port 5, hold 10 s
+1795570376.23 ddos BLOCK h15 P=1.00 (avg_bytes=106, over_s=6, growth=6.372) at e4 port 5, hold 10 s
+*** ddos: own rules left after quiet period: 2, after app exit: 0
+*** rep 1 ddos+te_before: 40 s of traffic
+*** rep 1 ddos+te_after: 40 s of traffic
+1795570487.43 app START ddos,te poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795570499.46 ddos NORMAL h21 P=0.00 (pps=2080.7, over_s=6, growth=25.168)
+1795570501.5 ddos NORMAL h1 P=0.00 (over_s=6, fan_in=3, growth=4.09)
+1795570501.5 ddos NORMAL h2 P=0.00 (over_s=6, growth=4.094, n_dst=1)
+1795570501.5 ddos NORMAL h3 P=0.00 (over_s=6, growth=4.095, n_dst=1)
+1795570501.5 ddos NORMAL h4 P=0.00 (over_s=6, growth=4.095, n_dst=1)
+1795570501.5 ddos NORMAL h9 P=0.00 (over_s=6, growth=4.314, n_dst=1)
+1795570501.5 ddos NORMAL h10 P=0.00 (over_s=6, growth=4.316, n_dst=1)
+1795570501.51 te REROUTE h9>h27 c2-a7 at 87%: e3-a3-c2-a7-e7 -> e3-a3-c1-a7-e7 (max 68%)
+1795570503.49 ddos NORMAL h17 P=0.00 (over_s=6, fan_in=3, growth=2.159)
+1795570503.49 ddos NORMAL h18 P=0.00 (over_s=6, fan_in=3, growth=2.157)
+1795570503.5 te REROUTE h10>h31 c3-a8 at 86%: e3-a4-c3-a8-e8 -> e3-a4-c4-a8-e8 (max 44%)
+1795570505.54 te LINK_LOST c2-a7 LLDP lost but port up: congestion, not a failure
+1795570505.55 te LINK_LOST e1-a1 LLDP lost but port up: congestion, not a failure
+1795570505.56 te REROUTE h17>h25 c3-a8 at 85%: e5-a6-c3-a8-e7 -> e5-a6-c4-a8-e7 (max 43%)
+1795570509.49 ddos BLOCK h15 P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e4 port 5, hold 10 s
+1795570511.5 ddos BLOCK h11 P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e3 port 5, hold 10 s
+1795570511.51 te REROUTE h2>h26 a7-e7 at 100%: e1-a2-c4-a8-e7 -> e1-a2-c3-a8-e7 (max 77%)
+1795570517.49 te LINK_LOST e1-a2 LLDP lost but port up: congestion, not a failure
+1795570517.5 te REROUTE h4>h30 c4-a8 at 100%: e1-a1-c2-a5-c1-a7-e8 -> e1-a1-c2-a7-e8 (max 68%)
+1795570517.51 te REROUTE h3>h29 c1-a7 at 87%: e1-a1-c2-a5-c1-a7-e8 -> e1-a1-c1-a7-e8 (max 44%)
+1795570521.51 te LINK_LOST c4-a8 LLDP lost but port up: congestion, not a failure
+1795570523.51 te REROUTE h11>h25 a7-e7 at 83%: e3-a3-c2-a7-e7 -> e3-a4-c3-a8-e7 (max 80%)
+1795570525.46 te REROUTE h1>h25 e1-a1 at 100%: e1-a1-c2-a5-c1-a7-e7 -> e1-a2-c3-a8-e7 (max 71%)
+1795570527.55 te LINK_LOST e1-a1 LLDP lost but port up: congestion, not a failure
+1795570533.5 te RESTORE h11>h25 flow ended
+1795570535.5 te REROUTE h18>h25 a8-e7 at 100%: e5-a6-c3-a8-e7 -> e5-a5-c2-a7-e7 (max 62%)
+1795570543.51 te RESTORE h1>h25 flow ended
+1795570545.54 te RESTORE h3>h29 flow ended
+1795570545.58 te RESTORE h18>h25 flow ended
+1795570547.49 te RESTORE h9>h27 flow ended
+1795570549.49 te RESTORE h2>h26 flow ended
+1795570551.47 ddos UNBLOCK h15 below 0.5 x threshold for 10 s
+1795570551.48 ddos UNBLOCK h11 below 0.5 x threshold for 10 s
+1795570551.5 te RESTORE h10>h31 flow ended
+1795570551.52 te RESTORE h17>h25 flow ended
+1795570551.54 te RESTORE h4>h30 flow ended
+*** ddos+te: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 ddos+police_before: 40 s of traffic
+*** rep 1 ddos+police_after: 40 s of traffic
+1795570622.86 app START ddos,police poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795570634.9 ddos NORMAL h5 P=0.00 (pps=1993.2, over_s=6, growth=24.109)
+1795570634.91 police METER h5 24.1 Mbit/s, a2-c4 at 84%, fair share 3.2, meter 12.1 Mbit/s
+1795570636.89 ddos NORMAL h6 P=0.00 (over_s=6, growth=3.236, n_dst=1)
+1795570636.89 ddos NORMAL h7 P=0.00 (over_s=6, growth=3.236, n_dst=1)
+1795570636.9 ddos NORMAL h17 P=0.00 (over_s=6, fan_in=3, growth=2.157)
+1795570636.9 ddos NORMAL h18 P=0.00 (over_s=6, fan_in=3, growth=2.157)
+1795570636.9 ddos NORMAL h21 P=0.00 (pps=2338, over_s=6, growth=28.278)
+1795570636.91 police METER h6 3.2 Mbit/s, a2-c4 at 100%, fair share 2.7, meter 2.7 Mbit/s
+1795570636.91 police METER h7 3.2 Mbit/s, a2-c4 at 100%, fair share 2.7, meter 2.7 Mbit/s
+1795570636.91 police NO_METER h17 2.2 Mbit/s, within its fair share 2.0 of a8-e7
+1795570636.91 police NO_METER h18 2.2 Mbit/s, within its fair share 2.0 of a8-e7
+1795570636.91 police NO_METER h21 28.3 Mbit/s, busiest link - at 0%
+1795570636.91 police DECREASE h5 a2-c4 at 100%: 12.1 -> 6.0 Mbit/s (share 2.7)
+1795570638.9 police DECREASE h5 e2-a2 at 100%: 6.0 -> 3.0 Mbit/s (share 2.7)
+1795570640.92 ddos NORMAL h5 P=0.00 (pps=2677.2, over_s=12, growth=10.745)
+1795570644.92 ddos BLOCK h11 P=1.00 (avg_bytes=106, dst_share=0, over_s=6) at e3 port 5, hold 10 s
+1795570644.93 ddos BLOCK h15 P=1.00 (avg_bytes=106, dst_share=0, over_s=6) at e4 port 5, hold 10 s
+1795570646.91 police DECREASE h5 a1-c2 at 100%: 4.5 -> 2.7 Mbit/s (share 2.7)
+1795570646.93 police DECREASE h6 a1-c2 at 100%: 3.7 -> 2.7 Mbit/s (share 2.7)
+1795570646.94 police DECREASE h7 a1-c2 at 100%: 3.7 -> 2.7 Mbit/s (share 2.7)
+1795570650.87 police DECREASE h5 c2-a7 at 100%: 2.7 -> 1.6 Mbit/s (share 1.6)
+1795570650.88 police DECREASE h6 c2-a7 at 100%: 2.7 -> 1.6 Mbit/s (share 1.6)
+1795570650.89 police DECREASE h7 c2-a7 at 100%: 2.7 -> 1.6 Mbit/s (share 1.6)
+1795570662.87 police DECREASE h5 a1-c2 at 83%: 3.1 -> 2.7 Mbit/s (share 2.7)
+1795570662.88 police DECREASE h6 a1-c2 at 83%: 3.1 -> 2.7 Mbit/s (share 2.7)
+1795570662.89 police DECREASE h7 a1-c2 at 83%: 3.1 -> 2.7 Mbit/s (share 2.7)
+1795570668.88 police DECREASE h5 c2-a7 at 87%: 2.7 -> 1.6 Mbit/s (share 1.6)
+1795570668.89 police DECREASE h6 c2-a7 at 87%: 2.7 -> 1.6 Mbit/s (share 1.6)
+1795570668.9 police DECREASE h7 c2-a7 at 87%: 2.7 -> 1.6 Mbit/s (share 1.6)
+1795570682.89 police RELEASE h6 meter above demand 0.0 Mbit/s for 10 s
+1795570682.89 police RELEASE h7 meter above demand 0.0 Mbit/s for 10 s
+1795570686.87 ddos UNBLOCK h11 below 0.5 x threshold for 10 s
+1795570686.87 ddos UNBLOCK h15 below 0.5 x threshold for 10 s
+1795570686.88 police RELEASE h5 meter above demand 0.0 Mbit/s for 10 s
+*** ddos+police: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 ddos+te+police_before: 40 s of traffic
+*** rep 1 ddos+te+police_after: 40 s of traffic
+1795570757.91 app START ddos,police,te poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795570771.93 ddos NORMAL h5 P=0.00 (pps=2372, over_s=6, growth=28.69)
+1795570771.93 ddos NORMAL h9 P=0.00 (over_s=6, dst_share=0.1278, growth=3.967)
+1795570771.93 ddos NORMAL h10 P=0.00 (over_s=6, growth=3.966, n_dst=1)
+1795570771.93 ddos NORMAL h21 P=0.00 (pps=2675.7, over_s=6, growth=32.361)
+1795570771.93 police METER h5 28.7 Mbit/s, c2-a7 at 100%, fair share 1.1, meter 14.3 Mbit/s
+1795570771.94 police METER h9 4.0 Mbit/s, c2-a7 at 100%, fair share 1.1, meter 2.0 Mbit/s
+1795570771.94 police NO_METER h10 4.0 Mbit/s, within its fair share 3.8 of c3-a8
+1795570771.94 police NO_METER h21 32.4 Mbit/s, busiest link - at 0%
+1795570771.95 te REROUTE h9>h27 c2-a7 at 100%: e3-a3-c2-a7-e7 -> e3-a3-c1-a7-e7 (max 76%)
+1795570771.95 te REROUTE h6>h28 a1-c2 at 96%: e2-a1-c2-a7-e7 -> e2-a2-c4-a8-e7 (max 76%)
+1795570773.93 ddos NORMAL h1 P=0.00 (over_s=6, fan_in=3, growth=4.314)
+1795570773.93 ddos NORMAL h2 P=0.00 (over_s=6, growth=4.314, n_dst=1)
+1795570773.93 ddos NORMAL h3 P=0.00 (over_s=6, growth=4.314, n_dst=1)
+1795570773.93 ddos NORMAL h4 P=0.00 (over_s=6, growth=4.314, n_dst=1)
+1795570773.93 ddos NORMAL h6 P=0.00 (over_s=6, growth=3.236, n_dst=1)
+1795570773.93 ddos NORMAL h7 P=0.00 (over_s=6, growth=3.236, n_dst=1)
+1795570773.93 ddos NORMAL h17 P=0.00 (over_s=6, fan_in=3, growth=2.157)
+1795570773.93 ddos NORMAL h18 P=0.00 (over_s=6, fan_in=3, growth=2.157)
+1795570773.94 police METER h1 4.3 Mbit/s, c2-a7 at 100%, fair share 1.6, meter 2.2 Mbit/s
+1795570773.94 police METER h2 4.3 Mbit/s, c2-a7 at 100%, fair share 1.6, meter 2.2 Mbit/s
+1795570773.94 police METER h3 4.3 Mbit/s, c2-a7 at 100%, fair share 1.6, meter 2.2 Mbit/s
+1795570773.95 police METER h4 4.3 Mbit/s, c2-a7 at 100%, fair share 1.6, meter 2.2 Mbit/s
+1795570773.95 police NO_METER h6 3.2 Mbit/s, busiest link a8-e7 at 50%
+1795570773.95 police NO_METER h7 3.2 Mbit/s, busiest link a8-e8 at 76%
+1795570773.95 police NO_METER h17 2.2 Mbit/s, within its fair share 2.2 of c3-a8
+1795570773.95 police NO_METER h18 2.2 Mbit/s, within its fair share 2.2 of c3-a8
+1795570773.95 police DECREASE h5 c2-a7 at 100%: 14.3 -> 7.2 Mbit/s (share 1.6)
+1795570773.97 te REROUTE h17>h25 c3-a8 at 86%: e5-a6-c3-a8-e7 -> e5-a6-c4-a8-e7 (max 64%)
+1795570775.93 te LINK_LOST a1-c2 LLDP lost but port up: congestion, not a failure
+1795570775.94 police DECREASE h1 e1-a1 at 100%: 2.2 -> 2.0 Mbit/s (share 2.0)
+1795570775.95 police DECREASE h2 e1-a1 at 100%: 2.2 -> 2.0 Mbit/s (share 2.0)
+1795570775.96 police DECREASE h3 e1-a1 at 100%: 2.2 -> 2.0 Mbit/s (share 2.0)
+1795570775.97 police DECREASE h4 e1-a1 at 100%: 2.2 -> 2.0 Mbit/s (share 2.0)
+1795570777.93 police DECREASE h5 a7-e7 at 99%: 8.0 -> 4.0 Mbit/s (share 1.3)
+1795570777.94 police DECREASE h9 a7-e7 at 99%: 2.0 -> 1.3 Mbit/s (share 1.3)
+1795570779.94 police DECREASE h5 a7-e7 at 99%: 4.0 -> 2.0 Mbit/s (share 1.3)
+1795570779.95 police DECREASE h1 a7-e7 at 99%: 2.0 -> 1.3 Mbit/s (share 1.3)
+1795570779.96 police DECREASE h2 a7-e7 at 99%: 2.0 -> 1.3 Mbit/s (share 1.3)
+1795570781.94 ddos BLOCK h11 P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e3 port 5, hold 10 s
+1795570781.94 ddos BLOCK h15 P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e4 port 5, hold 10 s
+1795570781.94 police DECREASE h5 c1-a7 at 100%: 2.0 -> 1.0 Mbit/s (share 1.0)
+1795570781.96 police DECREASE h9 c1-a7 at 100%: 1.3 -> 1.0 Mbit/s (share 1.0)
+1795570781.97 police DECREASE h1 c1-a7 at 100%: 1.3 -> 1.0 Mbit/s (share 1.0)
+1795570781.98 police DECREASE h2 c1-a7 at 100%: 1.3 -> 1.0 Mbit/s (share 1.0)
+1795570781.99 police DECREASE h3 c1-a7 at 100%: 2.0 -> 1.0 Mbit/s (share 1.0)
+1795570782.0 police DECREASE h4 c1-a7 at 100%: 2.0 -> 1.0 Mbit/s (share 1.0)
+1795570783.95 police METER h6 3.2 Mbit/s, c4-a8 at 86%, fair share 2.9, meter 2.9 Mbit/s
+1795570783.96 police METER h7 3.2 Mbit/s, c4-a8 at 86%, fair share 2.9, meter 2.9 Mbit/s
+1795570785.93 police DECREASE h5 c1-a7 at 100%: 1.6 -> 1.0 Mbit/s (share 1.0)
+1795570785.94 police DECREASE h1 c1-a7 at 100%: 1.6 -> 1.0 Mbit/s (share 1.0)
+1795570785.95 police DECREASE h2 c1-a7 at 100%: 1.6 -> 1.0 Mbit/s (share 1.0)
+1795570785.95 police DECREASE h3 c1-a7 at 100%: 1.6 -> 1.0 Mbit/s (share 1.0)
+1795570785.96 police DECREASE h4 c1-a7 at 100%: 1.6 -> 1.0 Mbit/s (share 1.0)
+1795570785.98 te REROUTE h5>h27 c1-a7 at 100%: e2-a1-c1-a7-e7 -> e2-a1-c2-a7-e7 (max 76%)
+1795570785.98 te REROUTE h7>h31 c4-a8 at 86%: e2-a2-c4-a8-e8 -> e2-a1-c2-a7-e8 (max 74%)
+1795570787.99 te REROUTE h4>h30 c1-a7 at 96%: e1-a1-c1-a7-e8 -> e1-a1-c2-a7-e8 (max 61%)
+1795570787.99 te REROUTE h3>h29 a1-c1 at 92%: e1-a1-c1-a7-e8 -> e1-a1-c2-a7-e8 (max 61%)
+1795570793.95 police DECREASE h5 c2-a7 at 80%: 2.5 -> 2.0 Mbit/s (share 2.0)
+1795570794.0 police DECREASE h3 c2-a7 at 80%: 2.1 -> 2.0 Mbit/s (share 2.0)
+1795570794.01 police DECREASE h4 c2-a7 at 80%: 2.1 -> 2.0 Mbit/s (share 2.0)
+1795570794.02 police DECREASE h7 c2-a7 at 80%: 3.4 -> 2.0 Mbit/s (share 2.0)
+1795570795.93 police DECREASE h9 a7-e7 at 84%: 2.6 -> 2.0 Mbit/s (share 2.0)
+1795570795.94 police DECREASE h1 a7-e7 at 84%: 2.6 -> 2.0 Mbit/s (share 2.0)
+1795570795.96 police DECREASE h2 a7-e7 at 84%: 2.6 -> 2.0 Mbit/s (share 2.0)
+1795570799.95 police RELEASE h6 meter above demand 3.2 Mbit/s for 10 s
+1795570817.94 te RESTORE h7>h31 flow ended
+1795570817.96 te RESTORE h3>h29 flow ended
+1795570819.93 police RELEASE h9 meter above demand 0.0 Mbit/s for 10 s
+1795570819.94 police RELEASE h1 meter above demand 0.0 Mbit/s for 10 s
+1795570819.94 police RELEASE h2 meter above demand 0.0 Mbit/s for 10 s
+1795570819.95 police RELEASE h3 meter above demand 0.0 Mbit/s for 10 s
+1795570819.95 police RELEASE h4 meter above demand 0.0 Mbit/s for 10 s
+1795570819.96 police RELEASE h7 meter above demand 0.0 Mbit/s for 10 s
+1795570819.97 te RESTORE h9>h27 flow ended
+1795570819.98 te RESTORE h6>h28 flow ended
+1795570819.99 te RESTORE h17>h25 flow ended
+1795570820.0 te RESTORE h5>h27 flow ended
+1795570820.01 te RESTORE h4>h30 flow ended
+*** ddos+te+police: own rules left after quiet period: 3, after app exit: 0
+*** rep 1 linkfail_before: 40 s of traffic
+*** link e1-a2 down at 20.0 s
+*** rep 1 linkfail_after: 40 s of traffic
+1795570898.15 app START te poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795570910.17 te REROUTE h2>h26 e1-a1 at 82%: e1-a1-c2-a7-e7 -> e1-a2-c4-a8-e7 (max 43%)
+1795570912.18 te REROUTE h9>h27 c2-a7 at 100%: e3-a3-c2-a7-e7 -> e3-a3-c1-a7-e7 (max 70%)
+1795570912.18 te REROUTE h1>h25 e1-a1 at 100%: e1-a1-c2-a7-e7 -> e1-a2-c4-a8-e7 (max 57%)
+1795570924.17 te REROUTE h3>h29 e1-a2 at 100%: e1-a2-c4-a8-e8 -> e1-a1-c2-a7-e8 (max 58%)
+*** link e1-a2 down at 20.0 s
+1795570926.18 te LINK_DOWN a2-e1 
+1795570926.18 te LINK_DOWN e1-a2 
+1795570926.19 te REPATH h2>h26 a2-e1 down: -> e1-a1-c2-a7-e7 (max 86%)
+1795570926.19 te REPATH h4>h30 a2-e1 down: -> e1-a1-c1-a7-e8 (max 105%)
+1795570926.2 te REPATH h3>h29 a2-e1 down: -> e1-a1-c1-a7-e8 (max 147%)
+1795570926.21 te REPATH h1>h25 a2-e1 down: -> e1-a1-c1-a7-e7 (max 190%)
+1795570938.19 te LINK_LOST e1-a1 LLDP lost but port up: congestion, not a failure
+1795570944.18 te LINK_LOST c1-a7 LLDP lost but port up: congestion, not a failure
+1795570950.17 te LINK_UP a2-e1 
+1795570950.17 te LINK_UP e1-a2 
+1795570960.18 te RESTORE h9>h27 flow ended
+1795570960.19 te RESTORE h2>h26 flow ended
+1795570960.2 te RESTORE h4>h30 flow ended
+1795570960.21 te RESTORE h3>h29 flow ended
+1795570960.22 te RESTORE h1>h25 flow ended
+*** linkfail: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 burst_before: 40 s of traffic
+*** rep 1 burst_after: 40 s of traffic
+1795571038.26 app START police poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795571052.27 police NO_METER h13 5.8 Mbit/s, busiest link a8-e8 at 65%
+1795571052.27 police NO_METER h17 5.8 Mbit/s, busiest link a5-c2 at 58%
+*** burst: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 hard_before: 40 s of traffic
+*** rep 1 hard_after: 40 s of traffic
+1795571173.39 app START ddos poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795571185.41 ddos NORMAL h21 P=0.00 (pps=2518.7, avg_bytes=162, over_s=6)
+1795571189.41 ddos NORMAL h17 P=0.00 (over_s=6, growth=2.157, n_dst=1)
+1795571189.41 ddos NORMAL h18 P=0.00 (over_s=6, growth=2.157, n_dst=1)
+1795571197.41 ddos BLOCK h11 P=1.00 (avg_bytes=106, over_s=6, pps=1572.8) at e3 port 5, hold 10 s
+1795571197.41 ddos BLOCK h23 P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e6 port 5, hold 10 s
+1795571197.41 ddos BLOCK h24 P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e6 port 6, hold 10 s
+1795571199.41 ddos BLOCK h15 P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e4 port 5, hold 10 s
+1795571199.41 ddos BLOCK h16 P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e4 port 6, hold 10 s
+1795571237.41 ddos UNBLOCK h11 below 0.5 x threshold for 10 s
+1795571237.42 ddos UNBLOCK h23 below 0.5 x threshold for 10 s
+1795571237.42 ddos UNBLOCK h24 below 0.5 x threshold for 10 s
+1795571237.42 ddos UNBLOCK h15 below 0.5 x threshold for 10 s
+1795571237.42 ddos UNBLOCK h16 below 0.5 x threshold for 10 s
+*** hard: own rules left after quiet period: 0, after app exit: 0
+# Results: mean ± sample standard deviation over repeat runs
+
+## burst (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 6.29 | 6.29 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 0 | 0 | mean UDP loss over the measured flows, percent |
+| jain | 1 | 1 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 6.29 | 6.29 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.195 | 20.248 | average RTT of the probe ping, ms |
+| ping_loss | 0 | 0 | probe ping loss, percent |
+| heavy_goodput | 6.29 | 6.29 | goodput of the steady heavy user, Mbit/s (burst) |
+| metered | 0 | 0 | hosts that got a bandwidth meter (burst, police) |
+| actions | 0 | 0 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 16.6 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 0 | flow rules the app installed during the phase (after only) |
+
+## ddos (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 4.2 | 4.2 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 0 | 0 | mean UDP loss over the measured flows, percent |
+| jain | 1 | 1 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 2.1 | 2.1 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.239 | 20.348 | average RTT of the probe ping, ms |
+| ping_loss | 0 | 0 | probe ping loss, percent |
+| flood_goodput | 6.04 | 0.47 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 7.19 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| blocked | 0 | 2 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 | 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| actions | 0 | 2 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 18 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 2 | flow rules the app installed during the phase (after only) |
+
+## ddos+police (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 10.22 | 12 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 55.91 | 27.5 | mean UDP loss over the measured flows, percent |
+| jain | 0.553 | 0.989 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.33 | 2.1 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 303.429 | 282.274 | average RTT of the probe ping, ms |
+| ping_loss | 11.25 | 7.5 | probe ping loss, percent |
+| flood_goodput | 4.3 | 0.04 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 5.22 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| blocked | 0 | 2 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 | 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| metered | 0 | 3 | hosts that got a bandwidth meter (burst, police) |
+| actions | 0 | 5 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 51.6 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 43 | flow rules the app installed during the phase (after only) |
+
+## ddos+te (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 18.04 | 23.06 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 34.19 | 25.54 | mean UDP loss over the measured flows, percent |
+| jain | 0.865 | 0.897 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 1.38 | 1.55 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 95.726 | 44.664 | average RTT of the probe ping, ms |
+| ping_loss | 0 | 0 | probe ping loss, percent |
+| flood_goodput | 3.47 | 0.06 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 5.22 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| blocked | 0 | 2 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 | 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| actions | 0 | 11 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 72 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 47 | flow rules the app installed during the phase (after only) |
+
+## ddos+te+police (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 21.69 | 24.52 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 59.71 | 37.97 | mean UDP loss over the measured flows, percent |
+| jain | 0.524 | 0.897 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.2 | 1.62 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 541.268 | 20.621 | average RTT of the probe ping, ms |
+| ping_loss | 30 | 0 | probe ping loss, percent |
+| flood_goodput | 2.47 | 0.02 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 7.09 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| blocked | 0 | 2 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 | 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| metered | 0 | 8 | hosts that got a bandwidth meter (burst, police) |
+| actions | 0 | 17 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 50.7 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 114 | flow rules the app installed during the phase (after only) |
+
+## hard (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 4.2 | 4.2 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 0 | 0 | mean UDP loss over the measured flows, percent |
+| jain | 1 | 1 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 2.1 | 2.1 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.263 | 20.318 | average RTT of the probe ping, ms |
+| ping_loss | 0 | 0 | probe ping loss, percent |
+| flood_goodput | 2.33 | 0.22 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 7.08 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| blocked | 0 | 5 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 | 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| voip_goodput | 3.15 | 3.15 | goodput of the VoIP-like legitimate host, Mbit/s (hard) |
+| actions | 0 | 5 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 18.5 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 5 | flow rules the app installed during the phase (after only) |
+
+## linkfail (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 17.21 | 16.79 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 30.84 | 29.74 | mean UDP loss over the measured flows, percent |
+| jain | 0.876 | 0.864 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 1.43 | 1.16 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 793.538 | 575.788 | average RTT of the probe ping, ms |
+| ping_loss | 5 | 5 | probe ping loss, percent |
+| outage_s | 0 | 3 | worst flow: seconds after the link failure with goodput under 10 % of before (blackholed, linkfail) |
+| repath_s | - | 1.14 | seconds from the link failure to the app's first REPATH (linkfail after only) |
+| actions | 0 | 8 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 25.8 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 40 | flow rules the app installed during the phase (after only) |
+
+## police (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 11.07 | 10.88 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 76.09 | 38.94 | mean UDP loss over the measured flows, percent |
+| jain | 0.437 | 0.908 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.58 | 2.7 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 378.448 | 751.66 | average RTT of the probe ping, ms |
+| ping_loss | 61.25 | 12.5 | probe ping loss, percent |
+| metered | 0 | 1 | hosts that got a bandwidth meter (burst, police) |
+| actions | 0 | 1 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 30.5 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 22 | flow rules the app installed during the phase (after only) |
+
+## te (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 18.6 | 19.43 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 29.64 | 25.34 | mean UDP loss over the measured flows, percent |
+| jain | 0.865 | 0.914 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 1.04 | 1.59 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 605.558 | 284.617 | average RTT of the probe ping, ms |
+| ping_loss | 8.75 | 0 | probe ping loss, percent |
+| actions | 0 | 5 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 33.3 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 25 | flow rules the app installed during the phase (after only) |
+
+## te+police (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 18.93 | 27.43 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 62.56 | 44.36 | mean UDP loss over the measured flows, percent |
+| jain | 0.643 | 0.726 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.28 | 1.02 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 363.152 | 1234.7 | average RTT of the probe ping, ms |
+| ping_loss | 62.5 | 38.75 | probe ping loss, percent |
+| metered | 0 | 8 | hosts that got a bandwidth meter (burst, police) |
+| actions | 0 | 15 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 50.9 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 110 | flow rules the app installed during the phase (after only) |
+
+figures: python3 analyse.py results/runs/final_s2
+k=4: 20 switches (4 core), 32 hosts, 32 fabric links
+oversubscription edge 20:1, agg 1:1, pod 20:1 (ports only 2:1)
+rep 1 pingall loss %: 0.0
+*** rep 1 te_before: 40 s of traffic
+*** rep 1 te_after: 40 s of traffic
+1795571376.95 app START te poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795571390.97 te REROUTE h2>h26 a1-c2 at 100%: e1-a1-c2-a7-e7 -> e1-a2-c4-a8-e7 (max 48%)
+1795571390.97 te REROUTE h3>h29 e1-a1 at 98%: e1-a1-c2-a7-e8 -> e1-a1-c1-a7-e8 (max 51%)
+1795571392.97 te REROUTE h1>h25 c2-a7 at 100%: e1-a1-c2-a7-e7 -> e1-a2-c4-a8-e7 (max 51%)
+1795571392.98 te REROUTE h4>h30 e1-a1 at 100%: e1-a1-c2-a7-e8 -> e1-a1-c1-a7-e8 (max 56%)
+1795571394.97 te REROUTE h9>h27 c2-a7 at 100%: e3-a3-c2-a7-e7 -> e3-a3-c1-a7-e7 (max 78%)
+1795571402.97 te LINK_LOST e1-a2 LLDP lost but port up: congestion, not a failure
+1795571412.97 te LINK_LOST e1-a1 LLDP lost but port up: congestion, not a failure
+1795571424.97 te LINK_LOST e1-a2 LLDP lost but port up: congestion, not a failure
+1795571428.97 te RESTORE h4>h30 e1-a1 has room
+1795571431.0 te RESTORE h9>h27 c2-a7 has room
+1795571436.99 te RESTORE h2>h26 flow ended
+1795571436.99 te RESTORE h1>h25 flow ended
+1795571438.98 te RESTORE h3>h29 flow ended
+*** te: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 police_before: 40 s of traffic
+*** rep 1 police_after: 40 s of traffic
+1795571512.12 app START police poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795571524.14 police METER h5 26.5 Mbit/s, e2-a1 at 82%, fair share 5.3, meter 13.3 Mbit/s
+1795571526.13 police NO_METER h6 3.2 Mbit/s, within its fair share 3.2 of c2-a7
+1795571526.13 police NO_METER h7 3.2 Mbit/s, busiest link c4-a8 at 32%
+1795571526.13 police DECREASE h5 c2-a7 at 100%: 13.3 -> 6.6 Mbit/s (share 4.8)
+1795571528.13 police DECREASE h5 c2-a7 at 100%: 6.6 -> 4.8 Mbit/s (share 4.8)
+1795571536.13 police DECREASE h5 e2-a2 at 85%: 5.8 -> 2.9 Mbit/s (share 2.7)
+1795571538.14 police DECREASE h5 e2-a2 at 100%: 2.9 -> 2.7 Mbit/s (share 2.7)
+1795571540.14 police METER h6 3.2 Mbit/s, c4-a8 at 100%, fair share 2.7, meter 2.7 Mbit/s
+1795571540.14 police METER h7 3.2 Mbit/s, c4-a8 at 100%, fair share 2.7, meter 2.7 Mbit/s
+1795571560.14 police DECREASE h5 a2-c4 at 81%: 3.2 -> 2.7 Mbit/s (share 2.7)
+1795571560.15 police DECREASE h6 a2-c4 at 81%: 3.2 -> 2.7 Mbit/s (share 2.7)
+1795571560.15 police DECREASE h7 a2-c4 at 81%: 3.2 -> 2.7 Mbit/s (share 2.7)
+1795571572.14 police RELEASE h6 meter above demand 0.0 Mbit/s for 10 s
+1795571572.15 police RELEASE h7 meter above demand 0.0 Mbit/s for 10 s
+1795571576.15 police RELEASE h5 meter above demand 0.0 Mbit/s for 10 s
+*** police: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 te+police_before: 40 s of traffic
+*** rep 1 te+police_after: 40 s of traffic
+1795571647.28 app START police,te poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795571661.31 police METER h1 4.0 Mbit/s, a1-c2 at 100%, fair share 1.3, meter 2.0 Mbit/s
+1795571661.31 police METER h2 4.0 Mbit/s, a1-c2 at 100%, fair share 1.3, meter 2.0 Mbit/s
+1795571661.32 police METER h3 4.0 Mbit/s, a1-c2 at 100%, fair share 1.3, meter 2.0 Mbit/s
+1795571661.32 police METER h4 4.0 Mbit/s, a1-c2 at 100%, fair share 1.3, meter 2.0 Mbit/s
+1795571661.32 police METER h5 31.0 Mbit/s, a1-c2 at 100%, fair share 1.3, meter 15.5 Mbit/s
+1795571661.33 police METER h9 4.2 Mbit/s, a7-e7 at 93%, fair share 1.6, meter 2.1 Mbit/s
+1795571661.33 police NO_METER h10 4.2 Mbit/s, busiest link a8-e8 at 76%
+1795571661.35 te REROUTE h6>h28 a1-c2 at 100%: e2-a1-c2-a7-e7 -> e2-a2-c4-a8-e7 (max 68%)
+1795571661.35 te REROUTE h9>h27 a7-e7 at 93%: e3-a3-c2-a7-e7 -> e3-a3-c1-a7-e7 (max 57%)
+1795571663.31 te LINK_LOST e2-a1 LLDP lost but port up: congestion, not a failure
+1795571663.31 police NO_METER h6 3.2 Mbit/s, busiest link - at 0%
+1795571663.31 police NO_METER h7 3.2 Mbit/s, busiest link a8-e8 at 76%
+1795571663.31 police DECREASE h1 e1-a1 at 100%: 2.0 -> 2.0 Mbit/s (share 2.0)
+1795571663.32 police DECREASE h2 e1-a1 at 100%: 2.0 -> 2.0 Mbit/s (share 2.0)
+1795571663.33 police DECREASE h3 e1-a1 at 100%: 2.0 -> 2.0 Mbit/s (share 2.0)
+1795571663.35 police DECREASE h4 e1-a1 at 100%: 2.0 -> 2.0 Mbit/s (share 2.0)
+1795571663.4 te REROUTE h1>h25 e1-a1 at 100%: e1-a1-c2-a7-e7 -> e1-a2-c4-a8-e7 (max 79%)
+1795571663.4 te REROUTE h2>h26 c2-a7 at 100%: e1-a1-c2-a7-e7 -> e1-a1-c1-a7-e7 (max 59%)
+1795571667.3 te LINK_LOST c2-a7 LLDP lost but port up: congestion, not a failure
+1795571667.35 te REROUTE h3>h29 e1-a1 at 100%: e1-a1-c1-a7-e8 -> e1-a2-c3-a8-e8 (max 72%)
+1795571669.3 police DECREASE h1 a2-c4 at 92%: 3.2 -> 2.0 Mbit/s (share 2.0)
+1795571669.31 police DECREASE h5 a2-c4 at 92%: 17.0 -> 8.5 Mbit/s (share 2.0)
+1795571671.32 police DECREASE h5 c4-a8 at 100%: 8.5 -> 4.3 Mbit/s (share 2.0)
+1795571673.3 te LINK_LOST e2-a2 LLDP lost but port up: congestion, not a failure
+1795571673.31 police METER h6 3.2 Mbit/s, a7-e7 at 85%, fair share 2.0, meter 2.0 Mbit/s
+1795571673.32 police DECREASE h2 c1-a7 at 94%: 4.0 -> 2.7 Mbit/s (share 2.7)
+1795571673.34 police DECREASE h4 c1-a7 at 94%: 4.0 -> 2.7 Mbit/s (share 2.7)
+1795571673.36 police DECREASE h5 a7-e7 at 85%: 4.3 -> 2.1 Mbit/s (share 2.0)
+1795571673.37 police DECREASE h9 c1-a7 at 94%: 4.0 -> 2.7 Mbit/s (share 2.7)
+1795571675.32 police DECREASE h5 a7-e7 at 85%: 2.1 -> 2.0 Mbit/s (share 2.0)
+1795571681.31 police DECREASE h1 e1-a2 at 84%: 4.3 -> 4.0 Mbit/s (share 4.0)
+1795571681.32 police DECREASE h2 a7-e7 at 100%: 2.7 -> 2.0 Mbit/s (share 2.0)
+1795571681.33 police DECREASE h9 a7-e7 at 100%: 2.7 -> 2.0 Mbit/s (share 2.0)
+1795571683.3 police METER h7 3.2 Mbit/s, c2-a7 at 84%, fair share 2.7, meter 2.7 Mbit/s
+1795571697.34 police RELEASE h7 meter above demand 2.3 Mbit/s for 10 s
+1795571703.31 police RELEASE h4 meter above demand 0.0 Mbit/s for 10 s
+1795571707.3 police RELEASE h1 meter above demand 0.0 Mbit/s for 10 s
+1795571707.31 police RELEASE h3 meter above demand 0.0 Mbit/s for 10 s
+1795571707.31 police RELEASE h9 meter above demand 0.0 Mbit/s for 10 s
+1795571707.32 police RELEASE h6 meter above demand 0.0 Mbit/s for 10 s
+1795571709.3 police RELEASE h2 meter above demand 0.0 Mbit/s for 10 s
+1795571709.31 te RESTORE h6>h28 flow ended
+1795571709.32 te RESTORE h9>h27 flow ended
+1795571709.33 te RESTORE h1>h25 flow ended
+1795571709.33 te RESTORE h2>h26 flow ended
+1795571709.34 te RESTORE h3>h29 flow ended
+1795571711.31 police RELEASE h5 meter above demand 0.0 Mbit/s for 10 s
+*** te+police: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 ddos_before: 40 s of traffic
+*** rep 1 ddos_after: 40 s of traffic
+1795571782.43 app START ddos poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795571796.45 ddos NORMAL h17 P=0.00 (over_s=6, growth=2.157, dst_share=0.5)
+1795571796.45 ddos NORMAL h18 P=0.00 (over_s=6, growth=2.157, dst_share=0.5)
+1795571796.45 ddos NORMAL h21 P=0.00 (pps=2307.8, over_s=6, growth=27.914)
+1795571804.46 ddos BLOCK h11 P=1.00 (avg_bytes=106, over_s=6, growth=5.504) at e3 port 5, hold 10 s
+1795571804.47 ddos BLOCK h15 P=1.00 (avg_bytes=106, over_s=6, growth=5.656) at e4 port 5, hold 10 s
+1795571846.45 ddos UNBLOCK h11 below 0.5 x threshold for 10 s
+1795571846.45 ddos UNBLOCK h15 below 0.5 x threshold for 10 s
+*** ddos: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 ddos+te_before: 40 s of traffic
+*** rep 1 ddos+te_after: 40 s of traffic
+1795571917.61 app START ddos,te poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795571929.63 te REROUTE h9>h27 c2-a7 at 83%: e3-a3-c2-a7-e7 -> e3-a3-c1-a7-e7 (max 51%)
+1795571931.63 ddos NORMAL h9 P=0.00 (over_s=6, growth=3.996, n_dst=1)
+1795571931.63 ddos NORMAL h10 P=0.00 (over_s=6, growth=3.994, n_dst=1)
+1795571931.63 ddos NORMAL h21 P=0.00 (pps=2663.8, over_s=6, growth=32.22)
+1795571933.63 ddos NORMAL h1 P=0.00 (over_s=6, fan_in=3, growth=4.314)
+1795571933.63 ddos NORMAL h2 P=0.00 (over_s=6, growth=4.314, n_dst=1)
+1795571933.63 ddos NORMAL h3 P=0.00 (over_s=6, growth=4.314, n_dst=1)
+1795571933.63 ddos NORMAL h4 P=0.00 (over_s=6, growth=4.314, n_dst=1)
+1795571933.63 ddos NORMAL h17 P=0.00 (over_s=6, fan_in=3, growth=2.157)
+1795571933.63 ddos NORMAL h18 P=0.00 (over_s=6, fan_in=3, growth=2.157)
+1795571933.63 te REROUTE h10>h31 c3-a8 at 86%: e3-a4-c3-a8-e8 -> e3-a4-c4-a8-e8 (max 43%)
+1795571935.63 te REROUTE h17>h25 c3-a8 at 86%: e5-a6-c3-a8-e7 -> e5-a6-c4-a8-e7 (max 43%)
+1795571941.64 ddos BLOCK h11 P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e3 port 5, hold 10 s
+1795571941.64 ddos BLOCK h15 P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e4 port 5, hold 10 s
+1795571941.64 te REROUTE h1>h25 a7-e7 at 98%: e1-a2-c4-a8-e7 -> e1-a2-c3-a8-e7 (max 72%)
+1795571943.63 te REROUTE h4>h30 c4-a8 at 96%: e1-a2-c4-a8-e8 -> e1-a1-c2-a7-e8 (max 73%)
+1795571945.63 te REROUTE h3>h29 c4-a8 at 100%: e1-a2-c4-a8-e8 -> e1-a1-c2-a7-e8 (max 59%)
+1795571947.63 te REROUTE h18>h25 a8-e7 at 93%: e5-a6-c3-a8-e7 -> e5-a5-c2-a7-e7 (max 75%)
+1795571949.63 te LINK_LOST c4-a8 LLDP lost but port up: congestion, not a failure
+1795571949.64 te LINK_LOST e1-a2 LLDP lost but port up: congestion, not a failure
+1795571949.64 te REROUTE h2>h26 a8-e7 at 95%: e1-a1-c2-a5-c1-a7-e7 -> e1-a1-c1-a7-e7 (max 54%)
+1795571957.63 te LINK_LOST e1-a1 LLDP lost but port up: congestion, not a failure
+1795571979.64 te RESTORE h9>h27 flow ended
+1795571979.65 te RESTORE h1>h25 flow ended
+1795571979.66 te RESTORE h18>h25 flow ended
+1795571979.67 te RESTORE h2>h26 flow ended
+1795571981.63 te RESTORE h10>h31 flow ended
+1795571981.64 te RESTORE h17>h25 flow ended
+*** ddos+te: own rules left after quiet period: 10, after app exit: 0
+*** rep 1 ddos+police_before: 40 s of traffic
+*** rep 1 ddos+police_after: 40 s of traffic
+1795572052.79 app START ddos,police poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795572064.82 ddos NORMAL h5 P=0.00 (pps=1892.8, over_s=6, growth=22.896)
+1795572064.82 ddos NORMAL h21 P=0.00 (pps=2142.3, over_s=6, growth=25.914)
+1795572064.82 police NO_METER h5 22.9 Mbit/s, busiest link a1-c2 at 78%
+1795572064.82 police NO_METER h21 25.9 Mbit/s, busiest link - at 0%
+1795572066.81 ddos NORMAL h6 P=0.00 (over_s=6, growth=3.236, n_dst=1)
+1795572066.81 ddos NORMAL h7 P=0.00 (over_s=6, growth=3.236, n_dst=1)
+1795572066.81 police NO_METER h6 3.2 Mbit/s, within its fair share 3.2 of a1-c2
+1795572066.81 police NO_METER h7 3.2 Mbit/s, busiest link a2-c4 at 32%
+1795572068.8 ddos NORMAL h17 P=0.00 (over_s=6, growth=2.157, dst_share=0.4998)
+1795572068.8 ddos NORMAL h18 P=0.00 (over_s=6, growth=2.157, dst_share=0.5002)
+1795572068.8 police NO_METER h17 2.2 Mbit/s, busiest link c3-a8 at 43%
+1795572068.8 police NO_METER h18 2.2 Mbit/s, busiest link c3-a8 at 43%
+1795572070.81 police METER h5 25.9 Mbit/s, a5-c1 at 100%, fair share 5.2, meter 12.9 Mbit/s
+1795572074.81 ddos BLOCK h11 P=1.00 (avg_bytes=106, over_s=6, growth=5.077) at e3 port 5, hold 10 s
+1795572074.82 ddos BLOCK h15 P=1.00 (avg_bytes=106, over_s=6, growth=5.229) at e4 port 5, hold 10 s
+1795572076.8 police DECREASE h5 a2-c4 at 92%: 13.9 -> 7.0 Mbit/s (share 2.7)
+1795572078.8 police DECREASE h5 a8-e7 at 100%: 7.0 -> 3.5 Mbit/s (share 2.0)
+1795572080.81 police METER h6 3.2 Mbit/s, a2-c4 at 100%, fair share 2.7, meter 2.7 Mbit/s
+1795572080.81 police METER h7 3.2 Mbit/s, a2-c4 at 100%, fair share 2.7, meter 2.7 Mbit/s
+1795572080.81 police DECREASE h5 a2-c4 at 100%: 3.5 -> 2.7 Mbit/s (share 2.7)
+1795572088.8 police DECREASE h5 a1-c2 at 86%: 3.7 -> 2.7 Mbit/s (share 2.7)
+1795572088.81 police DECREASE h6 a1-c2 at 86%: 3.7 -> 2.7 Mbit/s (share 2.7)
+1795572088.82 police DECREASE h7 a1-c2 at 86%: 3.7 -> 2.7 Mbit/s (share 2.7)
+1795572112.81 police RELEASE h6 meter above demand 0.0 Mbit/s for 10 s
+1795572112.81 police RELEASE h7 meter above demand 0.0 Mbit/s for 10 s
+1795572116.81 ddos UNBLOCK h11 below 0.5 x threshold for 10 s
+1795572116.81 ddos UNBLOCK h15 below 0.5 x threshold for 10 s
+1795572116.81 police RELEASE h5 meter above demand 0.0 Mbit/s for 10 s
+*** ddos+police: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 ddos+te+police_before: 40 s of traffic
+*** rep 1 ddos+te+police_after: 40 s of traffic
+1795572187.94 app START ddos,police,te poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795572201.96 ddos NORMAL h1 P=0.00 (over_s=6, fan_in=4, growth=4.314)
+1795572201.96 ddos NORMAL h2 P=0.00 (over_s=6, growth=4.314, n_dst=1)
+1795572201.96 ddos NORMAL h3 P=0.00 (over_s=6, growth=4.314, n_dst=1)
+1795572201.96 ddos NORMAL h4 P=0.00 (over_s=6, growth=4.314, n_dst=1)
+1795572201.96 ddos NORMAL h5 P=0.00 (pps=2263.2, over_s=6, growth=27.373)
+1795572201.96 ddos NORMAL h21 P=0.00 (pps=2514, over_s=6, growth=30.407)
+1795572201.97 police METER h1 4.3 Mbit/s, c2-a7 at 100%, fair share 1.3, meter 2.2 Mbit/s
+1795572201.97 police METER h2 4.3 Mbit/s, c2-a7 at 100%, fair share 1.3, meter 2.2 Mbit/s
+1795572201.97 police METER h3 4.3 Mbit/s, c2-a7 at 100%, fair share 1.3, meter 2.2 Mbit/s
+1795572201.98 police METER h4 4.3 Mbit/s, c2-a7 at 100%, fair share 1.3, meter 2.2 Mbit/s
+1795572201.98 police METER h5 27.4 Mbit/s, c2-a7 at 100%, fair share 1.3, meter 13.7 Mbit/s
+1795572201.98 police NO_METER h21 30.4 Mbit/s, busiest link - at 0%
+1795572202.0 te REROUTE h6>h28 c2-a7 at 100%: e2-a1-c2-a7-e7 -> e2-a2-c4-a8-e7 (max 74%)
+1795572203.96 te LINK_LOST a1-c2 LLDP lost but port up: congestion, not a failure
+1795572203.96 ddos NORMAL h6 P=0.00 (over_s=6, growth=3.236, n_dst=1)
+1795572203.96 ddos NORMAL h7 P=0.00 (over_s=6, dst_share=0.4232, growth=3.236)
+1795572203.96 ddos NORMAL h9 P=0.00 (over_s=6, growth=4.314, n_dst=1)
+1795572203.96 ddos NORMAL h10 P=0.00 (over_s=6, growth=4.316, n_dst=1)
+1795572203.96 ddos NORMAL h17 P=0.00 (over_s=6, fan_in=3, growth=2.157)
+1795572203.96 ddos NORMAL h18 P=0.00 (over_s=6, fan_in=3, growth=2.157)
+1795572203.96 police NO_METER h6 3.2 Mbit/s, busiest link a8-e7 at 49%
+1795572203.96 police NO_METER h7 3.2 Mbit/s, busiest link a8-e8 at 76%
+1795572203.97 police METER h9 4.3 Mbit/s, a7-e7 at 100%, fair share 2.0, meter 2.2 Mbit/s
+1795572203.97 police METER h10 4.3 Mbit/s, c3-a8 at 86%, fair share 3.7, meter 3.7 Mbit/s
+1795572203.97 police NO_METER h17 2.2 Mbit/s, within its fair share 2.2 of c3-a8
+1795572203.97 police NO_METER h18 2.2 Mbit/s, within its fair share 2.2 of c3-a8
+1795572203.97 police DECREASE h1 e1-a1 at 100%: 2.2 -> 2.0 Mbit/s (share 2.0)
+1795572203.98 police DECREASE h2 e1-a1 at 100%: 2.2 -> 2.0 Mbit/s (share 2.0)
+1795572203.99 police DECREASE h3 e1-a1 at 100%: 2.2 -> 2.0 Mbit/s (share 2.0)
+1795572204.0 police DECREASE h4 e1-a1 at 100%: 2.2 -> 2.0 Mbit/s (share 2.0)
+1795572204.01 police DECREASE h5 e2-a1 at 100%: 13.7 -> 8.0 Mbit/s (share 8.0)
+1795572204.03 te REROUTE h1>h25 c2-a7 at 100%: e1-a1-c1-a7-e7 -> e1-a2-c4-a8-e7 (max 65%)
+1795572204.04 te REROUTE h17>h25 c3-a8 at 86%: e5-a6-c3-a8-e7 -> e5-a6-c4-a8-e7 (max 77%)
+1795572205.97 police DECREASE h9 a7-e7 at 100%: 2.2 -> 2.0 Mbit/s (share 2.0)
+1795572205.99 te REROUTE h2>h26 a7-e7 at 100%: e1-a1-c1-a7-e7 -> e1-a2-c4-a8-e7 (max 68%)
+1795572207.96 police DECREASE h2 a7-e7 at 100%: 2.0 -> 1.7 Mbit/s (share 1.7)
+1795572207.97 police DECREASE h3 c1-a7 at 82%: 2.0 -> 1.6 Mbit/s (share 1.6)
+1795572207.98 police DECREASE h4 c1-a7 at 82%: 2.0 -> 1.6 Mbit/s (share 1.6)
+1795572207.99 police DECREASE h5 a7-e7 at 100%: 8.0 -> 4.0 Mbit/s (share 1.7)
+1795572208.01 police DECREASE h9 a7-e7 at 100%: 2.0 -> 1.7 Mbit/s (share 1.7)
+1795572210.0 police DECREASE h5 c1-a7 at 100%: 4.0 -> 2.0 Mbit/s (share 2.0)
+1795572212.03 ddos BLOCK h11 P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e3 port 5, hold 10 s
+1795572212.04 ddos BLOCK h15 P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e4 port 5, hold 10 s
+1795572213.96 police DECREASE h1 c4-a8 at 100%: 2.0 -> 1.1 Mbit/s (share 1.1)
+1795572213.97 police DECREASE h2 c4-a8 at 100%: 2.2 -> 1.7 Mbit/s (share 1.7)
+1795572215.96 police METER h7 3.2 Mbit/s, c4-a8 at 100%, fair share 1.6, meter 1.6 Mbit/s
+1795572215.97 police DECREASE h2 c4-a8 at 100%: 1.7 -> 1.6 Mbit/s (share 1.6)
+1795572215.99 te REROUTE h7>h31 c4-a8 at 100%: e2-a2-c4-a8-e8 -> e2-a1-c2-a7-e8 (max 78%)
+1795572217.96 police METER h6 3.2 Mbit/s, c4-a8 at 100%, fair share 1.6, meter 1.6 Mbit/s
+1795572217.97 police METER h17 2.2 Mbit/s, c4-a8 at 100%, fair share 1.6, meter 1.6 Mbit/s
+1795572217.98 police METER h18 2.2 Mbit/s, a8-e7 at 95%, fair share 1.6, meter 1.6 Mbit/s
+1795572217.98 police RELEASE h10 meter above demand 4.3 Mbit/s for 10 s
+1795572217.98 police DECREASE h7 c4-a8 at 100%: 1.6 -> 1.6 Mbit/s (share 1.6)
+1795572218.01 te REROUTE h4>h30 c1-a7 at 99%: e1-a1-c1-a7-e8 -> e1-a1-c2-a7-e8 (max 69%)
+1795572220.05 te REROUTE h18>h25 a8-e7 at 97%: e5-a6-c3-a8-e7 -> e5-a5-c2-a7-e7 (max 69%)
+1795572220.06 te REROUTE h9>h27 c1-a7 at 88%: e3-a3-c1-a7-e7 -> e3-a3-c2-a7-e7 (max 78%)
+1795572225.96 police DECREASE h3 a7-e8 at 83%: 3.7 -> 2.7 Mbit/s (share 2.7)
+1795572225.97 police DECREASE h4 c2-a7 at 88%: 3.5 -> 2.0 Mbit/s (share 2.0)
+1795572225.99 police DECREASE h9 c2-a7 at 88%: 3.7 -> 2.0 Mbit/s (share 2.0)
+1795572226.0 police DECREASE h7 c2-a7 at 88%: 3.1 -> 2.0 Mbit/s (share 2.0)
+1795572226.01 police DECREASE h18 c2-a7 at 88%: 2.1 -> 2.0 Mbit/s (share 2.0)
+1795572227.96 police DECREASE h5 a7-e7 at 82%: 4.2 -> 2.9 Mbit/s (share 2.9)
+1795572227.97 te REROUTE h3>h29 a7-e8 at 88%: e1-a1-c1-a7-e8 -> e1-a2-c3-a8-e8 (max 79%)
+1795572245.97 police RELEASE h3 meter above demand 0.0 Mbit/s for 10 s
+1795572245.97 police RELEASE h17 meter above demand 0.0 Mbit/s for 10 s
+1795572245.98 police RELEASE h18 meter above demand 0.0 Mbit/s for 10 s
+1795572247.97 police RELEASE h1 meter above demand 0.0 Mbit/s for 10 s
+1795572247.98 police RELEASE h2 meter above demand 0.0 Mbit/s for 10 s
+1795572247.98 police RELEASE h4 meter above demand 0.0 Mbit/s for 10 s
+1795572247.99 police RELEASE h7 meter above demand 0.0 Mbit/s for 10 s
+1795572247.99 police RELEASE h6 meter above demand 0.0 Mbit/s for 10 s
+1795572248.0 te RESTORE h4>h30 flow ended
+1795572248.01 te RESTORE h9>h27 flow ended
+1795572249.98 police RELEASE h9 meter above demand 0.0 Mbit/s for 10 s
+1795572249.99 te RESTORE h6>h28 flow ended
+1795572250.0 te RESTORE h1>h25 flow ended
+1795572250.01 te RESTORE h17>h25 flow ended
+1795572250.01 te RESTORE h2>h26 flow ended
+1795572250.02 te RESTORE h7>h31 flow ended
+1795572250.03 te RESTORE h18>h25 flow ended
+1795572250.04 te RESTORE h3>h29 flow ended
+1795572251.96 police RELEASE h5 meter above demand 0.0 Mbit/s for 10 s
+*** ddos+te+police: own rules left after quiet period: 2, after app exit: 0
+*** rep 1 linkfail_before: 40 s of traffic
+*** link e1-a2 down at 20.0 s
+*** rep 1 linkfail_after: 40 s of traffic
+1795572328.11 app START te poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795572342.13 te REROUTE h2>h26 c2-a7 at 100%: e1-a1-c2-a7-e7 -> e1-a2-c4-a8-e7 (max 48%)
+1795572342.13 te REROUTE h3>h29 e1-a1 at 100%: e1-a1-c2-a7-e8 -> e1-a1-c1-a7-e8 (max 52%)
+1795572344.13 te REROUTE h1>h25 e1-a1 at 100%: e1-a1-c2-a7-e7 -> e1-a2-c4-a8-e7 (max 55%)
+1795572344.13 te REROUTE h4>h30 c2-a7 at 100%: e1-a1-c2-a7-e8 -> e1-a1-c1-a7-e8 (max 57%)
+1795572346.13 te LINK_LOST e1-a1 LLDP lost but port up: congestion, not a failure
+*** link e1-a2 down at 20.0 s
+1795572356.13 te LINK_DOWN a2-e1 
+1795572356.13 te LINK_DOWN e1-a2 
+1795572356.13 te REPATH h4>h30 a2-e1 down: -> e1-a1-c1-a7-e8 (max 55%)
+1795572356.14 te REPATH h2>h26 a2-e1 down: -> e1-a1-c1-a7-e7 (max 98%)
+1795572356.15 te REPATH h1>h25 a2-e1 down: -> e1-a1-c1-a7-e7 (max 141%)
+1795572356.15 te REPATH h3>h29 a2-e1 down: -> e1-a1-c1-a7-e8 (max 184%)
+1795572370.13 te LINK_LOST e1-a1 LLDP lost but port up: congestion, not a failure
+1795572376.14 te LINK_LOST a7-e7 LLDP lost but port up: congestion, not a failure
+1795572380.13 te LINK_UP a2-e1 
+1795572380.13 te LINK_UP e1-a2 
+1795572390.13 te RESTORE h4>h30 flow ended
+1795572390.14 te RESTORE h2>h26 flow ended
+1795572390.15 te RESTORE h1>h25 flow ended
+1795572390.16 te RESTORE h3>h29 flow ended
+*** linkfail: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 burst_before: 40 s of traffic
+*** rep 1 burst_after: 40 s of traffic
+1795572468.25 app START police poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795572480.26 police NO_METER h13 5.5 Mbit/s, busiest link e4-a4 at 55%
+1795572482.26 police NO_METER h17 5.8 Mbit/s, busiest link a5-c2 at 58%
+*** burst: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 hard_before: 40 s of traffic
+*** rep 1 hard_after: 40 s of traffic
+1795572603.38 app START ddos poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795572617.39 ddos NORMAL h21 P=0.00 (pps=3277.2, avg_bytes=162, over_s=6)
+1795572619.39 ddos NORMAL h17 P=0.00 (over_s=6, growth=2.157, n_dst=1)
+1795572619.39 ddos NORMAL h18 P=0.00 (over_s=6, growth=2.157, n_dst=1)
+1795572627.4 ddos BLOCK h11 P=1.00 (avg_bytes=106, over_s=6, pps=1517.7) at e3 port 5, hold 10 s
+1795572629.4 ddos BLOCK h15 P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e4 port 5, hold 10 s
+1795572629.4 ddos BLOCK h16 P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e4 port 6, hold 10 s
+1795572629.4 ddos BLOCK h23 P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e6 port 5, hold 10 s
+1795572629.4 ddos BLOCK h24 P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e6 port 6, hold 10 s
+1795572667.4 ddos UNBLOCK h11 below 0.5 x threshold for 10 s
+1795572667.4 ddos UNBLOCK h15 below 0.5 x threshold for 10 s
+1795572667.4 ddos UNBLOCK h16 below 0.5 x threshold for 10 s
+1795572667.4 ddos UNBLOCK h23 below 0.5 x threshold for 10 s
+1795572667.41 ddos UNBLOCK h24 below 0.5 x threshold for 10 s
+*** hard: own rules left after quiet period: 0, after app exit: 0
+# Results: mean ± sample standard deviation over repeat runs
+
+## burst (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 6.29 | 6.29 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 0 | 0 | mean UDP loss over the measured flows, percent |
+| jain | 1 | 1 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 6.29 | 6.29 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.192 | 20.187 | average RTT of the probe ping, ms |
+| ping_loss | 0 | 0 | probe ping loss, percent |
+| heavy_goodput | 6.29 | 6.29 | goodput of the steady heavy user, Mbit/s (burst) |
+| metered | 0 | 0 | hosts that got a bandwidth meter (burst, police) |
+| actions | 0 | 0 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 15.6 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 0 | flow rules the app installed during the phase (after only) |
+
+## ddos (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 4.2 | 4.2 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 0 | 0 | mean UDP loss over the measured flows, percent |
+| jain | 1 | 1 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 2.1 | 2.1 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.197 | 20.351 | average RTT of the probe ping, ms |
+| ping_loss | 0 | 0 | probe ping loss, percent |
+| flood_goodput | 6.04 | 0.04 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 5.11 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| blocked | 0 | 2 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 | 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| actions | 0 | 2 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 21.7 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 2 | flow rules the app installed during the phase (after only) |
+
+## ddos+police (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 10.14 | 13.68 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 58 | 30.87 | mean UDP loss over the measured flows, percent |
+| jain | 0.553 | 0.896 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.47 | 1.91 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 284.824 | 356.22 | average RTT of the probe ping, ms |
+| ping_loss | 13.75 | 3.75 | probe ping loss, percent |
+| flood_goodput | 4.33 | 0.06 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 5.1 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| blocked | 0 | 2 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 | 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| metered | 0 | 3 | hosts that got a bandwidth meter (burst, police) |
+| actions | 0 | 5 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 24.4 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 25 | flow rules the app installed during the phase (after only) |
+
+## ddos+te (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 20.13 | 22.94 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 29.48 | 24.99 | mean UDP loss over the measured flows, percent |
+| jain | 0.824 | 0.896 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.68 | 1.7 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.882 | 41.236 | average RTT of the probe ping, ms |
+| ping_loss | 0 | 0 | probe ping loss, percent |
+| flood_goodput | 3.91 | 0.23 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 7.09 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| blocked | 0 | 2 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 | 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| actions | 0 | 10 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 22.5 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 42 | flow rules the app installed during the phase (after only) |
+
+## ddos+te+police (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 19.94 | 26.79 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 64.06 | 37.53 | mean UDP loss over the measured flows, percent |
+| jain | 0.464 | 0.932 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.24 | 1.67 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 625.169 | 76.863 | average RTT of the probe ping, ms |
+| ping_loss | 26.25 | 0 | probe ping loss, percent |
+| flood_goodput | 2.06 | 0.21 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 7.14 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| blocked | 0 | 2 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 | 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| metered | 0 | 11 | hosts that got a bandwidth meter (burst, police) |
+| actions | 0 | 22 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 56.2 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 133 | flow rules the app installed during the phase (after only) |
+
+## hard (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 4.2 | 4.2 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 0 | 0 | mean UDP loss over the measured flows, percent |
+| jain | 1 | 1 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 2.1 | 2.1 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.207 | 20.228 | average RTT of the probe ping, ms |
+| ping_loss | 0 | 0 | probe ping loss, percent |
+| flood_goodput | 2.33 | 0.26 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 7.09 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| blocked | 0 | 5 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 | 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| voip_goodput | 3.15 | 3.15 | goodput of the VoIP-like legitimate host, Mbit/s (hard) |
+| actions | 0 | 5 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 18.6 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 5 | flow rules the app installed during the phase (after only) |
+
+## linkfail (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 18.12 | 16.79 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 28.1 | 32.47 | mean UDP loss over the measured flows, percent |
+| jain | 0.851 | 0.828 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.74 | 0.75 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 349.213 | 636.008 | average RTT of the probe ping, ms |
+| ping_loss | 7.5 | 12.5 | probe ping loss, percent |
+| outage_s | 0 | 0 | worst flow: seconds after the link failure with goodput under 10 % of before (blackholed, linkfail) |
+| repath_s | - | 1.09 | seconds from the link failure to the app's first REPATH (linkfail after only) |
+| actions | 0 | 8 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 19 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 40 | flow rules the app installed during the phase (after only) |
+
+## police (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 11.08 | 8.74 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 78.45 | 39.47 | mean UDP loss over the measured flows, percent |
+| jain | 0.403 | 0.998 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.34 | 2.78 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 383.159 | 305.465 | average RTT of the probe ping, ms |
+| ping_loss | 65 | 3.75 | probe ping loss, percent |
+| metered | 0 | 3 | hosts that got a bandwidth meter (burst, police) |
+| actions | 0 | 3 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 21.1 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 18 | flow rules the app installed during the phase (after only) |
+
+## te (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 17.8 | 19.31 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 33.69 | 26.99 | mean UDP loss over the measured flows, percent |
+| jain | 0.839 | 0.896 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 1.01 | 0.98 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 773.186 | 355.929 | average RTT of the probe ping, ms |
+| ping_loss | 13.75 | 3.75 | probe ping loss, percent |
+| actions | 0 | 5 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 21 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 25 | flow rules the app installed during the phase (after only) |
+
+## te+police (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 20.04 | 28.2 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 60.16 | 33.26 | mean UDP loss over the measured flows, percent |
+| jain | 0.645 | 0.951 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.17 | 2.05 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 376.839 | 394.938 | average RTT of the probe ping, ms |
+| ping_loss | 58.75 | 12.5 | probe ping loss, percent |
+| metered | 0 | 8 | hosts that got a bandwidth meter (burst, police) |
+| actions | 0 | 13 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 45.4 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 83 | flow rules the app installed during the phase (after only) |
+
+figures: python3 analyse.py results/runs/final_s3
+# Results: mean ± sample standard deviation over repeat runs
+
+## burst (3 runs)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 6.29 ± 0 | 6.29 ± 0 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 0 ± 0 | 0 ± 0 | mean UDP loss over the measured flows, percent |
+| jain | 1 ± 0 | 1 ± 0 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 6.29 ± 0 | 6.29 ± 0 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.275 ± 0.142 | 20.388 ± 0.297 | average RTT of the probe ping, ms |
+| ping_loss | 0 ± 0 | 0 ± 0 | probe ping loss, percent |
+| heavy_goodput | 6.29 ± 0 | 6.29 ± 0 | goodput of the steady heavy user, Mbit/s (burst) |
+| metered | 0 ± 0 | 0 ± 0 | hosts that got a bandwidth meter (burst, police) |
+| actions | 0 ± 0 | 0 ± 0 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 20.1 ± 6.946 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 0 ± 0 | flow rules the app installed during the phase (after only) |
+
+## ddos (3 runs)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 4.2 ± 0 | 4.2 ± 0 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 0 ± 0 | 0 ± 0 | mean UDP loss over the measured flows, percent |
+| jain | 1 ± 0 | 1 ± 0 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 2.1 ± 0 | 2.1 ± 0 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.289 ± 0.125 | 20.341 ± 0.014 | average RTT of the probe ping, ms |
+| ping_loss | 0 ± 0 | 0 ± 0 | probe ping loss, percent |
+| flood_goodput | 6.04 ± 0 | 0.317 ± 0.24 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 6.47 ± 1.178 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| blocked | 0 ± 0 | 2 ± 0 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 ± 0 | 0 ± 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| actions | 0 ± 0 | 2 ± 0 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 27.567 ± 13.493 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 2 ± 0 | flow rules the app installed during the phase (after only) |
+
+## ddos+police (3 runs)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 10.197 ± 0.049 | 14.327 ± 2.709 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 61.183 ± 7.398 | 30.993 ± 3.557 | mean UDP loss over the measured flows, percent |
+| jain | 0.501 ± 0.091 | 0.938 ± 0.047 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.38 ± 0.078 | 2.05 ± 0.123 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 290.349 ± 11.373 | 2002.61 ± 2915.9 | average RTT of the probe ping, ms |
+| ping_loss | 18.333 ± 10.181 | 9.583 ± 7.108 | probe ping loss, percent |
+| flood_goodput | 4.367 ± 0.091 | 0.157 ± 0.185 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 5.19 ± 0.079 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| blocked | 0 ± 0 | 2 ± 0 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 ± 0 | 0 ± 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| metered | 0 ± 0 | 3 ± 0 | hosts that got a bandwidth meter (burst, police) |
+| actions | 0 ± 0 | 5 ± 0 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 51.167 ± 26.553 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 36 ± 9.644 | flow rules the app installed during the phase (after only) |
+
+## ddos+te (3 runs)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 19 ± 1.055 | 22.84 ± 0.284 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 32.003 ± 2.373 | 25.167 ± 0.323 | mean UDP loss over the measured flows, percent |
+| jain | 0.835 ± 0.026 | 0.89 ± 0.011 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.963 ± 0.369 | 1.567 ± 0.126 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 45.755 ± 43.276 | 39.072 ± 6.932 | average RTT of the probe ping, ms |
+| ping_loss | 0 ± 0 | 0 ± 0 | probe ping loss, percent |
+| flood_goodput | 3.703 ± 0.221 | 0.097 ± 0.119 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 5.863 ± 1.063 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| blocked | 0 ± 0 | 2 ± 0 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 ± 0 | 0 ± 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| actions | 0 ± 0 | 11 ± 1 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 52.267 ± 26.231 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 47 ± 5 | flow rules the app installed during the phase (after only) |
+
+## ddos+te+police (3 runs)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 20.94 ± 0.901 | 24.263 ± 2.664 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 62.937 ± 2.837 | 41.007 ± 5.645 | mean UDP loss over the measured flows, percent |
+| jain | 0.485 ± 0.034 | 0.933 ± 0.037 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.243 ± 0.045 | 1.633 ± 0.032 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 627.107 ± 86.824 | 52.345 ± 28.805 | average RTT of the probe ping, ms |
+| ping_loss | 28.75 ± 2.165 | 0 ± 0 | probe ping loss, percent |
+| flood_goodput | 2.467 ± 0.405 | 0.13 ± 0.098 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 7.167 ± 0.093 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| blocked | 0 ± 0 | 2 ± 0 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 ± 0 | 0 ± 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| metered | 0 ± 0 | 10 ± 1.732 | hosts that got a bandwidth meter (burst, police) |
+| actions | 0 ± 0 | 21.667 ± 4.509 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 87.6 ± 59.213 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 152.667 ± 51.404 | flow rules the app installed during the phase (after only) |
+
+## hard (3 runs)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 4.2 ± 0 | 4.2 ± 0 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 0 ± 0 | 0 ± 0 | mean UDP loss over the measured flows, percent |
+| jain | 1 ± 0 | 1 ± 0 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 2.1 ± 0 | 2.1 ± 0 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.292 ± 0.103 | 20.299 ± 0.064 | average RTT of the probe ping, ms |
+| ping_loss | 0 ± 0 | 0 ± 0 | probe ping loss, percent |
+| flood_goodput | 2.33 ± 0 | 0.233 ± 0.023 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 7.12 ± 0.061 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| blocked | 0 ± 0 | 5 ± 0 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 ± 0 | 0 ± 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| voip_goodput | 3.15 ± 0 | 3.15 ± 0 | goodput of the VoIP-like legitimate host, Mbit/s (hard) |
+| actions | 0 ± 0 | 5 ± 0 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 22.433 ± 6.726 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 5 ± 0 | flow rules the app installed during the phase (after only) |
+
+## linkfail (3 runs)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 16.73 ± 1.682 | 17.36 ± 0.987 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 33.487 ± 7.091 | 29.643 ± 2.876 | mean UDP loss over the measured flows, percent |
+| jain | 0.84 ± 0.043 | 0.861 ± 0.031 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.933 ± 0.434 | 1.147 ± 0.39 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 772.737 ± 413.517 | 716.875 ± 194.562 | average RTT of the probe ping, ms |
+| ping_loss | 7.917 ± 3.146 | 9.167 ± 3.819 | probe ping loss, percent |
+| outage_s | 0.333 ± 0.577 | 1.667 ± 1.528 | worst flow: seconds after the link failure with goodput under 10 % of before (blackholed, linkfail) |
+| repath_s | - | 1.15 ± 0.066 | seconds from the link failure to the app's first REPATH (linkfail after only) |
+| actions | 0 ± 0 | 8 ± 0 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 29.533 ± 12.815 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 40.667 ± 1.155 | flow rules the app installed during the phase (after only) |
+
+## police (3 runs)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 11.29 ± 0.372 | 9.797 ± 1.065 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 75.91 ± 2.635 | 41.38 ± 3.777 | mean UDP loss over the measured flows, percent |
+| jain | 0.424 ± 0.018 | 0.933 ± 0.057 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.413 ± 0.145 | 2.617 ± 0.217 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 360.369 ± 35.472 | 534.514 ± 223.335 | average RTT of the probe ping, ms |
+| ping_loss | 62.083 ± 2.602 | 10 ± 5.449 | probe ping loss, percent |
+| metered | 0 ± 0 | 2.333 ± 1.155 | hosts that got a bandwidth meter (burst, police) |
+| actions | 0 ± 0 | 2.333 ± 1.155 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 40.767 ± 26.346 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 21 ± 2.646 | flow rules the app installed during the phase (after only) |
+
+## te (3 runs)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 17.903 ± 0.651 | 20.983 ± 2.795 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 32.517 ± 2.505 | 19.303 ± 11.913 | mean UDP loss over the measured flows, percent |
+| jain | 0.849 ± 0.014 | 0.932 ± 0.047 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 1.06 ± 0.062 | 1.827 ± 0.987 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 667.409 ± 92.043 | 338.12 ± 47.19 | average RTT of the probe ping, ms |
+| ping_loss | 11.25 ± 2.5 | 2.083 ± 1.909 | probe ping loss, percent |
+| actions | 0 ± 0 | 5 ± 0 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 32.1 ± 10.551 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 25 ± 0 | flow rules the app installed during the phase (after only) |
+
+## te+police (3 runs)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 21.03 ± 2.733 | 28.193 ± 0.76 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 60.13 ± 2.445 | 35.837 ± 7.571 | mean UDP loss over the measured flows, percent |
+| jain | 0.628 ± 0.027 | 0.877 ± 0.131 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.243 ± 0.064 | 1.92 ± 0.843 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 436.683 ± 115.708 | 550.52 ± 621.181 | average RTT of the probe ping, ms |
+| ping_loss | 62.5 ± 3.75 | 17.083 ± 19.777 | probe ping loss, percent |
+| metered | 0 ± 0 | 8 ± 0 | hosts that got a bandwidth meter (burst, police) |
+| actions | 0 ± 0 | 13.333 ± 1.528 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 62.767 ± 25.466 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 86.333 ± 22.189 | flow rules the app installed during the phase (after only) |
+
+figures in results/runs/final/plots
+k=4: 20 switches (4 core), 32 hosts, 32 fabric links
+oversubscription edge 20:1, agg 1:1, pod 20:1 (ports only 2:1)
+rep 1 pingall loss %: 0.0
+*** rep 1 hard_before: 40 s of traffic
+*** rep 1 hard_after: 40 s of traffic
+1795572804.59 app START ddos poll 2 s, police fixed, detect fixed rule on every host
+1795572816.61 ddos BLOCK h21 2496 pkt/s avg 162 B at e6 port 3
+1795572866.63 ddos UNBLOCK h21 quiet for 10 s
+*** hard: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 burst_before: 40 s of traffic
+*** rep 1 burst_after: 40 s of traffic
+1795572939.74 app START police poll 2 s, police fixed, detect fixed rule on every host
+1795572953.76 police METER h13 5.6 Mbit/s > 5, meter 1 on e4
+1795572953.77 police METER h17 5.8 Mbit/s > 5, meter 1 on e5
+1795573001.76 police RELEASE h13 below 70% of limit for 10 s
+1795573003.76 police RELEASE h17 below 70% of limit for 10 s
+*** burst: own rules left after quiet period: 0, after app exit: 0
+# Results: mean ± sample standard deviation over repeat runs
+
+## burst (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 6.29 | 4.86 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 0 | 22.74 | mean UDP loss over the measured flows, percent |
+| jain | 1 | 1 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 6.29 | 4.86 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.285 | 20.205 | average RTT of the probe ping, ms |
+| ping_loss | 0 | 0 | probe ping loss, percent |
+| heavy_goodput | 6.29 | 4.86 | goodput of the steady heavy user, Mbit/s (burst) |
+| metered | 0 | 2 | hosts that got a bandwidth meter (burst, police) |
+| actions | 0 | 2 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 17.5 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 2 | flow rules the app installed during the phase (after only) |
+
+## hard (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 4.2 | 4.2 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 0 | 0 | mean UDP loss over the measured flows, percent |
+| jain | 1 | 1 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 2.1 | 2.1 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.197 | 20.288 | average RTT of the probe ping, ms |
+| ping_loss | 0 | 0 | probe ping loss, percent |
+| flood_goodput | 2.33 | 2.32 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| blocked | 0 | 0 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 | 1 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| voip_goodput | 3.15 | 0 | goodput of the VoIP-like legitimate host, Mbit/s (hard) |
+| actions | 0 | 1 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 19.5 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 1 | flow rules the app installed during the phase (after only) |
+
+figures: python3 analyse.py results/runs/final_old_s1
+k=4: 20 switches (4 core), 32 hosts, 32 fabric links
+oversubscription edge 20:1, agg 1:1, pod 20:1 (ports only 2:1)
+rep 1 pingall loss %: 0.0
+*** rep 1 hard_before: 40 s of traffic
+*** rep 1 hard_after: 40 s of traffic
+1795573144.16 app START ddos poll 2 s, police fixed, detect fixed rule on every host
+1795573156.18 ddos BLOCK h21 2610 pkt/s avg 162 B at e6 port 3
+1795573206.18 ddos UNBLOCK h21 quiet for 10 s
+*** hard: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 burst_before: 40 s of traffic
+*** rep 1 burst_after: 40 s of traffic
+1795573279.34 app START police poll 2 s, police fixed, detect fixed rule on every host
+1795573293.36 police METER h13 5.8 Mbit/s > 5, meter 1 on e4
+1795573293.36 police METER h17 5.8 Mbit/s > 5, meter 1 on e5
+1795573341.36 police RELEASE h13 below 70% of limit for 10 s
+1795573343.36 police RELEASE h17 below 70% of limit for 10 s
+*** burst: own rules left after quiet period: 0, after app exit: 0
+# Results: mean ± sample standard deviation over repeat runs
+
+## burst (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 6.29 | 4.86 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 0 | 22.74 | mean UDP loss over the measured flows, percent |
+| jain | 1 | 1 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 6.29 | 4.86 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.268 | 20.26 | average RTT of the probe ping, ms |
+| ping_loss | 0 | 0 | probe ping loss, percent |
+| heavy_goodput | 6.29 | 4.86 | goodput of the steady heavy user, Mbit/s (burst) |
+| metered | 0 | 2 | hosts that got a bandwidth meter (burst, police) |
+| actions | 0 | 2 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 16.7 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 2 | flow rules the app installed during the phase (after only) |
+
+## hard (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 4.2 | 4.2 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 0 | 0 | mean UDP loss over the measured flows, percent |
+| jain | 1 | 1 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 2.1 | 2.1 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.162 | 20.261 | average RTT of the probe ping, ms |
+| ping_loss | 0 | 0 | probe ping loss, percent |
+| flood_goodput | 2.33 | 2.33 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| blocked | 0 | 0 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 | 1 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| voip_goodput | 3.15 | 0 | goodput of the VoIP-like legitimate host, Mbit/s (hard) |
+| actions | 0 | 1 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 17.8 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 1 | flow rules the app installed during the phase (after only) |
+
+figures: python3 analyse.py results/runs/final_old_s2
+k=4: 20 switches (4 core), 32 hosts, 32 fabric links
+oversubscription edge 20:1, agg 1:1, pod 20:1 (ports only 2:1)
+rep 1 pingall loss %: 0.0
+*** rep 1 hard_before: 40 s of traffic
+*** rep 1 hard_after: 40 s of traffic
+1795573484.42 app START ddos poll 2 s, police fixed, detect fixed rule on every host
+1795573496.44 ddos BLOCK h21 2650 pkt/s avg 162 B at e6 port 3
+1795573546.44 ddos UNBLOCK h21 quiet for 10 s
+*** hard: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 burst_before: 40 s of traffic
+*** rep 1 burst_after: 40 s of traffic
+1795573619.55 app START police poll 2 s, police fixed, detect fixed rule on every host
+1795573633.57 police METER h13 5.9 Mbit/s > 5, meter 1 on e4
+1795573633.58 police METER h17 5.8 Mbit/s > 5, meter 1 on e5
+1795573681.58 police RELEASE h13 below 70% of limit for 10 s
+1795573681.58 police RELEASE h17 below 70% of limit for 10 s
+*** burst: own rules left after quiet period: 0, after app exit: 0
+# Results: mean ± sample standard deviation over repeat runs
+
+## burst (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 6.29 | 4.86 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 0 | 22.74 | mean UDP loss over the measured flows, percent |
+| jain | 1 | 1 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 6.29 | 4.86 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.28 | 20.267 | average RTT of the probe ping, ms |
+| ping_loss | 0 | 0 | probe ping loss, percent |
+| heavy_goodput | 6.29 | 4.86 | goodput of the steady heavy user, Mbit/s (burst) |
+| metered | 0 | 2 | hosts that got a bandwidth meter (burst, police) |
+| actions | 0 | 2 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 17.7 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 2 | flow rules the app installed during the phase (after only) |
+
+## hard (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 4.2 | 4.2 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 0 | 0 | mean UDP loss over the measured flows, percent |
+| jain | 1 | 1 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 2.1 | 2.1 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.102 | 20.317 | average RTT of the probe ping, ms |
+| ping_loss | 0 | 0 | probe ping loss, percent |
+| flood_goodput | 2.33 | 2.32 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| blocked | 0 | 0 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 | 1 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| voip_goodput | 3.15 | 0 | goodput of the VoIP-like legitimate host, Mbit/s (hard) |
+| actions | 0 | 1 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 16.4 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 1 | flow rules the app installed during the phase (after only) |
+
+figures: python3 analyse.py results/runs/final_old_s3
+# Results: mean ± sample standard deviation over repeat runs
+
+## burst (3 runs)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 6.29 ± 0 | 4.86 ± 0 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 0 ± 0 | 22.74 ± 0 | mean UDP loss over the measured flows, percent |
+| jain | 1 ± 0 | 1 ± 0 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 6.29 ± 0 | 4.86 ± 0 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.278 ± 0.009 | 20.244 ± 0.034 | average RTT of the probe ping, ms |
+| ping_loss | 0 ± 0 | 0 ± 0 | probe ping loss, percent |
+| heavy_goodput | 6.29 ± 0 | 4.86 ± 0 | goodput of the steady heavy user, Mbit/s (burst) |
+| metered | 0 ± 0 | 2 ± 0 | hosts that got a bandwidth meter (burst, police) |
+| actions | 0 ± 0 | 2 ± 0 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 17.3 ± 0.529 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 2 ± 0 | flow rules the app installed during the phase (after only) |
+
+## hard (3 runs)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 4.2 ± 0 | 4.2 ± 0 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 0 ± 0 | 0 ± 0 | mean UDP loss over the measured flows, percent |
+| jain | 1 ± 0 | 1 ± 0 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 2.1 ± 0 | 2.1 ± 0 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.154 ± 0.048 | 20.289 ± 0.028 | average RTT of the probe ping, ms |
+| ping_loss | 0 ± 0 | 0 ± 0 | probe ping loss, percent |
+| flood_goodput | 2.33 ± 0 | 2.33 ± 0 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| blocked | 0 ± 0 | 0 ± 0 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 ± 0 | 1 ± 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| voip_goodput | 3.15 ± 0 | 0 ± 0 | goodput of the VoIP-like legitimate host, Mbit/s (hard) |
+| actions | 0 ± 0 | 1 ± 0 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 17.9 ± 1.552 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 1 ± 0 | flow rules the app installed during the phase (after only) |
+
+figures in results/runs/final_old/plots
+k=6: 45 switches (9 core), 54 hosts, 108 fabric links
+oversubscription edge 10:1, agg 1:1, pod 10:1 (ports only 1:1)
+rep 1 pingall loss %: 0.0
+*** rep 1 te_before: 40 s of traffic
+*** rep 1 te_after: 40 s of traffic
+1795573939.88 app START te poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795573953.91 te REROUTE h1>h46 a3-c7 at 100%: e1-a3-c7-a18-e16 -> e1-a2-c4-a17-e16 (max 48%)
+1795573953.92 te REROUTE h2>h47 c7-a18 at 87%: e1-a3-c7-a18-e16 -> e1-a3-c8-a18-e16 (max 48%)
+1795573955.92 te REROUTE h5>h50 a3-c7 at 100%: e2-a3-c7-a18-e17 -> e2-a1-c1-a16-e17 (max 44%)
+1795573955.92 te REROUTE h4>h49 c7-a18 at 100%: e2-a3-c7-a18-e17 -> e2-a3-c9-a18-e17 (max 44%)
+1795573957.92 te REROUTE h11>h53 a5-c6 at 86%: e4-a5-c6-a17-e18 -> e4-a4-c3-a16-e18 (max 44%)
+1795573973.92 te RESTORE h1>h46 a3-c7 has room
+1795573973.93 te RESTORE h5>h50 a3-c7 has room
+1795573975.92 te RESTORE h2>h47 c7-a18 has room
+1795573975.93 te RESTORE h4>h49 c7-a18 has room
+1795573977.92 te REROUTE h2>h47 c8-a18 at 86%: e1-a3-c8-a18-e16 -> e1-a1-c2-a16-e16 (max 44%)
+1795573977.92 te REROUTE h4>h49 a3-c8 at 86%: e2-a3-c8-a18-e17 -> e2-a2-c5-a17-e17 (max 44%)
+1795573981.91 te REROUTE h1>h46 a3-c7 at 86%: e1-a3-c7-a18-e16 -> e1-a2-c4-a17-e16 (max 43%)
+1795573981.91 te REROUTE h5>h50 c7-a18 at 86%: e2-a3-c7-a18-e17 -> e2-a1-c1-a16-e17 (max 43%)
+1795573995.92 te RESTORE h2>h47 flow ended
+1795573995.93 te RESTORE h4>h49 flow ended
+1795573999.93 te RESTORE h1>h46 flow ended
+1795573999.95 te RESTORE h5>h50 flow ended
+1795574001.92 te RESTORE h11>h53 flow ended
+*** te: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 ddos_before: 40 s of traffic
+*** rep 1 ddos_after: 40 s of traffic
+1795574075.01 app START ddos poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795574089.03 ddos NORMAL h28 P=0.00 (pps=2583, over_s=6, growth=31.242)
+1795574091.04 ddos NORMAL h19 P=0.00 (over_s=6, growth=2.155, dst_share=0.5)
+1795574091.04 ddos NORMAL h20 P=0.00 (over_s=6, growth=2.155, dst_share=0.5)
+1795574097.06 ddos BLOCK h37 P=1.00 (avg_bytes=106, over_s=6, growth=4.897) at e13 port 4, hold 10 s
+1795574097.07 ddos BLOCK h40 P=1.00 (avg_bytes=106, over_s=6, growth=5.137) at e14 port 4, hold 10 s
+1795574139.04 ddos UNBLOCK h37 below 0.5 x threshold for 10 s
+1795574139.04 ddos UNBLOCK h40 below 0.5 x threshold for 10 s
+*** ddos: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 ddos+te+police_before: 40 s of traffic
+*** rep 1 ddos+te+police_after: 40 s of traffic
+1795574210.18 app START ddos,police,te poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795574222.2 ddos NORMAL h28 P=0.00 (pps=2052.8, over_s=6, growth=24.831)
+1795574222.2 police NO_METER h28 24.8 Mbit/s, busiest link - at 0%
+1795574222.21 te REROUTE h14>h47 c8-a18 at 83%: e5-a6-c8-a18-e16 -> e5-a5-c5-a17-e16 (max 32%)
+1795574222.21 te REROUTE h1>h46 c7-a18 at 81%: e1-a3-c7-a18-e16 -> e1-a1-c3-a16-e16 (max 45%)
+1795574224.2 ddos NORMAL h4 P=0.00 (over_s=6, growth=3.941, n_dst=1)
+1795574224.2 ddos NORMAL h5 P=0.00 (over_s=6, growth=3.941, n_dst=1)
+1795574224.2 ddos NORMAL h10 P=0.00 (over_s=6, growth=4.143, n_dst=1)
+1795574224.2 ddos NORMAL h11 P=0.00 (over_s=6, growth=4.141, n_dst=1)
+1795574224.2 ddos NORMAL h13 P=0.00 (pps=2628.5, over_s=6, fan_in=4)
+1795574224.2 ddos NORMAL h14 P=0.00 (over_s=6, dst_share=0.153, growth=3.181)
+1795574224.2 ddos NORMAL h15 P=0.00 (over_s=6, growth=3.181, n_dst=1)
+1795574224.21 police METER h4 3.9 Mbit/s, c7-a18 at 100%, fair share 2.7, meter 2.7 Mbit/s
+1795574224.22 police METER h5 3.9 Mbit/s, c7-a18 at 100%, fair share 2.7, meter 2.7 Mbit/s
+1795574224.22 police NO_METER h10 4.1 Mbit/s, within its fair share 4.0 of c6-a17
+1795574224.22 police NO_METER h11 4.1 Mbit/s, within its fair share 4.0 of c6-a17
+1795574224.22 police METER h13 31.8 Mbit/s, c8-a18 at 100%, fair share 8.0, meter 15.9 Mbit/s
+1795574224.22 police NO_METER h14 3.2 Mbit/s, busiest link c5-a17 at 8%
+1795574224.22 police NO_METER h15 3.2 Mbit/s, busiest link c1-a16 at 32%
+1795574224.23 te REROUTE h2>h47 c7-a18 at 100%: e1-a3-c7-a18-e16 -> e1-a2-c4-a17-e16 (max 48%)
+1795574224.24 te REROUTE h20>h46 a18-e16 at 99%: e7-a9-c9-a18-e16 -> e7-a7-c2-a16-e16 (max 29%)
+1795574226.24 ddos NORMAL h1 P=0.00 (over_s=6, fan_in=4, dst_share=0.2415)
+1795574226.24 ddos NORMAL h2 P=0.00 (over_s=6, growth=4.314, n_dst=1)
+1795574226.24 ddos NORMAL h19 P=0.00 (over_s=6, fan_in=4, dst_share=0.1175)
+1795574226.24 ddos NORMAL h20 P=0.00 (over_s=6, fan_in=4, dst_share=0.1175)
+1795574226.24 police NO_METER h1 4.3 Mbit/s, busiest link c3-a16 at 23%
+1795574226.24 police NO_METER h2 4.3 Mbit/s, busiest link a17-e16 at 19%
+1795574226.24 police NO_METER h19 2.2 Mbit/s, within its fair share 2.2 of a18-e16
+1795574226.24 police NO_METER h20 2.2 Mbit/s, busiest link a16-e16 at 21%
+1795574226.26 police DECREASE h13 e5-a6 at 100%: 15.9 -> 8.0 Mbit/s (share 8.0)
+1795574226.28 te REROUTE h4>h49 a3-c7 at 100%: e2-a3-c7-a18-e17 -> e2-a2-c4-a17-e17 (max 52%)
+1795574226.28 te REROUTE h19>h46 a18-e16 at 100%: e7-a9-c9-a18-e16 -> e7-a8-c5-a17-e16 (max 41%)
+1795574228.22 te REROUTE h5>h50 a3-c7 at 100%: e2-a3-c7-a18-e17 -> e2-a2-c4-a17-e17 (max 67%)
+1795574228.22 te REROUTE h11>h53 c6-a17 at 88%: e4-a5-c6-a17-e18 -> e4-a4-c2-a16-e18 (max 58%)
+1795574230.26 te REROUTE h10>h52 c6-a17 at 93%: e4-a5-c6-a17-e18 -> e4-a6-c9-a18-e18 (max 64%)
+1795574232.21 ddos BLOCK h37 P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e13 port 4, hold 10 s
+1795574232.21 police DECREASE h13 a16-e16 at 86%: 8.5 -> 4.2 Mbit/s (share 1.6)
+1795574234.23 ddos BLOCK h40 P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e14 port 4, hold 10 s
+1795574234.23 police DECREASE h4 c4-a17 at 89%: 4.5 -> 2.7 Mbit/s (share 2.7)
+1795574234.24 police DECREASE h5 c4-a17 at 89%: 4.3 -> 2.7 Mbit/s (share 2.7)
+1795574234.25 police DECREASE h13 a16-e16 at 98%: 4.2 -> 2.1 Mbit/s (share 1.6)
+1795574234.27 te REROUTE h15>h50 c1-a16 at 88%: e5-a4-c1-a16-e17 -> e5-a6-c7-a18-e17 (max 68%)
+1795574236.23 police METER h1 4.3 Mbit/s, a16-e16 at 100%, fair share 1.6, meter 2.2 Mbit/s
+1795574236.24 police METER h2 4.3 Mbit/s, c4-a17 at 98%, fair share 2.7, meter 2.7 Mbit/s
+1795574236.25 police METER h20 2.2 Mbit/s, a16-e16 at 100%, fair share 1.6, meter 1.6 Mbit/s
+1795574236.28 te REROUTE h37>h46 a16-e16 at 100%: e13-a13-c3-a16-e16 -> e13-a15-c8-a18-e16 (max 43%)
+1795574238.22 police DECREASE h1 a16-e16 at 100%: 2.2 -> 2.0 Mbit/s (share 2.0)
+1795574238.25 te REROUTE h13>h46 e5-a4 at 100%: e5-a4-c1-a16-e16 -> e5-a6-c8-a18-e16 (max 72%)
+1795574238.25 te REROUTE h40>h46 a17-e16 at 84%: e14-a14-c6-a17-e16 -> e14-a13-c1-a16-e16 (max 74%)
+1795574240.22 police DECREASE h13 a16-e16 at 100%: 4.8 -> 2.4 Mbit/s (share 1.6)
+1795574240.23 police DECREASE h1 a16-e16 at 100%: 2.0 -> 1.6 Mbit/s (share 1.6)
+1795574240.24 police DECREASE h20 a16-e16 at 100%: 2.0 -> 1.6 Mbit/s (share 1.6)
+1795574244.23 police METER h14 3.2 Mbit/s, a16-e16 at 100%, fair share 2.0, meter 2.0 Mbit/s
+1795574246.27 te RESTORE h20>h46 a18-e16 has room
+1795574246.29 te RESTORE h19>h46 a18-e16 has room
+1795574246.31 te RESTORE h5>h50 a3-c7 has room
+1795574246.33 te RESTORE h37>h46 flow ended
+1795574248.26 te RESTORE h4>h49 a3-c7 has room
+1795574248.28 te RESTORE h40>h46 flow ended
+1795574252.27 te RESTORE h11>h53 c6-a17 has room
+1795574252.28 te RESTORE h10>h52 c6-a17 has room
+1795574254.25 police DECREASE h13 e5-a6 at 83%: 5.4 -> 4.8 Mbit/s (share 4.8)
+1795574256.24 police DECREASE h4 c5-a17 at 84%: 4.5 -> 4.0 Mbit/s (share 4.0)
+1795574256.26 police DECREASE h5 c5-a17 at 84%: 4.7 -> 4.0 Mbit/s (share 4.0)
+1795574256.31 te REROUTE h5>h50 c5-a17 at 84%: e2-a2-c5-a17-e17 -> e2-a1-c2-a16-e17 (max 63%)
+1795574258.21 police DECREASE h1 a16-e16 at 86%: 4.0 -> 2.9 Mbit/s (share 2.9)
+1795574258.22 police DECREASE h20 a16-e16 at 86%: 2.5 -> 2.1 Mbit/s (share 2.1)
+1795574258.22 police DECREASE h14 a16-e16 at 86%: 3.5 -> 2.9 Mbit/s (share 2.9)
+1795574258.24 te REROUTE h4>h49 a17-e17 at 85%: e2-a2-c5-a17-e17 -> e2-a1-c2-a16-e17 (max 53%)
+1795574260.23 police RELEASE h2 meter above demand 3.4 Mbit/s for 10 s
+1795574266.22 te RESTORE h5>h50 flow ended
+1795574268.24 te RESTORE h4>h49 flow ended
+1795574270.22 police RELEASE h4 meter above demand 0.0 Mbit/s for 10 s
+1795574270.23 police RELEASE h5 meter above demand 0.0 Mbit/s for 10 s
+1795574270.24 police RELEASE h1 meter above demand 0.0 Mbit/s for 10 s
+1795574270.25 police RELEASE h20 meter above demand 0.0 Mbit/s for 10 s
+1795574270.25 police RELEASE h14 meter above demand 0.0 Mbit/s for 10 s
+1795574270.27 te RESTORE h1>h46 flow ended
+1795574272.21 te RESTORE h14>h47 flow ended
+1795574272.22 te RESTORE h2>h47 flow ended
+1795574272.23 te RESTORE h15>h50 flow ended
+1795574272.24 te RESTORE h13>h46 flow ended
+1795574274.2 ddos UNBLOCK h37 below 0.5 x threshold for 10 s
+1795574274.21 police RELEASE h13 meter above demand 0.0 Mbit/s for 10 s
+1795574276.2 ddos UNBLOCK h40 below 0.5 x threshold for 10 s
+*** ddos+te+police: own rules left after quiet period: 1, after app exit: 0
+# Results: mean ± sample standard deviation over repeat runs
+
+## ddos (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 4.2 | 4.2 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 0 | 0 | mean UDP loss over the measured flows, percent |
+| jain | 1 | 1 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 2.1 | 2.1 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.298 | 20.397 | average RTT of the probe ping, ms |
+| ping_loss | 0 | 0 | probe ping loss, percent |
+| flood_goodput | 8.38 | 0.04 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 5.14 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| blocked | 0 | 2 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 | 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| actions | 0 | 2 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 32.7 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 2 | flow rules the app installed during the phase (after only) |
+
+## ddos+te+police (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 27.78 | 35.18 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 47.14 | 20.38 | mean UDP loss over the measured flows, percent |
+| jain | 0.706 | 0.944 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.49 | 1.86 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 99.341 | 269.195 | average RTT of the probe ping, ms |
+| ping_loss | 21.25 | 10 | probe ping loss, percent |
+| flood_goodput | 4.7 | 0.29 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 5.1 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| blocked | 0 | 2 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 | 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| metered | 0 | 7 | hosts that got a bandwidth meter (burst, police) |
+| actions | 0 | 24 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 72.2 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 139 | flow rules the app installed during the phase (after only) |
+
+## te (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 19.02 | 25.2 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 26.89 | 0 | mean UDP loss over the measured flows, percent |
+| jain | 0.83 | 1 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.88 | 4.2 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.262 | 20.3 | average RTT of the probe ping, ms |
+| ping_loss | 0 | 0 | probe ping loss, percent |
+| actions | 0 | 9 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 37.2 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 45 | flow rules the app installed during the phase (after only) |
+
+figures: python3 analyse.py results/runs/k6_s1
+k=6: 45 switches (9 core), 54 hosts, 108 fabric links
+oversubscription edge 10:1, agg 1:1, pod 10:1 (ports only 1:1)
+rep 1 pingall loss %: 0.0
+*** rep 1 te_before: 40 s of traffic
+*** rep 1 te_after: 40 s of traffic
+1795574553.53 app START te poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795574567.56 te REROUTE h1>h46 c7-a18 at 100%: e1-a3-c7-a18-e16 -> e1-a2-c4-a17-e16 (max 48%)
+1795574567.56 te REROUTE h2>h47 a3-c7 at 98%: e1-a3-c7-a18-e16 -> e1-a3-c8-a18-e16 (max 48%)
+1795574569.56 te REROUTE h5>h50 c7-a18 at 100%: e2-a3-c7-a18-e17 -> e2-a1-c1-a16-e17 (max 44%)
+1795574569.56 te REROUTE h4>h49 a3-c7 at 100%: e2-a3-c7-a18-e17 -> e2-a2-c5-a17-e17 (max 44%)
+1795574571.58 te REROUTE h11>h53 a17-e18 at 86%: e4-a5-c6-a17-e18 -> e4-a4-c3-a16-e18 (max 44%)
+1795574573.56 te REROUTE h10>h52 e4-a5 at 86%: e4-a5-c6-a17-e18 -> e4-a6-c9-a18-e18 (max 44%)
+1795574587.57 te RESTORE h1>h46 c7-a18 has room
+1795574587.58 te RESTORE h2>h47 a3-c7 has room
+1795574587.59 te RESTORE h5>h50 c7-a18 has room
+1795574587.61 te RESTORE h4>h49 a3-c7 has room
+1795574591.59 te RESTORE h11>h53 a17-e18 has room
+1795574591.6 te RESTORE h10>h52 e4-a5 has room
+1795574593.57 te REROUTE h1>h46 c7-a18 at 87%: e1-a3-c7-a18-e16 -> e1-a1-c2-a16-e16 (max 46%)
+1795574593.57 te REROUTE h5>h50 e2-a3 at 82%: e2-a3-c7-a18-e17 -> e2-a2-c4-a17-e17 (max 59%)
+1795574595.57 te REROUTE h2>h47 c7-a18 at 100%: e1-a3-c7-a18-e16 -> e1-a2-c5-a17-e16 (max 45%)
+1795574595.57 te REROUTE h4>h49 a3-c7 at 100%: e2-a3-c7-a18-e17 -> e2-a1-c1-a16-e17 (max 45%)
+1795574599.56 te REROUTE h10>h52 a5-c6 at 86%: e4-a5-c6-a17-e18 -> e4-a4-c3-a16-e18 (max 52%)
+1795574601.57 te REROUTE h11>h53 e4-a5 at 86%: e4-a5-c6-a17-e18 -> e4-a6-c8-a18-e18 (max 46%)
+1795574611.59 te RESTORE h5>h50 flow ended
+1795574611.6 te RESTORE h11>h53 flow ended
+1795574613.57 te RESTORE h1>h46 flow ended
+1795574613.58 te RESTORE h2>h47 flow ended
+1795574613.59 te RESTORE h4>h49 flow ended
+1795574615.57 te RESTORE h10>h52 flow ended
+*** te: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 ddos_before: 40 s of traffic
+k=6: 45 switches (9 core), 54 hosts, 108 fabric links
+oversubscription edge 10:1, agg 1:1, pod 10:1 (ports only 1:1)
+rep 1 pingall loss %: 0.0
+*** rep 1 te_before: 40 s of traffic
+*** rep 1 te_after: 40 s of traffic
+1795581222.47 app START te poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795581236.54 te REROUTE h4>h49 c4-a17 at 93%: e2-a2-c4-a17-e17 -> e2-a1-c2-a16-e17 (max 44%)
+1795581236.54 te REROUTE h1>h46 c7-a18 at 87%: e1-a3-c7-a18-e16 -> e1-a1-c3-a16-e16 (max 49%)
+1795581238.54 te REROUTE h11>h53 c4-a17 at 100%: e4-a5-c4-a17-e18 -> e4-a6-c8-a18-e18 (max 44%)
+1795581238.55 te REROUTE h10>h52 a5-c4 at 86%: e4-a5-c4-a17-e18 -> e4-a5-c6-a17-e18 (max 44%)
+1795581240.53 te REROUTE h5>h50 c4-a17 at 100%: e2-a2-c4-a17-e17 -> e2-a3-c9-a18-e17 (max 44%)
+1795581258.54 te RESTORE h4>h49 c4-a17 has room
+1795581258.58 te RESTORE h11>h53 c4-a17 has room
+1795581258.62 te RESTORE h10>h52 a5-c4 has room
+1795581258.65 te RESTORE h5>h50 c4-a17 has room
+1795581264.52 te REROUTE h10>h52 e4-a5 at 86%: e4-a5-c4-a17-e18 -> e4-a4-c1-a16-e18 (max 51%)
+1795581264.52 te REROUTE h5>h50 a2-c4 at 81%: e2-a2-c4-a17-e17 -> e2-a3-c9-a18-e17 (max 49%)
+1795581266.52 te REROUTE h4>h49 c4-a17 at 100%: e2-a2-c4-a17-e17 -> e2-a1-c2-a16-e17 (max 46%)
+1795581266.53 te REROUTE h11>h53 a5-c4 at 86%: e4-a5-c4-a17-e18 -> e4-a6-c8-a18-e18 (max 43%)
+1795581282.54 te RESTORE h10>h52 flow ended
+1795581282.57 te RESTORE h5>h50 flow ended
+1795581284.53 te RESTORE h1>h46 flow ended
+1795581284.55 te RESTORE h4>h49 flow ended
+1795581284.57 te RESTORE h11>h53 flow ended
+*** te: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 ddos_before: 40 s of traffic
+*** rep 1 ddos_after: 40 s of traffic
+1795581357.73 app START ddos poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795581369.77 ddos NORMAL h28 P=0.00 (pps=2132.2, over_s=6, growth=25.791)
+1795581373.78 ddos NORMAL h19 P=0.00 (over_s=6, growth=2.157, dst_share=0.4998)
+1795581373.78 ddos NORMAL h20 P=0.00 (over_s=6, growth=2.157, dst_share=0.5002)
+1795581381.79 ddos BLOCK h37 P=1.00 (avg_bytes=106, over_s=6, growth=6.119) at e13 port 4, hold 10 s
+1795581381.8 ddos BLOCK h40 P=1.00 (avg_bytes=106, over_s=6, growth=6.303) at e14 port 4, hold 10 s
+*** ddos: own rules left after quiet period: 2, after app exit: 0
+*** rep 1 ddos+te+police_before: 40 s of traffic
+*** rep 1 ddos+te+police_after: 40 s of traffic
+1795581493.15 app START ddos,police,te poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795581505.2 ddos NORMAL h13 P=0.00 (over_s=6, pps=2000.7, fan_in=4)
+1795581505.22 police METER h13 24.2 Mbit/s, c4-a17 at 81%, fair share 1.3, meter 12.1 Mbit/s
+1795581505.23 te REROUTE h5>h50 c4-a17 at 81%: e2-a2-c4-a17-e17 -> e2-a1-c1-a16-e17 (max 52%)
+1795581507.2 ddos NORMAL h1 P=0.00 (over_s=6, fan_in=4, dst_share=0.2338)
+1795581507.2 ddos NORMAL h2 P=0.00 (over_s=6, growth=4.211, n_dst=1)
+1795581507.2 ddos NORMAL h4 P=0.00 (over_s=6, growth=4.312, n_dst=1)
+1795581507.2 ddos NORMAL h5 P=0.00 (over_s=6, growth=4.312, n_dst=1)
+1795581507.2 ddos NORMAL h10 P=0.00 (over_s=6, growth=4.314, n_dst=1)
+1795581507.2 ddos NORMAL h11 P=0.00 (over_s=6, growth=4.314, n_dst=1)
+1795581507.2 ddos NORMAL h14 P=0.00 (over_s=6, dst_share=0.0847, growth=3.236)
+1795581507.2 ddos NORMAL h15 P=0.00 (over_s=6, growth=3.236, n_dst=1)
+1795581507.2 ddos NORMAL h19 P=0.00 (over_s=6, fan_in=4, dst_share=0.1288)
+1795581507.2 ddos NORMAL h20 P=0.00 (over_s=6, fan_in=4, dst_share=0.1289)
+1795581507.2 ddos NORMAL h28 P=0.00 (pps=2373.5, over_s=6, growth=28.71)
+1795581507.21 police METER h1 4.2 Mbit/s, c7-a18 at 89%, fair share 1.6, meter 2.1 Mbit/s
+1795581507.22 police METER h2 4.2 Mbit/s, c7-a18 at 89%, fair share 1.6, meter 2.1 Mbit/s
+1795581507.23 police METER h4 4.3 Mbit/s, c4-a17 at 100%, fair share 1.6, meter 2.2 Mbit/s
+1795581507.23 police NO_METER h5 4.3 Mbit/s, busiest link c1-a16 at 9%
+1795581507.24 police METER h10 4.3 Mbit/s, c4-a17 at 100%, fair share 1.6, meter 2.2 Mbit/s
+1795581507.25 police METER h11 4.3 Mbit/s, c4-a17 at 100%, fair share 1.6, meter 2.2 Mbit/s
+1795581507.25 police NO_METER h14 3.2 Mbit/s, within its fair share 3.2 of e5-a5
+1795581507.25 police METER h15 3.2 Mbit/s, c7-a18 at 89%, fair share 1.6, meter 1.6 Mbit/s
+1795581507.26 police METER h19 2.2 Mbit/s, c7-a18 at 89%, fair share 1.6, meter 1.6 Mbit/s
+1795581507.27 police METER h20 2.2 Mbit/s, c7-a18 at 89%, fair share 1.6, meter 1.6 Mbit/s
+1795581507.27 police NO_METER h28 28.7 Mbit/s, busiest link - at 0%
+1795581507.27 police DECREASE h13 e5-a5 at 100%: 12.1 -> 6.1 Mbit/s (share 4.8)
+1795581507.33 te REROUTE h4>h49 c4-a17 at 100%: e2-a2-c4-a17-e17 -> e2-a1-c2-a16-e17 (max 55%)
+1795581507.33 te REROUTE h11>h53 a5-c4 at 100%: e4-a5-c4-a17-e18 -> e4-a4-c3-a16-e18 (max 43%)
+1795581509.23 te LINK_LOST c4-a17 LLDP lost but port up: congestion, not a failure
+1795581509.23 police DECREASE h13 a5-c4 at 100%: 6.1 -> 3.0 Mbit/s (share 2.0)
+1795581509.25 police DECREASE h1 c7-a18 at 100%: 2.1 -> 1.6 Mbit/s (share 1.6)
+1795581509.27 police DECREASE h2 c7-a18 at 100%: 2.1 -> 1.6 Mbit/s (share 1.6)
+1795581509.3 police DECREASE h10 a5-c4 at 100%: 2.2 -> 2.0 Mbit/s (share 2.0)
+1795581509.32 police DECREASE h11 a5-c4 at 100%: 2.2 -> 2.0 Mbit/s (share 2.0)
+1795581509.34 police DECREASE h15 c7-a18 at 100%: 1.6 -> 1.6 Mbit/s (share 1.6)
+1795581509.38 te REROUTE h10>h52 a5-c4 at 100%: e4-a5-c4-a11-c6-a17-e18 -> e4-a4-c3-a16-e18 (max 41%)
+1795581509.38 te REROUTE h2>h47 c7-a18 at 100%: e1-a3-c7-a18-e16 -> e1-a1-c2-a16-e16 (max 44%)
+1795581511.33 te REROUTE h14>h47 e5-a5 at 100%: e5-a5-c4-a11-c6-a17-e16 -> e5-a4-c3-a16-e16 (max 28%)
+1795581511.34 te REROUTE h1>h46 c7-a18 at 100%: e1-a3-c7-a18-e16 -> e1-a1-c2-a16-e16 (max 60%)
+1795581513.24 te LINK_LOST a5-c4 LLDP lost but port up: congestion, not a failure
+1795581513.24 police DECREASE h13 a18-e16 at 88%: 4.8 -> 2.4 Mbit/s (share 1.3)
+1795581513.27 police DECREASE h1 a18-e16 at 88%: 1.6 -> 1.3 Mbit/s (share 1.3)
+1795581513.44 police DECREASE h19 a18-e16 at 88%: 1.6 -> 1.3 Mbit/s (share 1.3)
+1795581513.46 police DECREASE h20 a18-e16 at 88%: 1.6 -> 1.3 Mbit/s (share 1.3)
+1795581513.52 te REROUTE h20>h46 a18-e16 at 88%: e7-a9-c7-a12-c9-a18-e16 -> e7-a7-c3-a16-e16 (max 44%)
+1795581515.21 police DECREASE h13 a18-e16 at 95%: 2.4 -> 1.6 Mbit/s (share 1.6)
+1795581515.43 te REROUTE h19>h46 a18-e16 at 95%: e7-a9-c7-a12-c9-a18-e16 -> e7-a7-c1-a16-e16 (max 64%)
+1795581517.21 ddos BLOCK h37 P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e13 port 4, hold 10 s
+1795581517.22 ddos BLOCK h40 P=1.00 (avg_bytes=106, dst_share=0, over_s=6) at e14 port 4, hold 10 s
+1795581517.23 police METER h14 3.2 Mbit/s, a18-e16 at 100%, fair share 2.0, meter 2.0 Mbit/s
+1795581517.26 police DECREASE h2 c2-a16 at 100%: 2.6 -> 2.0 Mbit/s (share 2.0)
+1795581517.28 police DECREASE h4 c2-a16 at 100%: 4.2 -> 2.1 Mbit/s (share 2.0)
+1795581517.43 te REROUTE h15>h50 e5-a6 at 88%: e5-a6-c7-a9-c8-a18-e17 -> e5-a4-e4-a6-c8-a18-e17 (max 17%)
+1795581519.23 police DECREASE h4 c2-a16 at 96%: 2.1 -> 2.0 Mbit/s (share 2.0)
+1795581519.24 police DECREASE h10 c3-a16 at 84%: 4.2 -> 2.9 Mbit/s (share 2.9)
+1795581519.26 police DECREASE h11 c3-a16 at 84%: 4.0 -> 2.9 Mbit/s (share 2.9)
+1795581519.28 police DECREASE h19 a16-e16 at 81%: 2.0 -> 1.6 Mbit/s (share 1.6)
+1795581519.37 te REROUTE h37>h46 c9-a18 at 100%: e13-a15-c9-a18-e16 -> e13-a14-c4-a17-e16 (max 72%)
+1795581521.29 police DECREASE h1 a16-e16 at 85%: 2.0 -> 1.6 Mbit/s (share 1.6)
+1795581521.33 police DECREASE h2 a16-e16 at 85%: 2.0 -> 1.6 Mbit/s (share 1.6)
+1795581521.41 te REROUTE h13>h46 e5-a6 at 88%: e5-a6-c9-a18-e16 -> e5-a5-c4-a17-e16 (max 27%)
+1795581521.44 te RESTORE h14>h47 flow ended
+1795581523.28 te REROUTE h14>h47 e5-a6 at 80%: e5-a6-c9-a18-e16 -> e5-a5-c4-a17-e16 (max 29%)
+1795581525.38 te RESTORE h4>h49 c4-a17 has room
+1795581529.25 police DECREASE h1 a16-e16 at 80%: 2.6 -> 1.6 Mbit/s (share 1.6)
+1795581529.28 police DECREASE h2 a16-e16 at 80%: 2.6 -> 1.6 Mbit/s (share 1.6)
+1795581529.32 police DECREASE h19 a16-e16 at 80%: 2.6 -> 1.6 Mbit/s (share 1.6)
+1795581529.34 police DECREASE h20 a16-e16 at 80%: 2.2 -> 1.6 Mbit/s (share 1.6)
+1795581529.37 te REROUTE h40>h46 a16-e16 at 80%: e14-a13-c2-a16-e16 -> e14-a15-c7-a18-e16 (max 52%)
+1795581529.39 te RESTORE h2>h47 c7-a18 has room
+1795581529.42 te RESTORE h1>h46 c7-a18 has room
+1795581529.44 te RESTORE h37>h46 flow ended
+1795581531.2 police DECREASE h13 c4-a17 at 92%: 6.3 -> 4.8 Mbit/s (share 4.8)
+1795581531.25 police DECREASE h4 c2-a16 at 82%: 4.0 -> 2.7 Mbit/s (share 2.7)
+1795581531.33 police DECREASE h14 c4-a17 at 92%: 3.7 -> 3.2 Mbit/s (share 3.2)
+1795581531.35 te REROUTE h4>h49 c2-a16 at 82%: e2-a1-c2-a16-e17 -> e2-a2-c5-a17-e17 (max 39%)
+1795581533.2 police DECREASE h10 c3-a16 at 83%: 3.4 -> 2.9 Mbit/s (share 2.9)
+1795581533.22 police DECREASE h11 c3-a16 at 83%: 3.4 -> 2.9 Mbit/s (share 2.9)
+1795581533.24 police RELEASE h15 meter above demand 3.2 Mbit/s for 10 s
+1795581533.26 te REROUTE h1>h46 a16-e16 at 86%: e1-a1-c2-a16-e16 -> e1-a3-c7-a18-e16 (max 22%)
+1795581533.27 te REROUTE h2>h47 a1-c2 at 83%: e1-a1-c2-a16-e16 -> e1-a3-c7-a18-e16 (max 44%)
+1795581539.28 te RESTORE h20>h46 a18-e16 has room
+1795581539.3 te RESTORE h19>h46 a18-e16 has room
+1795581539.31 te RESTORE h40>h46 flow ended
+1795581541.35 te RESTORE h15>h50 e5-a6 has room
+1795581541.36 te RESTORE h14>h47 e5-a6 has room
+1795581547.22 police RELEASE h19 meter above demand 0.0 Mbit/s for 10 s
+1795581551.24 police RELEASE h4 meter above demand 0.0 Mbit/s for 10 s
+1795581551.26 police RELEASE h20 meter above demand 0.0 Mbit/s for 10 s
+1795581551.27 police RELEASE h14 meter above demand 0.0 Mbit/s for 10 s
+1795581551.31 te RESTORE h4>h49 flow ended
+1795581551.33 te RESTORE h2>h47 flow ended
+1795581553.25 police RELEASE h1 meter above demand 0.0 Mbit/s for 10 s
+1795581553.26 police RELEASE h2 meter above demand 0.0 Mbit/s for 10 s
+1795581553.28 police RELEASE h10 meter above demand 0.0 Mbit/s for 10 s
+1795581553.29 police RELEASE h11 meter above demand 0.0 Mbit/s for 10 s
+1795581553.33 te RESTORE h13>h46 flow ended
+1795581553.36 te RESTORE h1>h46 flow ended
+1795581555.24 te RESTORE h5>h50 flow ended
+1795581555.26 te RESTORE h11>h53 flow ended
+1795581555.28 te RESTORE h10>h52 flow ended
+1795581557.22 ddos UNBLOCK h40 below 0.5 x threshold for 10 s
+1795581557.23 police RELEASE h13 meter above demand 0.0 Mbit/s for 10 s
+1795581559.21 ddos UNBLOCK h37 below 0.5 x threshold for 10 s
+*** ddos+te+police: own rules left after quiet period: 0, after app exit: 0
+# Results: mean ± sample standard deviation over repeat runs
+
+## ddos (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 3.69 | 4.18 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 11.98 | 0.98 | mean UDP loss over the measured flows, percent |
+| jain | 1 | 1 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 1.82 | 2.09 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.335 | 20.544 | average RTT of the probe ping, ms |
+| ping_loss | 0 | 0 | probe ping loss, percent |
+| flood_goodput | 7.94 | 0.6 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 7.17 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| blocked | 0 | 2 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 | 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| actions | 0 | 2 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 51.3 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 2 | flow rules the app installed during the phase (after only) |
+
+## ddos+te+police (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 31.26 | 32.24 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 42.97 | 27.09 | mean UDP loss over the measured flows, percent |
+| jain | 0.661 | 0.923 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.26 | 1.84 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.533 | 46.793 | average RTT of the probe ping, ms |
+| ping_loss | 0 | 1.25 | probe ping loss, percent |
+| flood_goodput | 6.52 | 0.43 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 7.13 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| blocked | 0 | 2 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 | 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| metered | 0 | 10 | hosts that got a bandwidth meter (burst, police) |
+| actions | 0 | 29 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 151 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 211 | flow rules the app installed during the phase (after only) |
+
+## te (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 19.02 | 23.98 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 25.48 | 5.08 | mean UDP loss over the measured flows, percent |
+| jain | 0.932 | 0.997 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 2.23 | 3.65 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.804 | 21.082 | average RTT of the probe ping, ms |
+| ping_loss | 0 | 0 | probe ping loss, percent |
+| actions | 0 | 9 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 65.5 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 45 | flow rules the app installed during the phase (after only) |
+
+figures: python3 analyse.py results/runs/k6_s2
+k=6: 45 switches (9 core), 54 hosts, 108 fabric links
+oversubscription edge 10:1, agg 1:1, pod 10:1 (ports only 1:1)
+k=6: 45 switches (9 core), 54 hosts, 108 fabric links
+oversubscription edge 10:1, agg 1:1, pod 10:1 (ports only 1:1)
+rep 1 pingall loss %: 0.0
+*** rep 1 te_before: 40 s of traffic
+*** rep 1 te_after: 40 s of traffic
+1795583348.41 app START te poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795583362.47 te REROUTE h4>h49 c7-a18 at 89%: e2-a3-c7-a18-e17 -> e2-a1-c1-a16-e17 (max 44%)
+1795583362.48 te REROUTE h1>h46 a3-c7 at 89%: e1-a3-c7-a18-e16 -> e1-a2-c5-a17-e16 (max 44%)
+1795583364.46 te REROUTE h2>h47 a3-c7 at 100%: e1-a3-c7-a18-e16 -> e1-a1-c3-a16-e16 (max 44%)
+1795583364.47 te REROUTE h11>h53 c7-a18 at 100%: e4-a6-c7-a18-e18 -> e4-a4-c2-a16-e18 (max 44%)
+1795583366.46 te LINK_LOST c7-a18 LLDP lost but port up: congestion, not a failure
+1795583366.47 te LINK_LOST a3-c7 LLDP lost but port up: congestion, not a failure
+1795583366.47 te REROUTE h10>h52 a6-c7 at 85%: e4-a6-c7-a3-c9-a18-e18 -> e4-a5-c4-a17-e18 (max 44%)
+1795583384.49 te RESTORE h1>h46 a3-c7 has room
+1795583384.51 te RESTORE h2>h47 a3-c7 has room
+1795583384.54 te RESTORE h10>h52 a6-c7 has room
+1795583386.47 te RESTORE h4>h49 c7-a18 has room
+1795583386.49 te RESTORE h11>h53 c7-a18 has room
+1795583392.46 te REROUTE h11>h53 c7-a18 at 100%: e4-a6-c7-a18-e18 -> e4-a5-c4-a17-e18 (max 44%)
+1795583392.47 te REROUTE h4>h49 a3-c7 at 96%: e2-a3-c7-a18-e17 -> e2-a2-c5-a17-e17 (max 44%)
+1795583394.46 te REROUTE h1>h46 a3-c7 at 100%: e1-a3-c7-a18-e16 -> e1-a1-c1-a16-e16 (max 43%)
+1795583394.47 te REROUTE h2>h47 c7-a18 at 100%: e1-a3-c7-a18-e16 -> e1-a2-c6-a17-e16 (max 43%)
+1795583396.46 te LINK_LOST c7-a18 LLDP lost but port up: congestion, not a failure
+1795583412.51 te RESTORE h11>h53 flow ended
+1795583412.53 te RESTORE h4>h49 flow ended
+1795583412.55 te RESTORE h1>h46 flow ended
+*** te: own rules left after quiet period: 5, after app exit: 0
+*** rep 1 ddos_before: 40 s of traffic
+*** rep 1 ddos_after: 40 s of traffic
+1795583483.82 app START ddos poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795583497.85 ddos NORMAL h28 P=0.00 (pps=2666, over_s=6, growth=32.246)
+1795583499.86 ddos NORMAL h19 P=0.00 (over_s=6, growth=2.157, dst_share=0.5)
+1795583499.86 ddos NORMAL h20 P=0.00 (over_s=6, growth=2.157, dst_share=0.5)
+1795583507.86 ddos BLOCK h37 P=1.00 (avg_bytes=106, over_s=6, growth=6.918) at e13 port 4, hold 10 s
+1795583507.87 ddos BLOCK h40 P=1.00 (avg_bytes=106, over_s=6, growth=6.917) at e14 port 4, hold 10 s
+1795583547.86 ddos UNBLOCK h37 below 0.5 x threshold for 10 s
+1795583547.86 ddos UNBLOCK h40 below 0.5 x threshold for 10 s
+*** ddos: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 ddos+te+police_before: 40 s of traffic
+*** rep 1 ddos+te+police_after: 40 s of traffic
+1795583619.19 app START ddos,police,te poll 2 s, police adaptive, detect xgboost models/xgb.json
+1795583631.23 ddos NORMAL h13 P=0.00 (pps=2033.2, over_s=6, fan_in=4)
+1795583631.23 ddos NORMAL h28 P=0.00 (pps=2044.7, over_s=6, growth=24.732)
+1795583631.23 police NO_METER h13 24.6 Mbit/s, busiest link e5-a6 at 76%
+1795583631.23 police NO_METER h28 24.7 Mbit/s, busiest link - at 0%
+1795583633.23 ddos NORMAL h1 P=0.00 (over_s=6, fan_in=4, growth=4.314)
+1795583633.23 ddos NORMAL h2 P=0.00 (over_s=6, growth=4.314, n_dst=1)
+1795583633.23 ddos NORMAL h4 P=0.00 (over_s=6, growth=4.314, n_dst=1)
+1795583633.23 ddos NORMAL h5 P=0.00 (over_s=6, growth=4.314, n_dst=1)
+1795583633.23 ddos NORMAL h10 P=0.00 (over_s=6, growth=4.314, n_dst=1)
+1795583633.23 ddos NORMAL h11 P=0.00 (over_s=6, growth=4.314, n_dst=1)
+1795583633.23 ddos NORMAL h14 P=0.00 (over_s=6, dst_share=0.0668, growth=3.236)
+1795583633.23 ddos NORMAL h15 P=0.00 (over_s=6, growth=3.236, n_dst=1)
+1795583633.25 police METER h1 4.3 Mbit/s, a3-c7 at 100%, fair share 2.0, meter 2.2 Mbit/s
+1795583633.26 police METER h2 4.3 Mbit/s, a3-c7 at 100%, fair share 2.0, meter 2.2 Mbit/s
+1795583633.27 police METER h4 4.3 Mbit/s, a3-c7 at 100%, fair share 2.0, meter 2.2 Mbit/s
+1795583633.27 police METER h5 4.3 Mbit/s, a3-c7 at 100%, fair share 2.0, meter 2.2 Mbit/s
+1795583633.28 police METER h10 4.3 Mbit/s, a6-c7 at 100%, fair share 2.0, meter 2.2 Mbit/s
+1795583633.29 police METER h11 4.3 Mbit/s, a6-c7 at 100%, fair share 2.0, meter 2.2 Mbit/s
+1795583633.29 police METER h14 3.2 Mbit/s, a6-c7 at 100%, fair share 2.0, meter 2.0 Mbit/s
+1795583633.29 police NO_METER h15 3.2 Mbit/s, busiest link c1-a16 at 32%
+1795583633.33 te REROUTE h1>h46 a3-c7 at 100%: e1-a3-c7-a18-e16 -> e1-a2-c4-a17-e16 (max 42%)
+1795583633.34 te REROUTE h13>h46 a6-c7 at 100%: e5-a6-c7-a9-c8-a18-e16 -> e5-a5-e4-a4-c2-a16-e16 (max 56%)
+1795583635.23 ddos NORMAL h19 P=0.00 (over_s=6, fan_in=4, dst_share=0.1596)
+1795583635.23 ddos NORMAL h20 P=0.00 (over_s=6, fan_in=4, dst_share=0.1596)
+1795583635.24 police NO_METER h19 2.2 Mbit/s, within its fair share 2.2 of a9-c8
+1795583635.24 police NO_METER h20 2.2 Mbit/s, within its fair share 2.2 of a9-c8
+1795583635.24 police DECREASE h1 a3-c7 at 100%: 2.2 -> 2.0 Mbit/s (share 2.0)
+1795583635.25 police DECREASE h2 a3-c7 at 100%: 2.2 -> 2.0 Mbit/s (share 2.0)
+1795583635.27 police DECREASE h4 a3-c7 at 100%: 2.2 -> 2.0 Mbit/s (share 2.0)
+1795583635.29 police DECREASE h5 a3-c7 at 100%: 2.2 -> 2.0 Mbit/s (share 2.0)
+1795583635.3 police DECREASE h10 c7-a18 at 100%: 2.2 -> 1.3 Mbit/s (share 1.3)
+1795583635.32 police DECREASE h11 c7-a18 at 100%: 2.2 -> 1.3 Mbit/s (share 1.3)
+1795583635.37 te REROUTE h19>h46 a9-c8 at 100%: e7-a9-c8-a18-e16 -> e7-a8-c4-a17-e16 (max 21%)
+1795583635.37 te REROUTE h4>h49 a3-c7 at 100%: e2-a3-c7-a18-e17 -> e2-a2-c5-a17-e17 (max 38%)
+1795583637.24 te LINK_LOST a6-c7 LLDP lost but port up: congestion, not a failure
+1795583637.35 police DECREASE h14 a18-e16 at 100%: 3.2 -> 2.6 Mbit/s (share 2.6)
+1795583637.38 te REROUTE h20>h46 a9-c8 at 100%: e7-a9-c8-a18-e16 -> e7-a8-c5-a17-e16 (max 37%)
+1795583637.39 te REROUTE h2>h47 c7-a18 at 100%: e1-a3-c7-a18-e16 -> e1-a2-c6-a17-e16 (max 57%)
+1795583639.36 te REROUTE h5>h50 c7-a18 at 100%: e2-a3-c7-a18-e17 -> e2-a2-c5-a17-e17 (max 33%)
+1795583639.37 te REROUTE h10>h52 c8-a18 at 100%: e4-a6-c8-a18-e18 -> e4-a6-c9-a18-e18 (max 44%)
+1795583641.25 ddos BLOCK h37 P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e13 port 4, hold 10 s
+1795583641.26 ddos BLOCK h40 P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e14 port 4, hold 10 s
+1795583641.26 police DECREASE h1 a17-e16 at 81%: 3.0 -> 1.6 Mbit/s (share 1.6)
+1795583641.28 police DECREASE h2 a17-e16 at 81%: 2.7 -> 1.6 Mbit/s (share 1.6)
+1795583641.31 police DECREASE h5 c8-a18 at 100%: 4.0 -> 2.0 Mbit/s (share 2.0)
+1795583641.34 police DECREASE h14 c8-a18 at 100%: 2.7 -> 2.0 Mbit/s (share 2.0)
+1795583641.38 te REROUTE h11>h53 c8-a18 at 100%: e4-a6-c8-a18-e18 -> e4-a6-c9-a18-e18 (max 38%)
+1795583643.24 te LINK_LOST e5-a5 LLDP lost but port up: congestion, not a failure
+1795583643.32 te REROUTE h37>h46 c8-a18 at 86%: e13-a15-c8-a18-e16 -> e13-a15-c9-a18-e16 (max 79%)
+1795583645.26 police METER h19 2.2 Mbit/s, a17-e16 at 90%, fair share 1.6, meter 1.6 Mbit/s
+1795583645.26 police METER h20 2.2 Mbit/s, a17-e16 at 90%, fair share 1.6, meter 1.6 Mbit/s
+1795583647.24 police DECREASE h4 c5-a17 at 86%: 4.7 -> 2.9 Mbit/s (share 2.9)
+1795583647.25 police DECREASE h5 c5-a17 at 86%: 3.0 -> 2.9 Mbit/s (share 2.9)
+1795583647.32 te REROUTE h40>h46 a17-e16 at 80%: e14-a14-c6-a17-e16 -> e14-a15-c7-a18-e16 (max 48%)
+1795583653.24 police DECREASE h1 a17-e16 at 83%: 2.6 -> 2.0 Mbit/s (share 2.0)
+1795583653.25 police DECREASE h2 a17-e16 at 83%: 2.6 -> 2.0 Mbit/s (share 2.0)
+1795583653.27 police DECREASE h10 c9-a18 at 83%: 4.5 -> 2.7 Mbit/s (share 2.7)
+1795583653.29 police DECREASE h11 c9-a18 at 83%: 4.5 -> 2.7 Mbit/s (share 2.7)
+1795583653.3 police DECREASE h19 a17-e16 at 83%: 2.6 -> 2.0 Mbit/s (share 2.0)
+1795583653.34 te RESTORE h19>h46 a9-c8 has room
+1795583653.36 te RESTORE h20>h46 a9-c8 has room
+1795583653.39 te RESTORE h37>h46 flow ended
+1795583655.32 police RELEASE h14 meter above demand 3.2 Mbit/s for 10 s
+1795583655.32 police DECREASE h20 a17-e16 at 91%: 2.2 -> 2.0 Mbit/s (share 2.0)
+1795583655.34 te REROUTE h20>h46 a17-e16 at 91%: e7-a8-c6-a17-e16 -> e7-a9-c7-a18-e16 (max 62%)
+1795583655.36 te RESTORE h1>h46 a3-c7 has room
+1795583655.38 te RESTORE h2>h47 c7-a18 has room
+1795583655.4 te RESTORE h5>h50 c7-a18 has room
+1795583657.32 te RESTORE h4>h49 a3-c7 has room
+1795583657.35 te RESTORE h40>h46 flow ended
+1795583661.23 police DECREASE h1 c4-a17 at 83%: 2.5 -> 2.0 Mbit/s (share 2.0)
+1795583661.25 police DECREASE h2 c4-a17 at 83%: 2.5 -> 2.0 Mbit/s (share 2.0)
+1795583661.26 police DECREASE h4 c4-a17 at 83%: 4.4 -> 2.2 Mbit/s (share 2.0)
+1795583661.28 police DECREASE h5 c4-a17 at 83%: 4.4 -> 2.2 Mbit/s (share 2.0)
+1795583661.33 te REROUTE h4>h49 c4-a17 at 83%: e2-a2-c4-a17-e17 -> e2-a3-c7-a18-e17 (max 55%)
+1795583661.33 te REROUTE h1>h46 a2-c4 at 83%: e1-a2-c4-a17-e16 -> e1-a3-c8-a18-e16 (max 67%)
+1795583663.24 police DECREASE h4 a2-c4 at 97%: 2.2 -> 2.0 Mbit/s (share 2.0)
+1795583663.26 police DECREASE h5 a2-c4 at 97%: 2.2 -> 2.0 Mbit/s (share 2.0)
+1795583663.27 police DECREASE h10 a18-e18 at 82%: 4.7 -> 4.0 Mbit/s (share 4.0)
+1795583663.29 police DECREASE h11 a18-e18 at 82%: 4.7 -> 4.0 Mbit/s (share 4.0)
+1795583663.32 te REROUTE h5>h50 a2-c4 at 97%: e2-a2-c4-a17-e17 -> e2-a3-c7-a18-e17 (max 58%)
+1795583663.33 te REROUTE h2>h47 c4-a17 at 97%: e1-a2-c4-a17-e16 -> e1-a2-c5-a17-e16 (max 59%)
+1795583669.25 police RELEASE h19 meter above demand 1.2 Mbit/s for 10 s
+1795583669.26 police RELEASE h20 meter above demand 1.2 Mbit/s for 10 s
+1795583677.29 police RELEASE h5 meter above demand 0.0 Mbit/s for 10 s
+1795583677.31 police RELEASE h10 meter above demand 0.0 Mbit/s for 10 s
+1795583677.32 police RELEASE h11 meter above demand 0.0 Mbit/s for 10 s
+1795583679.27 police RELEASE h1 meter above demand 0.0 Mbit/s for 10 s
+1795583679.28 police RELEASE h2 meter above demand 0.0 Mbit/s for 10 s
+1795583679.29 police RELEASE h4 meter above demand 0.0 Mbit/s for 10 s
+1795583679.3 te RESTORE h5>h50 flow ended
+1795583681.29 te RESTORE h10>h52 flow ended
+1795583681.32 te RESTORE h11>h53 flow ended
+1795583681.34 te RESTORE h20>h46 flow ended
+1795583681.36 te RESTORE h4>h49 flow ended
+1795583681.37 te RESTORE h1>h46 flow ended
+1795583681.39 te RESTORE h2>h47 flow ended
+1795583683.26 ddos UNBLOCK h37 below 0.5 x threshold for 10 s
+1795583683.27 ddos UNBLOCK h40 below 0.5 x threshold for 10 s
+1795583683.29 te RESTORE h13>h46 flow ended
+*** ddos+te+police: own rules left after quiet period: 0, after app exit: 0
+# Results: mean ± sample standard deviation over repeat runs
+
+## ddos (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 3.73 | 4.18 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 11.13 | 0.92 | mean UDP loss over the measured flows, percent |
+| jain | 1 | 1 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 1.84 | 2.09 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.714 | 20.264 | average RTT of the probe ping, ms |
+| ping_loss | 0 | 0 | probe ping loss, percent |
+| flood_goodput | 7.91 | 0.61 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 7.17 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| blocked | 0 | 2 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 | 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| actions | 0 | 2 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 48.3 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 2 | flow rules the app installed during the phase (after only) |
+
+## ddos+te+police (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 20.99 | 37.8 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 57.69 | 23.4 | mean UDP loss over the measured flows, percent |
+| jain | 0.643 | 0.731 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.34 | 2.01 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.818 | 23.02 | average RTT of the probe ping, ms |
+| ping_loss | 0 | 0 | probe ping loss, percent |
+| flood_goodput | 4.34 | 0.03 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 5.17 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| blocked | 0 | 2 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 | 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| metered | 0 | 9 | hosts that got a bandwidth meter (burst, police) |
+| actions | 0 | 27 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 122.6 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 190 | flow rules the app installed during the phase (after only) |
+
+## te (1 run, no spread with 1 run)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 19.46 | 22.16 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 24.57 | 12.41 | mean UDP loss over the measured flows, percent |
+| jain | 0.957 | 0.989 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 2.12 | 3.04 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 1066.3 | 354.546 | average RTT of the probe ping, ms |
+| ping_loss | 23.75 | 12.5 | probe ping loss, percent |
+| actions | 0 | 9 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 69.9 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 45 | flow rules the app installed during the phase (after only) |
+
+figures: python3 analyse.py results/runs/k6_s3
+# Results: mean ± sample standard deviation over repeat runs
+
+## ddos (3 runs)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 3.873 ± 0.284 | 4.187 ± 0.012 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 7.703 ± 6.685 | 0.633 ± 0.549 | mean UDP loss over the measured flows, percent |
+| jain | 1 ± 0 | 1 ± 0 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 1.92 ± 0.156 | 2.093 ± 0.006 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 20.449 ± 0.23 | 20.402 ± 0.14 | average RTT of the probe ping, ms |
+| ping_loss | 0 ± 0 | 0 ± 0 | probe ping loss, percent |
+| flood_goodput | 8.077 ± 0.263 | 0.417 ± 0.326 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 6.493 ± 1.172 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| blocked | 0 ± 0 | 2 ± 0 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 ± 0 | 0 ± 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| actions | 0 ± 0 | 2 ± 0 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 44.1 ± 9.986 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 2 ± 0 | flow rules the app installed during the phase (after only) |
+
+## ddos+te+police (3 runs)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 26.677 ± 5.223 | 35.073 ± 2.782 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 49.267 ± 7.587 | 23.623 ± 3.361 | mean UDP loss over the measured flows, percent |
+| jain | 0.67 ± 0.032 | 0.866 ± 0.117 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 0.363 ± 0.117 | 1.903 ± 0.093 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 46.897 ± 45.418 | 113.003 ± 135.788 | average RTT of the probe ping, ms |
+| ping_loss | 7.083 ± 12.269 | 3.75 ± 5.449 | probe ping loss, percent |
+| flood_goodput | 5.187 ± 1.169 | 0.25 ± 0.203 | flood traffic that reached the victim, Mbit/s (ddos, hard) |
+| detect_s | - | 5.8 ± 1.152 | seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only) |
+| blocked | 0 ± 0 | 2 ± 0 | flooding hosts blocked or quarantined (ddos, hard) |
+| false_pos | 0 ± 0 | 0 ± 0 | non-flooding hosts blocked or quarantined (ddos, hard) |
+| metered | 0 ± 0 | 8.667 ± 1.528 | hosts that got a bandwidth meter (burst, police) |
+| actions | 0 ± 0 | 26.667 ± 2.517 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 115.267 ± 39.909 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 180 ± 37.027 | flow rules the app installed during the phase (after only) |
+
+## te (3 runs)
+
+| Metric | App off (before) | App on (after) | Meaning |
+|---|---|---|---|
+| goodput_total | 19.167 ± 0.254 | 23.78 ± 1.53 | sum of steady-state goodput of all measured flows, Mbit/s |
+| loss_mean | 25.647 ± 1.169 | 5.833 ± 6.244 | mean UDP loss over the measured flows, percent |
+| jain | 0.906 ± 0.067 | 0.995 ± 0.006 | Jain fairness index of goodput (1 = equal shares) |
+| worst_goodput | 1.743 ± 0.75 | 3.63 ± 0.58 | goodput of the worst measured flow, Mbit/s |
+| ping_ms | 369.122 ± 603.774 | 131.976 ± 192.752 | average RTT of the probe ping, ms |
+| ping_loss | 7.917 ± 13.712 | 4.167 ± 7.217 | probe ping loss, percent |
+| actions | 0 ± 0 | 9 ± 0 | REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app |
+| loop_ms | - | 57.533 ± 17.746 | mean time of one control-loop round (poll ONOS, decide, act), ms (after only) |
+| rules | - | 45 ± 0 | flow rules the app installed during the phase (after only) |
+
+figures in results/runs/k6/plots

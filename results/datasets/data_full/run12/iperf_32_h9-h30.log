@@ -1,0 +1,204 @@
+------------------------------------------------------------
+Server listening on UDP port 5033
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-1.0000 sec  0.289 MBytes  2.42 Mbits/sec   2.851 ms 101/307 (33%)
+[  1] 1.0000-2.0000 sec  0.418 MBytes  3.50 Mbits/sec  633.154 ms 735/1033 (71%)
+[  1] 1.0000-2.0000 sec  100 datagrams received out-of-order
+[  1] 0.0000-2.0129 sec  0.712 MBytes  2.97 Mbits/sec  563.933 ms 834/1342 (62%)
+[  1] 0.0000-2.0129 sec  103 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[  2] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  2] 0.0000-0.0025 sec  0.003 MBytes  9.35 Mbits/sec  266.022 ms 1342/1344 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  3] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  3] 0.0000-0.0110 sec  0.006 MBytes  4.28 Mbits/sec  243.506 ms 1342/1346 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  4] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  4] 0.0000-0.0062 sec  0.004 MBytes  5.74 Mbits/sec  255.360 ms 1345/1348 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  5] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  5] 0.0000-0.0364 sec  0.014 MBytes  3.23 Mbits/sec  188.877 ms 1341/1351 (99%)
+[  3] WARNING: ack of last datagram failed.
+[  6] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  6] 0.0000-0.0303 sec  0.014 MBytes  3.88 Mbits/sec  189.082 ms 1344/1354 (99%)
+[  4] WARNING: ack of last datagram failed.
+[  7] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  7] 0.0000-0.0098 sec  0.006 MBytes  4.81 Mbits/sec  246.210 ms 1352/1356 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  8] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  8] 0.0000-0.0098 sec  0.006 MBytes  4.81 Mbits/sec  246.822 ms 1354/1358 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  9] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  9] 0.0000-0.0074 sec  0.004 MBytes  4.80 Mbits/sec  259.177 ms 1357/1360 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 10] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 10] 0.0000-0.0097 sec  0.006 MBytes  4.83 Mbits/sec  248.122 ms 1358/1362 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 11] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 11] 0.0000-0.0037 sec  0.004 MBytes  9.46 Mbits/sec  260.922 ms 1361/1364 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 12] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 12] 0.0000-0.0327 sec  0.013 MBytes  3.23 Mbits/sec  197.872 ms 1358/1367 (99%)
+[  4] WARNING: ack of last datagram failed.
+[ 13] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 13] 0.0000-0.0074 sec  0.004 MBytes  4.80 Mbits/sec  262.670 ms 1366/1369 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 14] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 14] 0.0000-0.0085 sec  0.004 MBytes  4.13 Mbits/sec  263.163 ms 1368/1371 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 15] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 15] 0.0000-0.0060 sec  0.004 MBytes  5.90 Mbits/sec  264.024 ms 1370/1373 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 16] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 16] 0.0000-0.0104 sec  0.004 MBytes  3.38 Mbits/sec  264.971 ms 1372/1375 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 17] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 17] 0.0000-0.0116 sec  0.006 MBytes  4.04 Mbits/sec  252.609 ms 1373/1377 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 18] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 18] 0.0000-0.0141 sec  0.006 MBytes  3.34 Mbits/sec  253.029 ms 1375/1379 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 19] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 19] 0.0000-0.0092 sec  0.006 MBytes  5.09 Mbits/sec  253.930 ms 1377/1381 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 20] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 20] 0.0000-0.0056 sec  0.004 MBytes  6.28 Mbits/sec  267.795 ms 1380/1383 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 21] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 21] 0.0000-0.0356 sec  0.013 MBytes  2.97 Mbits/sec  199.608 ms 1377/1386 (99%)
+[  3] WARNING: ack of last datagram failed.
+[ 22] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 22] 0.0000-0.0240 sec  0.008 MBytes  2.95 Mbits/sec  231.874 ms 1383/1389 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 23] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 23] 0.0000-0.0046 sec  0.003 MBytes  5.09 Mbits/sec  285.717 ms 1393/1395 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 24] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 24] 0.0000-0.0034 sec  0.003 MBytes  6.86 Mbits/sec  286.761 ms 1399/1401 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 25] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 25] 0.0000-0.0010 sec  0.003 MBytes  23.5 Mbits/sec  287.672 ms 1404/1406 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 26] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 26] 0.0000-0.0022 sec  0.003 MBytes  10.6 Mbits/sec  288.351 ms 1410/1412 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 27] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 27] 0.0000-0.0010 sec  0.003 MBytes  24.1 Mbits/sec  289.116 ms 1415/1417 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 28] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 28] 0.0000-0.0022 sec  0.003 MBytes  10.7 Mbits/sec  289.866 ms 1421/1423 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 29] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 29] 0.0000-0.0010 sec  0.003 MBytes  24.3 Mbits/sec  290.843 ms 1427/1429 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 30] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 30] 0.0000-0.0046 sec  0.004 MBytes  7.63 Mbits/sec  276.540 ms 1433/1436 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 31] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 31] 0.0000-0.0071 sec  0.004 MBytes  5.00 Mbits/sec  277.394 ms 1440/1443 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 32] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 32] 0.0000-0.0046 sec  0.003 MBytes  5.08 Mbits/sec  293.554 ms 1447/1449 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 33] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 33] 0.0000-0.0046 sec  0.003 MBytes  5.15 Mbits/sec  294.457 ms 1453/1455 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 34] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 34] 0.0000-0.0010 sec  0.003 MBytes  23.7 Mbits/sec  295.716 ms 1459/1461 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 35] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 35] 0.0000-0.0034 sec  0.003 MBytes  6.87 Mbits/sec  296.320 ms 1465/1467 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 36] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 36] 0.0000-0.0010 sec  0.003 MBytes  23.9 Mbits/sec  297.230 ms 1470/1472 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 37] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 37] 0.0000-0.0070 sec  0.003 MBytes  3.37 Mbits/sec  297.511 ms 1476/1478 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 38] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 38] 0.0000-0.0071 sec  0.004 MBytes  4.99 Mbits/sec  282.503 ms 1481/1484 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 39] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 39] 0.0000-0.0010 sec  0.003 MBytes  23.8 Mbits/sec  299.855 ms 1488/1490 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 40] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 40] 0.0000-0.0785 sec  0.022 MBytes  2.40 Mbits/sec  147.336 ms 1480/1496 (99%)
+[  4] WARNING: ack of last datagram failed.
+[ 41] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 41] 0.0000-0.0022 sec  0.003 MBytes  10.5 Mbits/sec  303.224 ms 1502/1504 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 42] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 42] 0.0000-0.0035 sec  0.003 MBytes  6.81 Mbits/sec  303.838 ms 1511/1513 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 43] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 43] 0.0000-0.0010 sec  0.003 MBytes  23.3 Mbits/sec  304.547 ms 1518/1520 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 44] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 44] 0.0000-0.0022 sec  0.003 MBytes  10.5 Mbits/sec  305.234 ms 1525/1527 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 45] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 45] 0.0000-0.0059 sec  0.003 MBytes  4.01 Mbits/sec  305.761 ms 1531/1533 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 46] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 46] 0.0000-0.0035 sec  0.003 MBytes  6.82 Mbits/sec  306.954 ms 1537/1539 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 47] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+recvmsg failed: Connection refused
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 47] 0.0000-0.0014 sec  0.001 MBytes  8.26 Mbits/sec   0.000 ms 944/946 (1e+02%)
+[ 47] 0.0000-0.0014 sec  1 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 48] local 10.0.0.30 port 5033 connected with 10.0.0.9 port 34788
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 48] 0.0000-1.0000 sec  0.259 MBytes  2.18 Mbits/sec   2.114 ms 989/1174 (84%)
+recvmsg failed: Connection refused
+[ 48] 0.0000-1.2078 sec  0.290 MBytes  2.02 Mbits/sec   7.924 ms 1010/1218 (83%)
+[ 48] 0.0000-1.2078 sec  1 datagrams received out-of-order

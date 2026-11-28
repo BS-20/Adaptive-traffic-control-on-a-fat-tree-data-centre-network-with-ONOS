@@ -1,0 +1,13 @@
+phase,flow,role,offered,goodput,loss,ping_ms
+before,h1-h25,main,4.0,3.21,23.48,793.538
+before,h2-h26,main,4.0,3.13,25.28,793.538
+before,h3-h29,main,4.0,1.43,65.82,793.538
+before,h4-h30,main,4.0,1.43,65.83,793.538
+before,h9-h27,main,4.0,3.81,4.63,793.538
+before,h10-h31,main,4.0,4.2,0.0,793.538
+after,h1-h25,main,4.0,3.59,6.96,575.788
+after,h2-h26,main,4.0,2.71,32.27,575.788
+after,h3-h29,main,4.0,1.16,71.26,575.788
+after,h4-h30,main,4.0,1.56,61.34,575.788
+after,h9-h27,main,4.0,3.57,6.6,575.788
+after,h10-h31,main,4.0,4.2,0.0,575.788

@@ -1,0 +1,24 @@
+------------------------------------------------------------
+Server listening on UDP port 5028
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.25 port 5028 connected with 10.0.0.13 port 46137
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-0.5389 sec  0.055 MBytes  0.851 Mbits/sec  170.301 ms 2197/2236 (98%)
+[  1] 0.0000-0.5389 sec  0.055 MBytes  0.851 Mbits/sec  170.301 ms 2197/2236 (98%)
+[  3] WARNING: ack of last datagram failed.
+[  2] local 10.0.0.25 port 5028 connected with 10.0.0.13 port 46137
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  2] 0.0000-0.0178 sec  0.004 MBytes  1.98 Mbits/sec  291.449 ms 2236/2239 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  3] local 10.0.0.25 port 5028 connected with 10.0.0.13 port 46137
+recvmsg failed: Connection refused
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  3] 0.0000-0.0142 sec  0.003 MBytes  1.66 Mbits/sec  143.663 ms 538/541 (99%)
+[  3] 0.0000-0.0142 sec  1 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[  4] local 10.0.0.25 port 5028 connected with 10.0.0.13 port 46137
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  4] 0.0000-1.0000 sec  0.069 MBytes  0.576 Mbits/sec   9.028 ms 1311/1360 (96%)
+[  4] 1.0000-2.0000 sec  0.079 MBytes  0.659 Mbits/sec   1.816 ms 672/728 (92%)
+[  4] 0.0000-2.1850 sec  0.170 MBytes  0.651 Mbits/sec   3.101 ms 2104/2225 (95%)

@@ -1,0 +1,367 @@
+{
+  "run": 26,
+  "t0": 1795549692.7136703,
+  "duration": 120,
+  "flows": [
+    {
+      "src": "h1",
+      "dst": "h25",
+      "rate": 6.575,
+      "pkt": 512,
+      "role": "flood",
+      "offset": 35.7,
+      "length": 72.7,
+      "port": 5001,
+      "log": "iperf_0_h1-h25.log"
+    },
+    {
+      "src": "h16",
+      "dst": "h25",
+      "rate": 10.7491,
+      "pkt": 512,
+      "role": "flood",
+      "offset": 35.7,
+      "length": 72.7,
+      "port": 5002,
+      "log": "iperf_1_h16-h25.log"
+    },
+    {
+      "src": "h9",
+      "dst": "h25",
+      "rate": 6.4271,
+      "pkt": 512,
+      "role": "flood",
+      "offset": 35.7,
+      "length": 72.7,
+      "port": 5003,
+      "log": "iperf_2_h9-h25.log"
+    },
+    {
+      "src": "h13",
+      "dst": "h25",
+      "rate": 9.5041,
+      "pkt": 512,
+      "role": "flood",
+      "offset": 35.7,
+      "length": 72.7,
+      "port": 5004,
+      "log": "iperf_3_h13-h25.log"
+    },
+    {
+      "src": "h22",
+      "dst": "h25",
+      "rate": 6.848,
+      "pkt": 512,
+      "role": "flood",
+      "offset": 35.7,
+      "length": 72.7,
+      "port": 5005,
+      "log": "iperf_4_h22-h25.log"
+    },
+    {
+      "src": "h8",
+      "dst": "h25",
+      "rate": 17.3189,
+      "pkt": 512,
+      "role": "flood",
+      "offset": 35.7,
+      "length": 72.7,
+      "port": 5006,
+      "log": "iperf_5_h8-h25.log"
+    },
+    {
+      "src": "h14",
+      "dst": "h30",
+      "rate": 3.41,
+      "role": "legit",
+      "proto": "tcp",
+      "offset": 10.0,
+      "pkt": 1470,
+      "port": 5007,
+      "log": "iperf_6_h14-h30.log"
+    },
+    {
+      "src": "h15",
+      "dst": "h32",
+      "rate": 3.18,
+      "role": "legit",
+      "offset": 23.7,
+      "pkt": 1470,
+      "port": 5008,
+      "log": "iperf_7_h15-h32.log"
+    },
+    {
+      "src": "h11",
+      "dst": "h29",
+      "rate": 4.53,
+      "role": "legit",
+      "proto": "tcp",
+      "offset": 13.3,
+      "pkt": 1470,
+      "port": 5009,
+      "log": "iperf_8_h11-h29.log"
+    },
+    {
+      "src": "h21",
+      "dst": "h25",
+      "rate": 1.61,
+      "role": "legit",
+      "offset": 3.6,
+      "pkt": 1470,
+      "port": 5010,
+      "log": "iperf_9_h21-h25.log"
+    },
+    {
+      "src": "h20",
+      "dst": "h32",
+      "rate": 5.73,
+      "role": "legit",
+      "proto": "tcp",
+      "offset": 3.2,
+      "pkt": 1470,
+      "port": 5011,
+      "log": "iperf_10_h20-h32.log"
+    },
+    {
+      "src": "h12",
+      "dst": "h25",
+      "rate": 6.07,
+      "role": "legit",
+      "offset": 25.6,
+      "pkt": 1470,
+      "port": 5012,
+      "log": "iperf_11_h12-h25.log"
+    },
+    {
+      "src": "h18",
+      "dst": "h29",
+      "rate": 4.5,
+      "role": "burst",
+      "offset": 11.8,
+      "length": 3.1,
+      "pkt": 1470,
+      "port": 5013,
+      "log": "iperf_12_h18-h29.log"
+    },
+    {
+      "src": "h18",
+      "dst": "h29",
+      "rate": 4.5,
+      "role": "burst",
+      "offset": 20.3,
+      "length": 3.1,
+      "pkt": 1470,
+      "port": 5014,
+      "log": "iperf_13_h18-h29.log"
+    },
+    {
+      "src": "h18",
+      "dst": "h29",
+      "rate": 4.5,
+      "role": "burst",
+      "offset": 28.9,
+      "length": 3.1,
+      "pkt": 1470,
+      "port": 5015,
+      "log": "iperf_14_h18-h29.log"
+    },
+    {
+      "src": "h18",
+      "dst": "h29",
+      "rate": 4.5,
+      "role": "burst",
+      "offset": 37.4,
+      "length": 3.1,
+      "pkt": 1470,
+      "port": 5016,
+      "log": "iperf_15_h18-h29.log"
+    },
+    {
+      "src": "h18",
+      "dst": "h29",
+      "rate": 4.5,
+      "role": "burst",
+      "offset": 45.9,
+      "length": 3.1,
+      "pkt": 1470,
+      "port": 5017,
+      "log": "iperf_16_h18-h29.log"
+    },
+    {
+      "src": "h18",
+      "dst": "h29",
+      "rate": 4.5,
+      "role": "burst",
+      "offset": 54.4,
+      "length": 3.1,
+      "pkt": 1470,
+      "port": 5018,
+      "log": "iperf_17_h18-h29.log"
+    },
+    {
+      "src": "h18",
+      "dst": "h29",
+      "rate": 4.5,
+      "role": "burst",
+      "offset": 63.0,
+      "length": 3.1,
+      "pkt": 1470,
+      "port": 5019,
+      "log": "iperf_18_h18-h29.log"
+    },
+    {
+      "src": "h18",
+      "dst": "h29",
+      "rate": 4.5,
+      "role": "burst",
+      "offset": 71.5,
+      "length": 3.1,
+      "pkt": 1470,
+      "port": 5020,
+      "log": "iperf_19_h18-h29.log"
+    },
+    {
+      "src": "h18",
+      "dst": "h29",
+      "rate": 4.5,
+      "role": "burst",
+      "offset": 80.0,
+      "length": 3.1,
+      "pkt": 1470,
+      "port": 5021,
+      "log": "iperf_20_h18-h29.log"
+    },
+    {
+      "src": "h18",
+      "dst": "h29",
+      "rate": 4.5,
+      "role": "burst",
+      "offset": 88.6,
+      "length": 3.1,
+      "pkt": 1470,
+      "port": 5022,
+      "log": "iperf_21_h18-h29.log"
+    },
+    {
+      "src": "h18",
+      "dst": "h29",
+      "rate": 4.5,
+      "role": "burst",
+      "offset": 97.1,
+      "length": 3.1,
+      "pkt": 1470,
+      "port": 5023,
+      "log": "iperf_22_h18-h29.log"
+    },
+    {
+      "src": "h18",
+      "dst": "h29",
+      "rate": 4.5,
+      "role": "burst",
+      "offset": 105.6,
+      "length": 3.1,
+      "pkt": 1470,
+      "port": 5024,
+      "log": "iperf_23_h18-h29.log"
+    },
+    {
+      "src": "h18",
+      "dst": "h29",
+      "rate": 4.5,
+      "role": "burst",
+      "offset": 114.2,
+      "length": 3.1,
+      "pkt": 1470,
+      "port": 5025,
+      "log": "iperf_24_h18-h29.log"
+    },
+    {
+      "src": "h2",
+      "dst": "h25",
+      "rate": 6.05,
+      "role": "legit",
+      "offset": 4.9,
+      "pkt": 1470,
+      "port": 5026,
+      "log": "iperf_25_h2-h25.log"
+    },
+    {
+      "src": "h23",
+      "dst": "h29",
+      "rate": 2.37,
+      "role": "legit",
+      "proto": "tcp",
+      "offset": 22.8,
+      "pkt": 1470,
+      "port": 5027,
+      "log": "iperf_26_h23-h29.log"
+    },
+    {
+      "src": "h19",
+      "dst": "h32",
+      "rate": 4.18,
+      "role": "legit",
+      "offset": 3.5,
+      "pkt": 1470,
+      "port": 5028,
+      "log": "iperf_27_h19-h32.log"
+    },
+    {
+      "src": "h6",
+      "dst": "h26",
+      "rate": 6.92,
+      "role": "legit",
+      "proto": "tcp",
+      "offset": 26.0,
+      "pkt": 1470,
+      "port": 5029,
+      "log": "iperf_28_h6-h26.log"
+    },
+    {
+      "src": "h3",
+      "dst": "h32",
+      "rate": 2.55,
+      "role": "legit",
+      "offset": 35.9,
+      "pkt": 1470,
+      "port": 5030,
+      "log": "iperf_29_h3-h32.log"
+    },
+    {
+      "src": "h5",
+      "dst": "h30",
+      "rate": 3.66,
+      "role": "legit",
+      "offset": 28.0,
+      "pkt": 1470,
+      "port": 5031,
+      "log": "iperf_30_h5-h30.log"
+    }
+  ],
+  "attack": {
+    "h1": [
+      35.7,
+      108.4
+    ],
+    "h16": [
+      35.7,
+      108.4
+    ],
+    "h9": [
+      35.7,
+      108.4
+    ],
+    "h13": [
+      35.7,
+      108.4
+    ],
+    "h22": [
+      35.7,
+      108.4
+    ],
+    "h8": [
+      35.7,
+      108.4
+    ]
+  }
+}

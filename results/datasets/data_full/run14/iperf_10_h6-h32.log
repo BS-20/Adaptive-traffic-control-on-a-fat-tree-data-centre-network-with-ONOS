@@ -1,0 +1,109 @@
+------------------------------------------------------------
+Server listening on UDP port 5011
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.32 port 5011 connected with 10.0.0.6 port 40049
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-1.0000 sec  0.297 MBytes  2.49 Mbits/sec   1.912 ms 239/451 (53%)
+[  1] 0.0000-1.0608 sec  0.311 MBytes  2.46 Mbits/sec  86.634 ms 1338/1560 (86%)
+[  3] WARNING: ack of last datagram failed.
+[  2] local 10.0.0.32 port 5011 connected with 10.0.0.6 port 40049
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  2] 0.0000-0.0314 sec  0.011 MBytes  2.99 Mbits/sec  161.974 ms 1554/1562 (99%)
+[  4] WARNING: ack of last datagram failed.
+[  3] local 10.0.0.32 port 5011 connected with 10.0.0.6 port 40049
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  3] 0.0000-0.0266 sec  0.008 MBytes  2.65 Mbits/sec  171.108 ms 1558/1564 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  4] local 10.0.0.32 port 5011 connected with 10.0.0.6 port 40049
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  4] 0.0000-0.0290 sec  0.010 MBytes  2.84 Mbits/sec  163.509 ms 1559/1566 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  5] local 10.0.0.32 port 5011 connected with 10.0.0.6 port 40049
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  5] 0.0000-0.0411 sec  0.013 MBytes  2.58 Mbits/sec  151.579 ms 1559/1568 (99%)
+[  3] WARNING: ack of last datagram failed.
+[  6] local 10.0.0.32 port 5011 connected with 10.0.0.6 port 40049
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  6] 0.0000-0.0363 sec  0.010 MBytes  2.27 Mbits/sec  160.311 ms 1563/1570 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  7] local 10.0.0.32 port 5011 connected with 10.0.0.6 port 40049
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  7] 0.0000-0.0242 sec  0.011 MBytes  3.89 Mbits/sec  151.695 ms 1564/1572 (99%)
+[  3] WARNING: ack of last datagram failed.
+[  8] local 10.0.0.32 port 5011 connected with 10.0.0.6 port 40049
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  8] 0.0000-0.0290 sec  0.011 MBytes  3.24 Mbits/sec  149.713 ms 1566/1574 (99%)
+[  4] WARNING: ack of last datagram failed.
+[  9] local 10.0.0.32 port 5011 connected with 10.0.0.6 port 40049
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  9] 0.0000-0.0109 sec  0.004 MBytes  3.24 Mbits/sec  179.485 ms 1573/1576 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 10] local 10.0.0.32 port 5011 connected with 10.0.0.6 port 40049
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 10] 0.0000-0.0326 sec  0.011 MBytes  2.88 Mbits/sec  145.140 ms 1570/1578 (99%)
+[  4] WARNING: ack of last datagram failed.
+[ 11] local 10.0.0.32 port 5011 connected with 10.0.0.6 port 40049
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 11] 0.0000-0.0012 sec  0.003 MBytes  19.7 Mbits/sec  185.194 ms 1577/1579 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 12] local 10.0.0.32 port 5011 connected with 10.0.0.6 port 40049
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 12] 0.0000-0.0159 sec  0.008 MBytes  4.44 Mbits/sec  153.709 ms 1575/1581 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 13] local 10.0.0.32 port 5011 connected with 10.0.0.6 port 40049
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 13] 0.0000-0.0278 sec  0.011 MBytes  3.39 Mbits/sec  139.493 ms 1575/1583 (99%)
+[  3] WARNING: ack of last datagram failed.
+[ 14] local 10.0.0.32 port 5011 connected with 10.0.0.6 port 40049
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 14] 0.0000-0.0375 sec  0.011 MBytes  2.51 Mbits/sec  138.453 ms 1577/1585 (99%)
+[  4] WARNING: ack of last datagram failed.
+[ 15] local 10.0.0.32 port 5011 connected with 10.0.0.6 port 40049
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 15] 0.0000-0.0157 sec  0.006 MBytes  3.00 Mbits/sec  163.840 ms 1583/1587 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 16] local 10.0.0.32 port 5011 connected with 10.0.0.6 port 40049
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 16] 0.0000-0.0254 sec  0.010 MBytes  3.24 Mbits/sec  141.572 ms 1582/1589 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 17] local 10.0.0.32 port 5011 connected with 10.0.0.6 port 40049
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 17] 0.0000-0.0072 sec  0.003 MBytes  3.25 Mbits/sec  177.099 ms 1589/1591 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 18] local 10.0.0.32 port 5011 connected with 10.0.0.6 port 40049
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 18] 0.0000-0.0278 sec  0.011 MBytes  3.38 Mbits/sec  131.254 ms 1585/1593 (99%)
+[  4] WARNING: ack of last datagram failed.
+[ 19] local 10.0.0.32 port 5011 connected with 10.0.0.6 port 40049
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 19] 0.0000-0.0411 sec  0.014 MBytes  2.86 Mbits/sec  117.982 ms 1585/1595 (99%)
+[  3] WARNING: ack of last datagram failed.
+[ 20] local 10.0.0.32 port 5011 connected with 10.0.0.6 port 40049
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 20] 0.0000-0.0302 sec  0.010 MBytes  2.72 Mbits/sec  134.118 ms 1590/1597 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 21] local 10.0.0.32 port 5011 connected with 10.0.0.6 port 40049
+recvmsg failed: Connection refused
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 21] 0.0000-0.0149 sec  0.006 MBytes  3.16 Mbits/sec  120.312 ms 1208/1213 (1e+02%)
+[ 21] 0.0000-0.0149 sec  1 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 22] local 10.0.0.32 port 5011 connected with 10.0.0.6 port 40049
+recvmsg failed: Connection refused
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 22] 0.0000-0.0194 sec  0.007 MBytes  3.02 Mbits/sec  113.507 ms 1236/1242 (1e+02%)
+[ 22] 0.0000-0.0194 sec  1 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 23] local 10.0.0.32 port 5011 connected with 10.0.0.6 port 40049
+recvmsg failed: Connection refused
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 23] 0.0000-0.0763 sec  0.020 MBytes  2.16 Mbits/sec  65.190 ms 1293/1308 (99%)
+[ 23] 0.0000-0.0763 sec  1 datagrams received out-of-order
+write-ackfin failed: Connection refused
+[  3] WARNING: ack of last datagram failed.
+[ 24] local 10.0.0.32 port 5011 connected with 10.0.0.6 port 40049
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 24] 0.0000-0.3809 sec  0.104 MBytes  2.28 Mbits/sec   5.087 ms 1467/1541 (95%)
+[ 24] 0.0000-0.3809 sec  0.104 MBytes  2.28 Mbits/sec   5.087 ms 1467/1541 (95%)
+[  4] WARNING: ack of last datagram failed.

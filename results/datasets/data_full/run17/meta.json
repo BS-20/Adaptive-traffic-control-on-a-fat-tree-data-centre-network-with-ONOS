@@ -1,0 +1,119 @@
+{
+  "run": 17,
+  "t0": 1795548404.1599073,
+  "duration": 120,
+  "flows": [
+    {
+      "src": "h16",
+      "dst": "h26",
+      "rate": 12.7,
+      "role": "bulk",
+      "offset": 9.1,
+      "pkt": 1470,
+      "port": 5001,
+      "log": "iperf_0_h16-h26.log"
+    },
+    {
+      "src": "h21",
+      "dst": "h26",
+      "rate": 1.58,
+      "role": "legit",
+      "offset": 7.3,
+      "pkt": 1470,
+      "port": 5002,
+      "log": "iperf_1_h21-h26.log"
+    },
+    {
+      "src": "h14",
+      "dst": "h27",
+      "rate": 2.68,
+      "role": "legit",
+      "offset": 13.8,
+      "pkt": 1470,
+      "port": 5003,
+      "log": "iperf_2_h14-h27.log"
+    },
+    {
+      "src": "h7",
+      "dst": "h26",
+      "rate": 25.6,
+      "role": "bulk",
+      "offset": 17.6,
+      "pkt": 1470,
+      "port": 5004,
+      "log": "iperf_3_h7-h26.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h25",
+      "rate": 12.4,
+      "role": "bulk",
+      "offset": 35.6,
+      "pkt": 1470,
+      "port": 5005,
+      "log": "iperf_4_h4-h25.log"
+    },
+    {
+      "src": "h12",
+      "dst": "h30",
+      "rate": 7.45,
+      "role": "legit",
+      "proto": "tcp",
+      "offset": 14.6,
+      "pkt": 1470,
+      "port": 5006,
+      "log": "iperf_5_h12-h30.log"
+    },
+    {
+      "src": "h10",
+      "dst": "h26",
+      "rate": 4.35,
+      "role": "legit",
+      "offset": 17.1,
+      "pkt": 1470,
+      "port": 5007,
+      "log": "iperf_6_h10-h26.log"
+    },
+    {
+      "src": "h20",
+      "dst": "h32",
+      "rate": 4.76,
+      "role": "legit",
+      "offset": 17.1,
+      "pkt": 1470,
+      "port": 5008,
+      "log": "iperf_7_h20-h32.log"
+    },
+    {
+      "src": "h18",
+      "dst": "h25",
+      "rate": 16.4,
+      "role": "bulk",
+      "offset": 26.5,
+      "pkt": 1470,
+      "port": 5009,
+      "log": "iperf_8_h18-h25.log"
+    },
+    {
+      "src": "h5",
+      "dst": "h29",
+      "rate": 22.7,
+      "role": "bulk",
+      "offset": 21.8,
+      "pkt": 1470,
+      "port": 5010,
+      "log": "iperf_9_h5-h29.log"
+    },
+    {
+      "src": "h13",
+      "dst": "h30",
+      "rate": 5.34,
+      "role": "legit",
+      "offset": 22.8,
+      "pkt": 1470,
+      "port": 5011,
+      "log": "iperf_10_h13-h30.log"
+    }
+  ],
+  "attack": {}
+}

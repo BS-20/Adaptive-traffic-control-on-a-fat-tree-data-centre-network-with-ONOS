@@ -1,0 +1,49 @@
+------------------------------------------------------------
+Server listening on UDP port 5063
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.28 port 5063 connected with 10.0.0.19 port 45127
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-1.0000 sec  0.168 MBytes  1.41 Mbits/sec   1.759 ms 349/469 (74%)
+[  1] 1.0000-2.0000 sec  0.189 MBytes  1.59 Mbits/sec   1.683 ms 410/545 (75%)
+[  1] 2.0000-3.0000 sec  0.381 MBytes  3.20 Mbits/sec  688.526 ms 901/1173 (77%)
+[  1] 2.0000-3.0000 sec  105 datagrams received out-of-order
+[  1] 0.0000-3.0857 sec  0.777 MBytes  2.11 Mbits/sec  594.708 ms 1661/2215 (75%)
+[  1] 0.0000-3.0857 sec  114 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[  2] local 10.0.0.28 port 5063 connected with 10.0.0.19 port 45127
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  2] 0.0000-0.0234 sec  0.004 MBytes  1.50 Mbits/sec  163.329 ms 2220/2223 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  3] local 10.0.0.28 port 5063 connected with 10.0.0.19 port 45127
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  3] 0.0000-0.0080 sec  0.006 MBytes  5.87 Mbits/sec  151.898 ms 2226/2230 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  4] local 10.0.0.28 port 5063 connected with 10.0.0.19 port 45127
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  4] 0.0000-0.0062 sec  0.003 MBytes  3.78 Mbits/sec  160.533 ms 2234/2236 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  5] local 10.0.0.28 port 5063 connected with 10.0.0.19 port 45127
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  5] 0.0000-0.0001 sec  0.003 MBytes  0.000 Mbits/sec  156.720 ms 2239/2241 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  6] local 10.0.0.28 port 5063 connected with 10.0.0.19 port 45127
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  6] 0.0000-0.0119 sec  0.007 MBytes  4.93 Mbits/sec  131.800 ms 2244/2249 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  7] local 10.0.0.28 port 5063 connected with 10.0.0.19 port 45127
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  7] 0.0000-0.0337 sec  0.003 MBytes  0.697 Mbits/sec  145.358 ms 2254/2256 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  8] local 10.0.0.28 port 5063 connected with 10.0.0.19 port 45127
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  8] 0.0000-0.0170 sec  0.004 MBytes  2.07 Mbits/sec  134.379 ms 2259/2262 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  9] local 10.0.0.28 port 5063 connected with 10.0.0.19 port 45127
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  9] 0.0000-0.0039 sec  0.004 MBytes  9.01 Mbits/sec  131.489 ms 2263/2266 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 10] local 10.0.0.28 port 5063 connected with 10.0.0.19 port 45127
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 10] 0.0000-0.0550 sec  0.007 MBytes  1.07 Mbits/sec  111.198 ms 2272/2277 (1e+02%)
+[  4] WARNING: ack of last datagram failed.

@@ -1,0 +1,59 @@
+------------------------------------------------------------
+Server listening on UDP port 5009
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.31 port 5009 connected with 10.0.0.7 port 60374
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-1.0000 sec  0.379 MBytes  3.18 Mbits/sec   0.026 ms 0/270 (0%)
+[  1] 1.0000-2.0000 sec  0.376 MBytes  3.15 Mbits/sec   0.056 ms 0/268 (0%)
+[  1] 2.0000-3.0000 sec  0.374 MBytes  3.14 Mbits/sec   0.085 ms 0/267 (0%)
+[  1] 3.0000-4.0000 sec  0.376 MBytes  3.15 Mbits/sec   0.020 ms 0/268 (0%)
+[  1] 4.0000-5.0000 sec  0.374 MBytes  3.14 Mbits/sec   0.022 ms 0/267 (0%)
+[  1] 5.0000-6.0000 sec  0.376 MBytes  3.15 Mbits/sec   0.020 ms 0/268 (0%)
+[  1] 6.0000-7.0000 sec  0.374 MBytes  3.14 Mbits/sec   0.015 ms 0/267 (0%)
+[  1] 7.0000-8.0000 sec  0.376 MBytes  3.15 Mbits/sec   0.013 ms 0/268 (0%)
+[  1] 8.0000-9.0000 sec  0.374 MBytes  3.14 Mbits/sec   0.014 ms 0/267 (0%)
+[  1] 9.0000-10.0000 sec  0.313 MBytes  2.62 Mbits/sec   1.520 ms 0/223 (0%)
+[  1] 10.0000-11.0000 sec  0.269 MBytes  2.26 Mbits/sec   1.530 ms 0/192 (0%)
+[  1] 11.0000-12.0000 sec  0.269 MBytes  2.26 Mbits/sec   1.523 ms 0/192 (0%)
+[  1] 12.0000-13.0000 sec  0.283 MBytes  2.38 Mbits/sec   0.968 ms 0/202 (0%)
+[  1] 13.0000-14.0000 sec  0.297 MBytes  2.49 Mbits/sec   1.020 ms 0/212 (0%)
+[  1] 14.0000-15.0000 sec  0.181 MBytes  1.52 Mbits/sec   0.996 ms 126/255 (49%)
+[  1] 15.0000-16.0000 sec  0.074 MBytes  0.623 Mbits/sec   0.138 ms 221/274 (81%)
+[  1] 16.0000-17.0000 sec  0.069 MBytes  0.576 Mbits/sec   0.115 ms 218/267 (82%)
+[  1] 17.0000-18.0000 sec  0.133 MBytes  1.12 Mbits/sec   0.253 ms 171/266 (64%)
+[  1] 18.0000-19.0000 sec  0.109 MBytes  0.917 Mbits/sec   0.270 ms 187/265 (71%)
+[  1] 19.0000-20.0000 sec  0.015 MBytes  0.129 Mbits/sec   0.377 ms 237/248 (96%)
+[  1] 20.0000-21.0000 sec  0.010 MBytes  0.082 Mbits/sec   0.371 ms 190/197 (96%)
+[  1] 21.0000-22.0000 sec  0.043 MBytes  0.365 Mbits/sec  248.166 ms 436/467 (93%)
+[  1] 21.0000-22.0000 sec  7 datagrams received out-of-order
+[  1] 22.0000-23.0000 sec  0.036 MBytes  0.306 Mbits/sec  88.752 ms 0/24 (0%)
+[  1] 22.0000-23.0000 sec  2 datagrams received out-of-order
+[  1] 23.0000-24.0000 sec  0.034 MBytes  0.282 Mbits/sec  48.660 ms 0/24 (0%)
+[  1] 24.0000-25.0000 sec  0.049 MBytes  0.412 Mbits/sec  23.500 ms 0/35 (0%)
+[  1] 25.0000-26.0000 sec  0.048 MBytes  0.400 Mbits/sec   3.744 ms 201/235 (86%)
+[  1] 26.0000-27.0000 sec  0.038 MBytes  0.318 Mbits/sec   0.734 ms 237/264 (90%)
+[  1] 27.0000-28.0000 sec  0.032 MBytes  0.270 Mbits/sec   0.244 ms 232/255 (91%)
+[  1] 28.0000-29.0000 sec  0.027 MBytes  0.223 Mbits/sec   0.276 ms 234/253 (92%)
+[  1] 29.0000-30.0000 sec  0.031 MBytes  0.259 Mbits/sec   0.264 ms 266/288 (92%)
+[  1] 30.0000-31.0000 sec  0.071 MBytes  0.600 Mbits/sec  1063.689 ms 866/917 (94%)
+[  1] 30.0000-31.0000 sec  16 datagrams received out-of-order
+[  1] 31.0000-32.0000 sec  0.083 MBytes  0.694 Mbits/sec  1773.686 ms 206/265 (78%)
+[  1] 31.0000-32.0000 sec  25 datagrams received out-of-order
+[  1] 32.0000-33.0000 sec  0.064 MBytes  0.541 Mbits/sec  1017.386 ms 197/243 (81%)
+[  1] 32.0000-33.0000 sec  14 datagrams received out-of-order
+[  1] 33.0000-34.0000 sec  0.107 MBytes  0.894 Mbits/sec  438.073 ms 372/448 (83%)
+[  1] 33.0000-34.0000 sec  12 datagrams received out-of-order
+[  1] 34.0000-35.0000 sec  0.098 MBytes  0.823 Mbits/sec  496.168 ms 49/119 (41%)
+[  1] 34.0000-35.0000 sec  13 datagrams received out-of-order
+[  1] 35.0000-36.0000 sec  0.064 MBytes  0.541 Mbits/sec  1040.070 ms 219/265 (83%)
+[  1] 35.0000-36.0000 sec  11 datagrams received out-of-order
+[  1] 36.0000-37.0000 sec  0.056 MBytes  0.470 Mbits/sec  143.196 ms 225/265 (85%)
+[  1] 36.0000-37.0000 sec  3 datagrams received out-of-order
+[  1] 37.0000-38.0000 sec  0.052 MBytes  0.435 Mbits/sec  13.275 ms 228/265 (86%)
+[  1] 38.0000-39.0000 sec  0.076 MBytes  0.635 Mbits/sec   0.538 ms 223/277 (81%)
+[  1] 39.0000-40.0000 sec  0.073 MBytes  0.612 Mbits/sec   0.138 ms 213/265 (80%)
+[  1] 40.0000-41.0000 sec  0.073 MBytes  0.612 Mbits/sec   0.184 ms 213/265 (80%)
+[  1] 0.0000-41.1550 sec  6.59 MBytes  1.34 Mbits/sec   1.941 ms 6000/10703 (56%)
+[  1] 0.0000-41.1550 sec  103 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.

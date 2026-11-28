@@ -1,0 +1,53 @@
+------------------------------------------------------------
+Server listening on UDP port 5044
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.31 port 5044 connected with 10.0.0.1 port 39719
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-0.1367 sec  0.004 MBytes  0.258 Mbits/sec  843.678 ms 2978/2981 (1e+02%)
+[  1] 0.0000-0.1367 sec  1 datagrams received out-of-order
+[  2] local 10.0.0.31 port 5044 connected with 10.0.0.1 port 39719
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  2] 0.0000-1.0000 sec  0.003 MBytes  0.024 Mbits/sec  897.476 ms 2011/2014 (1e+02%)
+[  2] 0.0000-1.0000 sec  2 datagrams received out-of-order
+[  2] 1.0000-2.0000 sec  0.001 MBytes  0.012 Mbits/sec  863.479 ms 57/59 (97%)
+[  2] 1.0000-2.0000 sec  1 datagrams received out-of-order
+[  2] 2.0000-3.0000 sec  0.000 MBytes  0.000 Mbits/sec  863.479 ms 0/0 (-nan%)
+[  2] 3.0000-4.0000 sec  0.000 MBytes  0.000 Mbits/sec  863.479 ms 0/0 (-nan%)
+[  2] 4.0000-5.0000 sec  0.007 MBytes  0.059 Mbits/sec  882.983 ms 12/17 (71%)
+[  2] 4.0000-5.0000 sec  3 datagrams received out-of-order
+[  2] 5.0000-6.0000 sec  0.001 MBytes  0.012 Mbits/sec  809.227 ms 0/0 (-nan%)
+[  2] 5.0000-6.0000 sec  2 datagrams received out-of-order
+[  2] 6.0000-7.0000 sec  0.000 MBytes  0.000 Mbits/sec  809.227 ms 0/0 (-nan%)
+[  2] 7.0000-7.3722 sec  0.001 MBytes  0.032 Mbits/sec  807.988 ms 897/898 (1e+02%)
+[  2] 0.0000-7.3722 sec  0.014 MBytes  0.016 Mbits/sec  807.988 ms 2975/2988 (1e+02%)
+[  2] 0.0000-7.3722 sec  8 datagrams received out-of-order
+[  3] local 10.0.0.31 port 5044 connected with 10.0.0.1 port 39719
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  3] 0.0000-0.0967 sec  0.003 MBytes  0.243 Mbits/sec  1435.054 ms 2979/2981 (1e+02%)
+[  4] local 10.0.0.31 port 5044 connected with 10.0.0.1 port 39719
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  4] 0.0000-1.0000 sec  0.006 MBytes  0.047 Mbits/sec  1406.523 ms 2069/2073 (1e+02%)
+[  4] 0.0000-1.0000 sec  3 datagrams received out-of-order
+[  4] 1.0000-2.0000 sec  0.000 MBytes  0.000 Mbits/sec  1406.523 ms 0/0 (-nan%)
+[  4] 2.0000-3.0000 sec  0.000 MBytes  0.000 Mbits/sec  1406.523 ms 0/0 (-nan%)
+[  4] 3.0000-4.0000 sec  0.000 MBytes  0.000 Mbits/sec  1406.523 ms 0/0 (-nan%)
+[  4] 4.0000-5.0000 sec  0.000 MBytes  0.000 Mbits/sec  1406.523 ms 0/0 (-nan%)
+[  4] 5.0000-6.0000 sec  0.000 MBytes  0.000 Mbits/sec  1406.523 ms 0/0 (-nan%)
+[  4] 6.0000-7.0000 sec  0.000 MBytes  0.000 Mbits/sec  1406.523 ms 0/0 (-nan%)
+[  4] 7.0000-8.0000 sec  0.000 MBytes  0.000 Mbits/sec  1406.523 ms 0/0 (-nan%)
+[  4] 8.0000-9.0000 sec  0.000 MBytes  0.000 Mbits/sec  1406.523 ms 0/0 (-nan%)
+[  4] 9.0000-10.0000 sec  0.000 MBytes  0.000 Mbits/sec  1406.523 ms 0/0 (-nan%)
+[  4] 10.0000-11.0000 sec  0.000 MBytes  0.000 Mbits/sec  1406.523 ms 0/0 (-nan%)
+[  4] 11.0000-12.0000 sec  0.000 MBytes  0.000 Mbits/sec  1406.523 ms 0/0 (-nan%)
+[  4] 12.0000-13.0000 sec  0.000 MBytes  0.000 Mbits/sec  1406.523 ms 0/0 (-nan%)
+[  4] 13.0000-14.0000 sec  0.000 MBytes  0.000 Mbits/sec  1406.523 ms 0/0 (-nan%)
+[  4] 14.0000-15.0000 sec  0.000 MBytes  0.000 Mbits/sec  1406.523 ms 0/0 (-nan%)
+[  4] 15.0000-16.0000 sec  0.000 MBytes  0.000 Mbits/sec  1406.523 ms 0/0 (-nan%)
+[  4] 16.0000-17.0000 sec  0.000 MBytes  0.000 Mbits/sec  1406.523 ms 0/0 (-nan%)
+[  4] 17.0000-18.0000 sec  0.000 MBytes  0.000 Mbits/sec  1406.523 ms 0/0 (-nan%)
+Waiting for server threads to complete. Interrupt again to force quit.
+[  4] 18.0000-19.0000 sec  0.000 MBytes  0.000 Mbits/sec  1406.523 ms 0/0 (-nan%)
+[  4] 0.0000-19.2118 sec  0.006 MBytes  0.002 Mbits/sec  1406.523 ms 2069/2073 (1e+02%)
+[  4] 0.0000-19.2118 sec  3 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.

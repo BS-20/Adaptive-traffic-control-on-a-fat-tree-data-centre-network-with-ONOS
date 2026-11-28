@@ -1,0 +1,16 @@
+------------------------------------------------------------
+Server listening on UDP port 5034
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.27 port 5034 connected with 10.0.0.23 port 39618
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-1.0000 sec  0.087 MBytes  0.729 Mbits/sec  25.107 ms 39/101 (39%)
+[  1] 0.0000-1.0000 sec  28 datagrams received out-of-order
+[  1] 1.0000-2.0000 sec  0.052 MBytes  0.435 Mbits/sec   6.834 ms 389/426 (91%)
+[  1] 2.0000-3.0000 sec  0.042 MBytes  0.353 Mbits/sec   6.373 ms 581/611 (95%)
+[  1] 3.0000-4.0000 sec  0.050 MBytes  0.423 Mbits/sec   5.796 ms 583/619 (94%)
+[  1] 4.0000-5.0000 sec  0.036 MBytes  0.306 Mbits/sec   5.824 ms 504/530 (95%)
+[  1] 5.0000-6.0000 sec  0.039 MBytes  0.329 Mbits/sec   7.459 ms 532/560 (95%)
+[  1] 6.0000-6.2904 sec  0.010 MBytes  0.283 Mbits/sec  12.847 ms 99/106 (93%)
+[  1] 0.0000-6.2904 sec  0.317 MBytes  0.423 Mbits/sec  12.847 ms 2727/2953 (92%)
+[  1] 0.0000-6.2904 sec  28 datagrams received out-of-order

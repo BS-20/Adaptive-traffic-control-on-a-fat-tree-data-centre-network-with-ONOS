@@ -1,0 +1,12 @@
+time,feature,event,subject,detail
+1795570081.97,app,START,police,"poll 2 s, police adaptive, detect xgboost models/xgb.json"
+1795570096.02,police,METER,h5,"29.0 Mbit/s, c2-a7 at 100%, fair share 5.1, meter 14.5 Mbit/s"
+1795570098.01,police,NO_METER,h6,"3.2 Mbit/s, within its fair share 3.2 of c2-a7"
+1795570098.01,police,NO_METER,h7,"3.2 Mbit/s, busiest link c4-a8 at 32%"
+1795570098.01,police,DECREASE,h5,c2-a7 at 100%: 14.5 -> 7.3 Mbit/s (share 4.8)
+1795570100.01,police,DECREASE,h5,c2-a7 at 100%: 7.3 -> 5.3 Mbit/s (share 5.3)
+1795570106.01,police,DECREASE,h5,c4-a8 at 94%: 6.3 -> 3.2 Mbit/s (share 2.7)
+1795570108.01,police,DECREASE,h5,c4-a8 at 100%: 3.2 -> 2.7 Mbit/s (share 2.7)
+1795570116.01,police,DECREASE,h5,c2-a7 at 100%: 4.2 -> 2.7 Mbit/s (share 2.7)
+1795570124.01,police,DECREASE,h5,c4-a8 at 92%: 3.7 -> 2.7 Mbit/s (share 2.7)
+1795570146.01,police,RELEASE,h5,meter above demand 0.0 Mbit/s for 10 s

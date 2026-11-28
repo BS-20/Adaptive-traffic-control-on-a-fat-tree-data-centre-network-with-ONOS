@@ -1,0 +1,519 @@
+{
+  "run": 9,
+  "t0": 1795547258.4836078,
+  "duration": 120,
+  "flows": [
+    {
+      "src": "h6",
+      "dst": "h27",
+      "rate": 1.3311,
+      "pkt": 64,
+      "role": "flood",
+      "offset": 21.2,
+      "length": 72.6,
+      "port": 5001,
+      "log": "iperf_0_h6-h27.log"
+    },
+    {
+      "src": "h1",
+      "dst": "h27",
+      "rate": 1.9046,
+      "pkt": 64,
+      "role": "flood",
+      "offset": 21.2,
+      "length": 72.6,
+      "port": 5002,
+      "log": "iperf_1_h1-h27.log"
+    },
+    {
+      "src": "h16",
+      "dst": "h27",
+      "rate": 1.2806,
+      "pkt": 64,
+      "role": "flood",
+      "offset": 21.2,
+      "length": 72.6,
+      "port": 5003,
+      "log": "iperf_2_h16-h27.log"
+    },
+    {
+      "src": "h3",
+      "dst": "h27",
+      "rate": 1.9229,
+      "pkt": 64,
+      "role": "flood",
+      "offset": 21.2,
+      "length": 72.6,
+      "port": 5004,
+      "log": "iperf_3_h3-h27.log"
+    },
+    {
+      "src": "h17",
+      "dst": "h27",
+      "rate": 1.3248,
+      "pkt": 64,
+      "role": "flood",
+      "offset": 21.2,
+      "length": 72.6,
+      "port": 5005,
+      "log": "iperf_4_h17-h27.log"
+    },
+    {
+      "src": "h22",
+      "dst": "h29",
+      "rate": 7.22,
+      "role": "legit",
+      "offset": 14.9,
+      "pkt": 1470,
+      "port": 5006,
+      "log": "iperf_5_h22-h29.log"
+    },
+    {
+      "src": "h24",
+      "dst": "h30",
+      "rate": 2.87,
+      "role": "legit",
+      "offset": 19.2,
+      "pkt": 1470,
+      "port": 5007,
+      "log": "iperf_6_h24-h30.log"
+    },
+    {
+      "src": "h20",
+      "dst": "h27",
+      "rate": 5.67,
+      "role": "legit",
+      "offset": 19.6,
+      "pkt": 1470,
+      "port": 5008,
+      "log": "iperf_7_h20-h27.log"
+    },
+    {
+      "src": "h8",
+      "dst": "h30",
+      "rate": 9.0,
+      "role": "burst",
+      "offset": 30.9,
+      "length": 4.9,
+      "pkt": 1470,
+      "port": 5009,
+      "log": "iperf_8_h8-h30.log"
+    },
+    {
+      "src": "h8",
+      "dst": "h30",
+      "rate": 9.0,
+      "role": "burst",
+      "offset": 39.2,
+      "length": 4.9,
+      "pkt": 1470,
+      "port": 5010,
+      "log": "iperf_9_h8-h30.log"
+    },
+    {
+      "src": "h8",
+      "dst": "h30",
+      "rate": 9.0,
+      "role": "burst",
+      "offset": 47.6,
+      "length": 4.9,
+      "pkt": 1470,
+      "port": 5011,
+      "log": "iperf_10_h8-h30.log"
+    },
+    {
+      "src": "h8",
+      "dst": "h30",
+      "rate": 9.0,
+      "role": "burst",
+      "offset": 55.9,
+      "length": 4.9,
+      "pkt": 1470,
+      "port": 5012,
+      "log": "iperf_11_h8-h30.log"
+    },
+    {
+      "src": "h8",
+      "dst": "h30",
+      "rate": 9.0,
+      "role": "burst",
+      "offset": 64.2,
+      "length": 4.9,
+      "pkt": 1470,
+      "port": 5013,
+      "log": "iperf_12_h8-h30.log"
+    },
+    {
+      "src": "h8",
+      "dst": "h30",
+      "rate": 9.0,
+      "role": "burst",
+      "offset": 72.6,
+      "length": 4.9,
+      "pkt": 1470,
+      "port": 5014,
+      "log": "iperf_13_h8-h30.log"
+    },
+    {
+      "src": "h8",
+      "dst": "h30",
+      "rate": 9.0,
+      "role": "burst",
+      "offset": 80.9,
+      "length": 4.9,
+      "pkt": 1470,
+      "port": 5015,
+      "log": "iperf_14_h8-h30.log"
+    },
+    {
+      "src": "h8",
+      "dst": "h30",
+      "rate": 9.0,
+      "role": "burst",
+      "offset": 89.3,
+      "length": 4.9,
+      "pkt": 1470,
+      "port": 5016,
+      "log": "iperf_15_h8-h30.log"
+    },
+    {
+      "src": "h8",
+      "dst": "h30",
+      "rate": 9.0,
+      "role": "burst",
+      "offset": 97.6,
+      "length": 4.9,
+      "pkt": 1470,
+      "port": 5017,
+      "log": "iperf_16_h8-h30.log"
+    },
+    {
+      "src": "h8",
+      "dst": "h30",
+      "rate": 9.0,
+      "role": "burst",
+      "offset": 105.9,
+      "length": 4.9,
+      "pkt": 1470,
+      "port": 5018,
+      "log": "iperf_17_h8-h30.log"
+    },
+    {
+      "src": "h8",
+      "dst": "h30",
+      "rate": 9.0,
+      "role": "burst",
+      "offset": 114.3,
+      "length": 4.9,
+      "pkt": 1470,
+      "port": 5019,
+      "log": "iperf_18_h8-h30.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h28",
+      "rate": 7.6,
+      "role": "burst",
+      "offset": 15.3,
+      "length": 2.9,
+      "pkt": 1470,
+      "port": 5020,
+      "log": "iperf_19_h4-h28.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h28",
+      "rate": 7.6,
+      "role": "burst",
+      "offset": 22.5,
+      "length": 2.9,
+      "pkt": 1470,
+      "port": 5021,
+      "log": "iperf_20_h4-h28.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h28",
+      "rate": 7.6,
+      "role": "burst",
+      "offset": 29.7,
+      "length": 2.9,
+      "pkt": 1470,
+      "port": 5022,
+      "log": "iperf_21_h4-h28.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h28",
+      "rate": 7.6,
+      "role": "burst",
+      "offset": 36.9,
+      "length": 2.9,
+      "pkt": 1470,
+      "port": 5023,
+      "log": "iperf_22_h4-h28.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h28",
+      "rate": 7.6,
+      "role": "burst",
+      "offset": 44.2,
+      "length": 2.9,
+      "pkt": 1470,
+      "port": 5024,
+      "log": "iperf_23_h4-h28.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h28",
+      "rate": 7.6,
+      "role": "burst",
+      "offset": 51.4,
+      "length": 2.9,
+      "pkt": 1470,
+      "port": 5025,
+      "log": "iperf_24_h4-h28.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h28",
+      "rate": 7.6,
+      "role": "burst",
+      "offset": 58.6,
+      "length": 2.9,
+      "pkt": 1470,
+      "port": 5026,
+      "log": "iperf_25_h4-h28.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h28",
+      "rate": 7.6,
+      "role": "burst",
+      "offset": 65.8,
+      "length": 2.9,
+      "pkt": 1470,
+      "port": 5027,
+      "log": "iperf_26_h4-h28.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h28",
+      "rate": 7.6,
+      "role": "burst",
+      "offset": 73.0,
+      "length": 2.9,
+      "pkt": 1470,
+      "port": 5028,
+      "log": "iperf_27_h4-h28.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h28",
+      "rate": 7.6,
+      "role": "burst",
+      "offset": 80.2,
+      "length": 2.9,
+      "pkt": 1470,
+      "port": 5029,
+      "log": "iperf_28_h4-h28.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h28",
+      "rate": 7.6,
+      "role": "burst",
+      "offset": 87.5,
+      "length": 2.9,
+      "pkt": 1470,
+      "port": 5030,
+      "log": "iperf_29_h4-h28.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h28",
+      "rate": 7.6,
+      "role": "burst",
+      "offset": 94.7,
+      "length": 2.9,
+      "pkt": 1470,
+      "port": 5031,
+      "log": "iperf_30_h4-h28.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h28",
+      "rate": 7.6,
+      "role": "burst",
+      "offset": 101.9,
+      "length": 2.9,
+      "pkt": 1470,
+      "port": 5032,
+      "log": "iperf_31_h4-h28.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h28",
+      "rate": 7.6,
+      "role": "burst",
+      "offset": 109.1,
+      "length": 2.9,
+      "pkt": 1470,
+      "port": 5033,
+      "log": "iperf_32_h4-h28.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h28",
+      "rate": 7.6,
+      "role": "burst",
+      "offset": 116.3,
+      "length": 2.9,
+      "pkt": 1470,
+      "port": 5034,
+      "log": "iperf_33_h4-h28.log"
+    },
+    {
+      "src": "h5",
+      "dst": "h29",
+      "rate": 3.27,
+      "role": "legit",
+      "offset": 18.9,
+      "pkt": 1470,
+      "port": 5035,
+      "log": "iperf_34_h5-h29.log"
+    },
+    {
+      "src": "h2",
+      "dst": "h27",
+      "rate": 0.68,
+      "role": "legit",
+      "proto": "tcp",
+      "offset": 30.0,
+      "pkt": 1470,
+      "port": 5036,
+      "log": "iperf_35_h2-h27.log"
+    },
+    {
+      "src": "h23",
+      "dst": "h29",
+      "rate": 4.7,
+      "role": "burst",
+      "offset": 30.9,
+      "length": 4.3,
+      "pkt": 1470,
+      "port": 5037,
+      "log": "iperf_36_h23-h29.log"
+    },
+    {
+      "src": "h23",
+      "dst": "h29",
+      "rate": 4.7,
+      "role": "burst",
+      "offset": 44.4,
+      "length": 4.3,
+      "pkt": 1470,
+      "port": 5038,
+      "log": "iperf_37_h23-h29.log"
+    },
+    {
+      "src": "h23",
+      "dst": "h29",
+      "rate": 4.7,
+      "role": "burst",
+      "offset": 57.9,
+      "length": 4.3,
+      "pkt": 1470,
+      "port": 5039,
+      "log": "iperf_38_h23-h29.log"
+    },
+    {
+      "src": "h23",
+      "dst": "h29",
+      "rate": 4.7,
+      "role": "burst",
+      "offset": 71.3,
+      "length": 4.3,
+      "pkt": 1470,
+      "port": 5040,
+      "log": "iperf_39_h23-h29.log"
+    },
+    {
+      "src": "h23",
+      "dst": "h29",
+      "rate": 4.7,
+      "role": "burst",
+      "offset": 84.8,
+      "length": 4.3,
+      "pkt": 1470,
+      "port": 5041,
+      "log": "iperf_40_h23-h29.log"
+    },
+    {
+      "src": "h23",
+      "dst": "h29",
+      "rate": 4.7,
+      "role": "burst",
+      "offset": 98.3,
+      "length": 4.3,
+      "pkt": 1470,
+      "port": 5042,
+      "log": "iperf_41_h23-h29.log"
+    },
+    {
+      "src": "h23",
+      "dst": "h29",
+      "rate": 4.7,
+      "role": "burst",
+      "offset": 111.8,
+      "length": 4.3,
+      "pkt": 1470,
+      "port": 5043,
+      "log": "iperf_42_h23-h29.log"
+    },
+    {
+      "src": "h15",
+      "dst": "h27",
+      "rate": 5.08,
+      "role": "legit",
+      "proto": "tcp",
+      "offset": 11.7,
+      "pkt": 1470,
+      "port": 5044,
+      "log": "iperf_43_h15-h27.log"
+    },
+    {
+      "src": "h11",
+      "dst": "h31",
+      "rate": 2.9,
+      "role": "legit",
+      "offset": 8.2,
+      "pkt": 1470,
+      "port": 5045,
+      "log": "iperf_44_h11-h31.log"
+    }
+  ],
+  "attack": {
+    "h6": [
+      21.2,
+      93.8
+    ],
+    "h1": [
+      21.2,
+      93.8
+    ],
+    "h16": [
+      21.2,
+      93.8
+    ],
+    "h3": [
+      21.2,
+      93.8
+    ],
+    "h17": [
+      21.2,
+      93.8
+    ]
+  }
+}

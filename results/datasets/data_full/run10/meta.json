@@ -1,0 +1,325 @@
+{
+  "run": 10,
+  "t0": 1795547401.741726,
+  "duration": 120,
+  "flows": [
+    {
+      "src": "h22",
+      "dst": "h25",
+      "rate": 3.1108,
+      "pkt": 256,
+      "role": "flood",
+      "offset": 27.8,
+      "length": 69.0,
+      "port": 5001,
+      "log": "iperf_0_h22-h25.log"
+    },
+    {
+      "src": "h20",
+      "dst": "h25",
+      "rate": 5.6703,
+      "pkt": 256,
+      "role": "flood",
+      "offset": 27.8,
+      "length": 69.0,
+      "port": 5002,
+      "log": "iperf_1_h20-h25.log"
+    },
+    {
+      "src": "h8",
+      "dst": "h25",
+      "rate": 8.5681,
+      "pkt": 256,
+      "role": "flood",
+      "offset": 27.8,
+      "length": 69.0,
+      "port": 5003,
+      "log": "iperf_2_h8-h25.log"
+    },
+    {
+      "src": "h18",
+      "dst": "h25",
+      "rate": 9.2055,
+      "pkt": 256,
+      "role": "flood",
+      "offset": 27.8,
+      "length": 69.0,
+      "port": 5004,
+      "log": "iperf_3_h18-h25.log"
+    },
+    {
+      "src": "h3",
+      "dst": "h25",
+      "rate": 7.6913,
+      "pkt": 256,
+      "role": "flood",
+      "offset": 27.8,
+      "length": 69.0,
+      "port": 5005,
+      "log": "iperf_4_h3-h25.log"
+    },
+    {
+      "src": "h14",
+      "dst": "h25",
+      "rate": 5.75,
+      "role": "legit",
+      "offset": 15.6,
+      "pkt": 1470,
+      "port": 5006,
+      "log": "iperf_5_h14-h25.log"
+    },
+    {
+      "src": "h19",
+      "dst": "h25",
+      "rate": 1.9919,
+      "pkt": 160,
+      "role": "voip",
+      "offset": 22.7,
+      "port": 5007,
+      "log": "iperf_6_h19-h25.log"
+    },
+    {
+      "src": "h21",
+      "dst": "h25",
+      "rate": 11.1,
+      "role": "bulk",
+      "offset": 20.5,
+      "pkt": 1470,
+      "port": 5008,
+      "log": "iperf_7_h21-h25.log"
+    },
+    {
+      "src": "h6",
+      "dst": "h28",
+      "rate": 5.6,
+      "role": "legit",
+      "offset": 2.3,
+      "pkt": 1470,
+      "port": 5009,
+      "log": "iperf_8_h6-h28.log"
+    },
+    {
+      "src": "h23",
+      "dst": "h29",
+      "rate": 2.03,
+      "role": "legit",
+      "offset": 19.0,
+      "pkt": 1470,
+      "port": 5010,
+      "log": "iperf_9_h23-h29.log"
+    },
+    {
+      "src": "h7",
+      "dst": "h27",
+      "rate": 5.6,
+      "role": "legit",
+      "offset": 23.5,
+      "pkt": 1470,
+      "port": 5011,
+      "log": "iperf_10_h7-h27.log"
+    },
+    {
+      "src": "h12",
+      "dst": "h32",
+      "rate": 1.0563,
+      "pkt": 80,
+      "role": "voip",
+      "offset": 1.4,
+      "port": 5012,
+      "log": "iperf_11_h12-h32.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h28",
+      "rate": 4.2,
+      "role": "burst",
+      "offset": 30.6,
+      "length": 4.6,
+      "pkt": 1470,
+      "port": 5013,
+      "log": "iperf_12_h4-h28.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h28",
+      "rate": 4.2,
+      "role": "burst",
+      "offset": 38.4,
+      "length": 4.6,
+      "pkt": 1470,
+      "port": 5014,
+      "log": "iperf_13_h4-h28.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h28",
+      "rate": 4.2,
+      "role": "burst",
+      "offset": 46.2,
+      "length": 4.6,
+      "pkt": 1470,
+      "port": 5015,
+      "log": "iperf_14_h4-h28.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h28",
+      "rate": 4.2,
+      "role": "burst",
+      "offset": 54.0,
+      "length": 4.6,
+      "pkt": 1470,
+      "port": 5016,
+      "log": "iperf_15_h4-h28.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h28",
+      "rate": 4.2,
+      "role": "burst",
+      "offset": 61.8,
+      "length": 4.6,
+      "pkt": 1470,
+      "port": 5017,
+      "log": "iperf_16_h4-h28.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h28",
+      "rate": 4.2,
+      "role": "burst",
+      "offset": 69.6,
+      "length": 4.6,
+      "pkt": 1470,
+      "port": 5018,
+      "log": "iperf_17_h4-h28.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h28",
+      "rate": 4.2,
+      "role": "burst",
+      "offset": 77.4,
+      "length": 4.6,
+      "pkt": 1470,
+      "port": 5019,
+      "log": "iperf_18_h4-h28.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h28",
+      "rate": 4.2,
+      "role": "burst",
+      "offset": 85.1,
+      "length": 4.6,
+      "pkt": 1470,
+      "port": 5020,
+      "log": "iperf_19_h4-h28.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h28",
+      "rate": 4.2,
+      "role": "burst",
+      "offset": 92.9,
+      "length": 4.6,
+      "pkt": 1470,
+      "port": 5021,
+      "log": "iperf_20_h4-h28.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h28",
+      "rate": 4.2,
+      "role": "burst",
+      "offset": 100.7,
+      "length": 4.6,
+      "pkt": 1470,
+      "port": 5022,
+      "log": "iperf_21_h4-h28.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h28",
+      "rate": 4.2,
+      "role": "burst",
+      "offset": 108.5,
+      "length": 4.6,
+      "pkt": 1470,
+      "port": 5023,
+      "log": "iperf_22_h4-h28.log"
+    },
+    {
+      "src": "h2",
+      "dst": "h26",
+      "rate": 2.1068,
+      "pkt": 80,
+      "role": "voip",
+      "offset": 12.0,
+      "port": 5024,
+      "log": "iperf_23_h2-h26.log"
+    },
+    {
+      "src": "h9",
+      "dst": "h25",
+      "rate": 7.0,
+      "role": "legit",
+      "offset": 32.8,
+      "pkt": 1470,
+      "port": 5025,
+      "log": "iperf_24_h9-h25.log"
+    },
+    {
+      "src": "h10",
+      "dst": "h30",
+      "rate": 1.3,
+      "role": "legit",
+      "offset": 26.3,
+      "pkt": 1470,
+      "port": 5026,
+      "log": "iperf_25_h10-h30.log"
+    },
+    {
+      "src": "h16",
+      "dst": "h25",
+      "rate": 5.14,
+      "role": "legit",
+      "offset": 27.2,
+      "pkt": 1470,
+      "port": 5027,
+      "log": "iperf_26_h16-h25.log"
+    },
+    {
+      "src": "h15",
+      "dst": "h25",
+      "rate": 10.7,
+      "role": "bulk",
+      "offset": 8.5,
+      "pkt": 1470,
+      "port": 5028,
+      "log": "iperf_27_h15-h25.log"
+    }
+  ],
+  "attack": {
+    "h22": [
+      27.8,
+      96.8
+    ],
+    "h20": [
+      27.8,
+      96.8
+    ],
+    "h8": [
+      27.8,
+      96.8
+    ],
+    "h18": [
+      27.8,
+      96.8
+    ],
+    "h3": [
+      27.8,
+      96.8
+    ]
+  }
+}

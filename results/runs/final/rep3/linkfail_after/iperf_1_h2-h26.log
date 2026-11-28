@@ -1,0 +1,54 @@
+------------------------------------------------------------
+Server listening on UDP port 5002
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.26 port 5002 connected with 10.0.0.2 port 43923
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-1.0000 sec  0.203 MBytes  1.71 Mbits/sec   4.114 ms 0/145 (0%)
+[  1] 1.0000-2.0000 sec  0.203 MBytes  1.71 Mbits/sec   4.088 ms 0/145 (0%)
+[  1] 2.0000-3.0000 sec  0.202 MBytes  1.69 Mbits/sec   4.128 ms 0/144 (0%)
+[  1] 3.0000-4.0000 sec  0.202 MBytes  1.69 Mbits/sec   4.135 ms 1/145 (0.69%)
+[  1] 4.0000-5.0000 sec  0.435 MBytes  3.65 Mbits/sec   0.487 ms 37/347 (11%)
+[  1] 5.0000-6.0000 sec  0.402 MBytes  3.38 Mbits/sec   0.435 ms 70/357 (20%)
+[  1] 6.0000-7.0000 sec  0.318 MBytes  2.67 Mbits/sec   0.361 ms 130/357 (36%)
+[  1] 7.0000-8.0000 sec  0.778 MBytes  6.53 Mbits/sec  1714.757 ms 663/1218 (54%)
+[  1] 7.0000-8.0000 sec  210 datagrams received out-of-order
+[  1] 8.0000-9.0000 sec  0.772 MBytes  6.48 Mbits/sec  1656.753 ms 0/356 (0%)
+[  1] 8.0000-9.0000 sec  195 datagrams received out-of-order
+[  1] 9.0000-10.0000 sec  0.543 MBytes  4.55 Mbits/sec  10.387 ms 0/236 (0%)
+[  1] 9.0000-10.0000 sec  151 datagrams received out-of-order
+[  1] 10.0000-11.0000 sec  0.290 MBytes  2.43 Mbits/sec   2.034 ms 0/207 (0%)
+[  1] 11.0000-12.0000 sec  0.290 MBytes  2.43 Mbits/sec   2.037 ms 0/207 (0%)
+[  1] 12.0000-13.0000 sec  0.428 MBytes  3.59 Mbits/sec   0.487 ms 40/345 (12%)
+[  1] 13.0000-14.0000 sec  0.440 MBytes  3.69 Mbits/sec   0.519 ms 44/358 (12%)
+[  1] 14.0000-15.0000 sec  0.436 MBytes  3.66 Mbits/sec   0.468 ms 46/357 (13%)
+[  1] 15.0000-16.0000 sec  0.443 MBytes  3.72 Mbits/sec   0.521 ms 40/356 (11%)
+[  1] 16.0000-17.0000 sec  0.436 MBytes  3.66 Mbits/sec   0.489 ms 46/357 (13%)
+[  1] 17.0000-18.0000 sec  0.440 MBytes  3.69 Mbits/sec   0.502 ms 42/356 (12%)
+[  1] 18.0000-19.0000 sec  0.443 MBytes  3.72 Mbits/sec   0.511 ms 41/357 (11%)
+[  1] 19.0000-20.0000 sec  0.446 MBytes  3.74 Mbits/sec   0.490 ms 35/353 (9.9%)
+[  1] 20.0000-21.0000 sec  0.282 MBytes  2.36 Mbits/sec   2.034 ms 445/646 (69%)
+[  1] 21.0000-22.0000 sec  0.289 MBytes  2.42 Mbits/sec   2.035 ms 0/206 (0%)
+[  1] 22.0000-23.0000 sec  0.297 MBytes  2.49 Mbits/sec   1.049 ms 2/214 (0.93%)
+[  1] 23.0000-24.0000 sec  0.345 MBytes  2.89 Mbits/sec   0.836 ms 42/288 (15%)
+[  1] 24.0000-25.0000 sec  0.359 MBytes  3.01 Mbits/sec   0.927 ms 30/286 (10%)
+[  1] 25.0000-26.0000 sec  0.356 MBytes  2.99 Mbits/sec   0.790 ms 34/288 (12%)
+[  1] 26.0000-27.0000 sec  0.360 MBytes  3.02 Mbits/sec   0.784 ms 28/285 (9.8%)
+[  1] 27.0000-28.0000 sec  0.356 MBytes  2.99 Mbits/sec   1.021 ms 32/286 (11%)
+[  1] 28.0000-29.0000 sec  0.353 MBytes  2.96 Mbits/sec   0.964 ms 35/287 (12%)
+[  1] 29.0000-30.0000 sec  0.321 MBytes  2.69 Mbits/sec   0.691 ms 124/353 (35%)
+[  1] 30.0000-31.0000 sec  0.304 MBytes  2.55 Mbits/sec   0.556 ms 139/356 (39%)
+[  1] 31.0000-32.0000 sec  0.236 MBytes  1.98 Mbits/sec   0.597 ms 190/358 (53%)
+[  1] 32.0000-33.0000 sec  0.353 MBytes  2.96 Mbits/sec   0.496 ms 105/357 (29%)
+[  1] 33.0000-34.0000 sec  0.411 MBytes  3.45 Mbits/sec   0.509 ms 62/355 (17%)
+[  1] 34.0000-35.0000 sec  0.307 MBytes  2.58 Mbits/sec   0.455 ms 139/358 (39%)
+[  1] 35.0000-36.0000 sec  0.404 MBytes  3.39 Mbits/sec   0.581 ms 69/357 (19%)
+[  1] 36.0000-37.0000 sec  0.436 MBytes  3.66 Mbits/sec   0.390 ms 46/357 (13%)
+[  1] 37.0000-38.0000 sec  0.418 MBytes  3.50 Mbits/sec   0.495 ms 58/356 (16%)
+[  1] 38.0000-39.0000 sec  0.213 MBytes  1.79 Mbits/sec   0.423 ms 204/356 (57%)
+[  1] 39.0000-40.0000 sec  0.230 MBytes  1.93 Mbits/sec   0.364 ms 193/357 (54%)
+[  1] 40.0000-41.0000 sec  0.457 MBytes  3.83 Mbits/sec   0.514 ms 81/407 (20%)
+[  1] 41.0000-42.0000 sec  0.552 MBytes  4.63 Mbits/sec   0.529 ms 44/438 (10%)
+[  1] 0.0000-42.0345 sec  15.8 MBytes  3.15 Mbits/sec   0.632 ms 2994/14270 (21%)
+[  1] 0.0000-42.0345 sec  556 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.

@@ -1,0 +1,57 @@
+------------------------------------------------------------
+Server listening on UDP port 5004
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.46 port 5004 connected with 10.0.0.37 port 51986
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-1.0000 sec  0.045 MBytes  0.378 Mbits/sec   0.819 ms 8912/9650 (92%)
+[  1] 0.0000-1.0000 sec  6 datagrams received out-of-order
+[  1] 1.0000-2.0000 sec  0.062 MBytes  0.518 Mbits/sec   0.839 ms 8285/9296 (89%)
+[  1] 1.0000-2.0000 sec  1 datagrams received out-of-order
+[  1] 2.0000-3.0000 sec  0.080 MBytes  0.668 Mbits/sec   0.559 ms 7892/9196 (86%)
+[  1] 2.0000-3.0000 sec  1 datagrams received out-of-order
+[  1] 3.0000-4.0000 sec  0.118 MBytes  0.991 Mbits/sec   0.578 ms 7850/9786 (80%)
+[  1] 4.0000-5.0000 sec  0.139 MBytes  1.17 Mbits/sec   0.374 ms 5800/8080 (72%)
+[  1] 4.0000-5.0000 sec  3 datagrams received out-of-order
+[  1] 5.0000-6.0000 sec  0.139 MBytes  1.17 Mbits/sec   0.593 ms 5727/8005 (72%)
+[  1] 5.0000-6.0000 sec  1 datagrams received out-of-order
+[  1] 6.0000-7.0000 sec  0.126 MBytes  1.06 Mbits/sec   0.506 ms 6008/8072 (74%)
+[  1] 6.0000-7.0000 sec  5 datagrams received out-of-order
+[  1] 7.0000-8.0000 sec  0.128 MBytes  1.07 Mbits/sec   0.428 ms 6153/8252 (75%)
+[  1] 7.0000-8.0000 sec  6 datagrams received out-of-order
+[  1] 8.0000-9.0000 sec  0.158 MBytes  1.33 Mbits/sec   0.617 ms 6293/8883 (71%)
+[  1] 8.0000-9.0000 sec  731 datagrams received out-of-order
+[  1] 9.0000-10.0000 sec  0.108 MBytes  0.910 Mbits/sec   0.555 ms 5129/6906 (74%)
+[  1] 9.0000-10.0000 sec  4 datagrams received out-of-order
+[  1] 10.0000-11.0000 sec  0.109 MBytes  0.918 Mbits/sec   0.761 ms 6862/8655 (79%)
+[  1] 10.0000-11.0000 sec  4 datagrams received out-of-order
+[  1] 11.0000-12.0000 sec  0.104 MBytes  0.874 Mbits/sec   0.826 ms 5975/7682 (78%)
+[  1] 11.0000-12.0000 sec  3 datagrams received out-of-order
+[  1] 12.0000-13.0000 sec  0.103 MBytes  0.867 Mbits/sec   0.499 ms 6241/7935 (79%)
+[  1] 12.0000-13.0000 sec  1 datagrams received out-of-order
+[  1] 13.0000-14.0000 sec  0.096 MBytes  0.807 Mbits/sec   0.692 ms 6687/8264 (81%)
+[  1] 13.0000-14.0000 sec  4 datagrams received out-of-order
+[  1] 14.0000-15.0000 sec  0.097 MBytes  0.817 Mbits/sec   0.522 ms 6627/8223 (81%)
+[  1] 14.0000-15.0000 sec  1 datagrams received out-of-order
+[  1] 15.0000-16.0000 sec  0.097 MBytes  0.813 Mbits/sec   0.639 ms 6441/8028 (80%)
+[  1] 15.0000-16.0000 sec  6 datagrams received out-of-order
+[  1] 16.0000-17.0000 sec  0.093 MBytes  0.783 Mbits/sec   0.875 ms 6395/7925 (81%)
+[  1] 17.0000-18.0000 sec  0.102 MBytes  0.852 Mbits/sec   0.898 ms 6711/8375 (80%)
+[  1] 17.0000-18.0000 sec  12 datagrams received out-of-order
+[  1] 18.0000-19.0000 sec  0.097 MBytes  0.816 Mbits/sec   0.590 ms 6735/8328 (81%)
+[  1] 18.0000-19.0000 sec  2 datagrams received out-of-order
+[  1] 19.0000-20.0000 sec  0.104 MBytes  0.871 Mbits/sec   0.794 ms 6781/8482 (80%)
+[  1] 19.0000-20.0000 sec  1 datagrams received out-of-order
+[  1] 20.0000-21.0000 sec  0.107 MBytes  0.902 Mbits/sec   0.547 ms 6722/8483 (79%)
+[  1] 21.0000-22.0000 sec  0.106 MBytes  0.888 Mbits/sec   0.760 ms 5932/7667 (77%)
+[  1] 22.0000-23.0000 sec  0.112 MBytes  0.940 Mbits/sec   0.716 ms 6908/8744 (79%)
+[  1] 23.0000-24.0000 sec  0.118 MBytes  0.988 Mbits/sec   0.371 ms 6458/8388 (77%)
+[  1] 24.0000-25.0000 sec  0.159 MBytes  1.34 Mbits/sec   0.507 ms 6252/8864 (71%)
+[  1] 25.0000-26.0000 sec  0.177 MBytes  1.49 Mbits/sec   0.377 ms 5270/8178 (64%)
+[  1] 26.0000-27.0000 sec  0.281 MBytes  2.35 Mbits/sec   0.359 ms 6435/11034 (58%)
+[  1] 26.0000-27.0000 sec  1277 datagrams received out-of-order
+[  1] 27.0000-28.0000 sec  0.235 MBytes  1.97 Mbits/sec   0.331 ms 4371/8225 (53%)
+[  1] 28.0000-29.0000 sec  0.235 MBytes  1.97 Mbits/sec   0.304 ms 4225/8076 (52%)
+[  1] 0.0000-29.0196 sec  3.64 MBytes  1.05 Mbits/sec   1.015 ms 186131/245765 (76%)
+[  1] 0.0000-29.0196 sec  2069 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.

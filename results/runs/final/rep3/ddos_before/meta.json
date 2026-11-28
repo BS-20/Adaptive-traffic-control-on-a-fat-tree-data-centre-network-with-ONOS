@@ -1,0 +1,65 @@
+{
+ "scenario": "ddos",
+ "phase": "before",
+ "rep": 3,
+ "settle": 15,
+ "duration": 40,
+ "flows": [
+  {
+   "src": "h17",
+   "dst": "h25",
+   "rate": 2.0,
+   "role": "legit",
+   "pkt": 1470,
+   "offset": 0.0,
+   "port": 5001,
+   "log": "iperf_0_h17-h25.log"
+  },
+  {
+   "src": "h18",
+   "dst": "h25",
+   "rate": 2.0,
+   "role": "legit",
+   "pkt": 1470,
+   "offset": 0.0,
+   "port": 5002,
+   "log": "iperf_1_h18-h25.log"
+  },
+  {
+   "src": "h21",
+   "dst": "h22",
+   "rate": 30.0,
+   "role": "bulk",
+   "pkt": 1470,
+   "offset": 0.0,
+   "port": 5003,
+   "log": "iperf_2_h21-h22.log"
+  },
+  {
+   "src": "h11",
+   "dst": "h25",
+   "rate": 4.0,
+   "role": "flood",
+   "pkt": 64,
+   "offset": 10.0,
+   "port": 5004,
+   "log": "iperf_3_h11-h25.log"
+  },
+  {
+   "src": "h15",
+   "dst": "h25",
+   "rate": 4.0,
+   "role": "flood",
+   "pkt": 64,
+   "offset": 10.0,
+   "port": 5005,
+   "log": "iperf_4_h15-h25.log"
+  }
+ ],
+ "ping": {
+  "src": "h19",
+  "dst": "h25",
+  "log": "ping_h19-h25.log"
+ },
+ "t0": 1795571726.3185852
+}

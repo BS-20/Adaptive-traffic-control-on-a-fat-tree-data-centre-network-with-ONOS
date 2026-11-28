@@ -1,0 +1,213 @@
+{
+  "run": 21,
+  "t0": 1795548977.0232599,
+  "duration": 120,
+  "flows": [
+    {
+      "src": "h17",
+      "dst": "h32",
+      "rate": 1.8091,
+      "pkt": 128,
+      "role": "flood",
+      "offset": 30.9,
+      "length": 48.0,
+      "port": 5001,
+      "log": "iperf_0_h17-h32.log"
+    },
+    {
+      "src": "h24",
+      "dst": "h32",
+      "rate": 1.2627,
+      "pkt": 128,
+      "role": "flood",
+      "offset": 30.9,
+      "length": 48.0,
+      "port": 5002,
+      "log": "iperf_1_h24-h32.log"
+    },
+    {
+      "src": "h6",
+      "dst": "h32",
+      "rate": 0.8397,
+      "pkt": 128,
+      "role": "flood",
+      "offset": 30.9,
+      "length": 48.0,
+      "port": 5003,
+      "log": "iperf_2_h6-h32.log"
+    },
+    {
+      "src": "h19",
+      "dst": "h32",
+      "rate": 6.53,
+      "role": "legit",
+      "proto": "tcp",
+      "offset": 29.9,
+      "pkt": 1470,
+      "port": 5004,
+      "log": "iperf_3_h19-h32.log"
+    },
+    {
+      "src": "h8",
+      "dst": "h26",
+      "rate": 6.82,
+      "role": "legit",
+      "offset": 10.4,
+      "pkt": 1470,
+      "port": 5005,
+      "log": "iperf_4_h8-h26.log"
+    },
+    {
+      "src": "h9",
+      "dst": "h30",
+      "rate": 8.7,
+      "role": "burst",
+      "offset": 29.5,
+      "length": 4.9,
+      "pkt": 1470,
+      "port": 5006,
+      "log": "iperf_5_h9-h30.log"
+    },
+    {
+      "src": "h9",
+      "dst": "h30",
+      "rate": 8.7,
+      "role": "burst",
+      "offset": 42.3,
+      "length": 4.9,
+      "pkt": 1470,
+      "port": 5007,
+      "log": "iperf_6_h9-h30.log"
+    },
+    {
+      "src": "h9",
+      "dst": "h30",
+      "rate": 8.7,
+      "role": "burst",
+      "offset": 55.1,
+      "length": 4.9,
+      "pkt": 1470,
+      "port": 5008,
+      "log": "iperf_7_h9-h30.log"
+    },
+    {
+      "src": "h9",
+      "dst": "h30",
+      "rate": 8.7,
+      "role": "burst",
+      "offset": 67.9,
+      "length": 4.9,
+      "pkt": 1470,
+      "port": 5009,
+      "log": "iperf_8_h9-h30.log"
+    },
+    {
+      "src": "h9",
+      "dst": "h30",
+      "rate": 8.7,
+      "role": "burst",
+      "offset": 80.8,
+      "length": 4.9,
+      "pkt": 1470,
+      "port": 5010,
+      "log": "iperf_9_h9-h30.log"
+    },
+    {
+      "src": "h9",
+      "dst": "h30",
+      "rate": 8.7,
+      "role": "burst",
+      "offset": 93.6,
+      "length": 4.9,
+      "pkt": 1470,
+      "port": 5011,
+      "log": "iperf_10_h9-h30.log"
+    },
+    {
+      "src": "h9",
+      "dst": "h30",
+      "rate": 8.7,
+      "role": "burst",
+      "offset": 106.4,
+      "length": 4.9,
+      "pkt": 1470,
+      "port": 5012,
+      "log": "iperf_11_h9-h30.log"
+    },
+    {
+      "src": "h18",
+      "dst": "h25",
+      "rate": 4.5,
+      "role": "legit",
+      "proto": "tcp",
+      "offset": 19.3,
+      "pkt": 1470,
+      "port": 5013,
+      "log": "iperf_12_h18-h25.log"
+    },
+    {
+      "src": "h14",
+      "dst": "h30",
+      "rate": 16.3,
+      "role": "bulk",
+      "offset": 3.3,
+      "pkt": 1470,
+      "port": 5014,
+      "log": "iperf_13_h14-h30.log"
+    },
+    {
+      "src": "h23",
+      "dst": "h28",
+      "rate": 2.6,
+      "role": "legit",
+      "offset": 18.4,
+      "pkt": 1470,
+      "port": 5015,
+      "log": "iperf_14_h23-h28.log"
+    },
+    {
+      "src": "h11",
+      "dst": "h28",
+      "rate": 2.7946,
+      "pkt": 160,
+      "role": "voip",
+      "offset": 4.3,
+      "port": 5016,
+      "log": "iperf_15_h11-h28.log"
+    },
+    {
+      "src": "h7",
+      "dst": "h31",
+      "rate": 26.8,
+      "role": "bulk",
+      "offset": 4.1,
+      "pkt": 1470,
+      "port": 5017,
+      "log": "iperf_16_h7-h31.log"
+    },
+    {
+      "src": "h22",
+      "dst": "h30",
+      "rate": 7.37,
+      "role": "legit",
+      "offset": 19.4,
+      "pkt": 1470,
+      "port": 5018,
+      "log": "iperf_17_h22-h30.log"
+    }
+  ],
+  "attack": {
+    "h17": [
+      30.9,
+      78.9
+    ],
+    "h24": [
+      30.9,
+      78.9
+    ],
+    "h6": [
+      30.9,
+      78.9
+    ]
+  }
+}

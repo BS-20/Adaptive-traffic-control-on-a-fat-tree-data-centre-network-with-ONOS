@@ -1,0 +1,61 @@
+------------------------------------------------------------
+Server listening on UDP port 5008
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.31 port 5008 connected with 10.0.0.15 port 59937
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-1.0000 sec  0.021 MBytes  0.176 Mbits/sec  70.685 ms 645/660 (98%)
+[  1] 1.0000-2.0000 sec  0.014 MBytes  0.118 Mbits/sec  46.796 ms 492/502 (98%)
+[  1] 2.0000-3.0000 sec  0.011 MBytes  0.094 Mbits/sec  71.318 ms 665/674 (99%)
+[  1] 2.0000-3.0000 sec  1 datagrams received out-of-order
+[  1] 0.0000-3.0363 sec  0.048 MBytes  0.132 Mbits/sec  104.882 ms 2366/2401 (99%)
+[  1] 0.0000-3.0363 sec  1 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[  2] local 10.0.0.31 port 5008 connected with 10.0.0.15 port 59937
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  2] 0.0000-0.0145 sec  0.003 MBytes  1.62 Mbits/sec  219.546 ms 2409/2411 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  3] local 10.0.0.31 port 5008 connected with 10.0.0.15 port 59937
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  3] 0.0000-0.0036 sec  0.003 MBytes  6.51 Mbits/sec  213.934 ms 2420/2422 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  4] local 10.0.0.31 port 5008 connected with 10.0.0.15 port 59937
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  4] 0.0000-0.0072 sec  0.004 MBytes  4.88 Mbits/sec  198.906 ms 2425/2428 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  5] local 10.0.0.31 port 5008 connected with 10.0.0.15 port 59937
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  5] 0.0000-0.0012 sec  0.003 MBytes  19.5 Mbits/sec  209.392 ms 2429/2431 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  6] local 10.0.0.31 port 5008 connected with 10.0.0.15 port 59937
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  6] 0.0000-0.0036 sec  0.003 MBytes  6.50 Mbits/sec  207.605 ms 2433/2435 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  7] local 10.0.0.31 port 5008 connected with 10.0.0.15 port 59937
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  7] 0.0000-0.0036 sec  0.003 MBytes  6.49 Mbits/sec  205.803 ms 2437/2439 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  8] local 10.0.0.31 port 5008 connected with 10.0.0.15 port 59937
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  8] 0.0000-0.0012 sec  0.003 MBytes  19.6 Mbits/sec  204.260 ms 2441/2443 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  9] local 10.0.0.31 port 5008 connected with 10.0.0.15 port 59937
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  9] 0.0000-0.0024 sec  0.004 MBytes  14.8 Mbits/sec  191.002 ms 2444/2447 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 10] local 10.0.0.31 port 5008 connected with 10.0.0.15 port 59937
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 10] 0.0000-0.0121 sec  0.007 MBytes  4.86 Mbits/sec  166.699 ms 2448/2453 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 11] local 10.0.0.31 port 5008 connected with 10.0.0.15 port 59937
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 11] 0.0000-0.0109 sec  0.006 MBytes  4.32 Mbits/sec  174.596 ms 2454/2458 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 12] local 10.0.0.31 port 5008 connected with 10.0.0.15 port 59937
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 12] 0.0000-0.0097 sec  0.003 MBytes  2.43 Mbits/sec  195.095 ms 2460/2462 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 13] local 10.0.0.31 port 5008 connected with 10.0.0.15 port 59937
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 13] 0.0000-0.0169 sec  0.003 MBytes  1.39 Mbits/sec  193.541 ms 2465/2467 (1e+02%)
+[  3] WARNING: ack of last datagram failed.

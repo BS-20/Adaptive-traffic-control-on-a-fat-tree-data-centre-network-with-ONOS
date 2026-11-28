@@ -1,0 +1,43 @@
+------------------------------------------------------------
+Server listening on UDP port 5015
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.27 port 5015 connected with 10.0.0.23 port 42784
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-0.8995 sec  0.422 MBytes  3.94 Mbits/sec  93.458 ms 960/1261 (76%)
+[  1] 0.0000-0.8995 sec  0.422 MBytes  3.94 Mbits/sec  93.458 ms 960/1261 (76%)
+[  3] WARNING: ack of last datagram failed.
+[  2] local 10.0.0.27 port 5015 connected with 10.0.0.23 port 42784
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  2] 0.0000-0.0326 sec  0.010 MBytes  2.52 Mbits/sec  205.751 ms 1256/1263 (99%)
+[  4] WARNING: ack of last datagram failed.
+[  3] local 10.0.0.27 port 5015 connected with 10.0.0.23 port 42784
+recvmsg failed: Connection refused
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  3] 0.0000-0.0339 sec  0.010 MBytes  2.43 Mbits/sec  110.582 ms 322/330 (98%)
+[  3] 0.0000-0.0339 sec  1 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[  4] local 10.0.0.27 port 5015 connected with 10.0.0.23 port 42784
+recvmsg failed: Connection refused
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  4] 0.0000-0.0134 sec  0.004 MBytes  2.64 Mbits/sec  144.134 ms 332/336 (99%)
+[  4] 0.0000-0.0134 sec  1 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[  5] local 10.0.0.27 port 5015 connected with 10.0.0.23 port 42784
+recvmsg failed: Connection refused
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  5] 0.0000-0.0037 sec  0.001 MBytes  3.22 Mbits/sec   0.000 ms 338/340 (99%)
+[  5] 0.0000-0.0037 sec  1 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[  6] local 10.0.0.27 port 5015 connected with 10.0.0.23 port 42784
+recvmsg failed: Connection refused
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  6] 0.0000-0.1345 sec  0.035 MBytes  2.19 Mbits/sec  38.501 ms 348/374 (93%)
+[  6] 0.0000-0.1345 sec  1 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[  7] local 10.0.0.27 port 5015 connected with 10.0.0.23 port 42784
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  7] 0.0000-1.0000 sec  0.244 MBytes  2.05 Mbits/sec   3.247 ms 386/560 (69%)
+[  7] 1.0000-2.0000 sec  0.227 MBytes  1.91 Mbits/sec   3.293 ms 110/272 (40%)
+[  7] 2.0000-2.6399 sec  0.036 MBytes  0.478 Mbits/sec   4.666 ms 290/316 (92%)
+[  7] 0.0000-2.6399 sec  0.507 MBytes  1.61 Mbits/sec   4.666 ms 786/1148 (68%)

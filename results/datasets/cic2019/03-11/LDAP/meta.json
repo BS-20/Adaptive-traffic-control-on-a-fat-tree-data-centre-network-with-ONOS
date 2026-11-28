@@ -1,0 +1,22 @@
+{
+  "source": "/media/azyan/New Volume/University/SEM 5/DCN/Project/datasets_raw/CICDDoS2019/03-11/LDAP.csv",
+  "dataset": "CICDDoS2019",
+  "t0": 1541221740.0,
+  "duration": 1252.0,
+  "flow_rows": {
+    "NetBIOS": 202919,
+    "BENIGN": 5124,
+    "LDAP": 1905191
+  },
+  "bad_rows": 0,
+  "attack": {
+    "172.16.0.5": [
+      6,
+      1252
+    ],
+    "192.168.50.4": [
+      6,
+      1252
+    ]
+  }
+}

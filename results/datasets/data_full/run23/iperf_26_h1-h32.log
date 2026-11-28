@@ -1,0 +1,33 @@
+------------------------------------------------------------
+Server listening on UDP port 5027
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.32 port 5027 connected with 10.0.0.1 port 58571
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-1.0000 sec  0.077 MBytes  0.647 Mbits/sec   9.553 ms 423/478 (88%)
+[  1] 0.0000-1.1884 sec  0.109 MBytes  0.772 Mbits/sec  74.883 ms 1255/1333 (94%)
+[  3] WARNING: ack of last datagram failed.
+[  2] local 10.0.0.32 port 5027 connected with 10.0.0.1 port 58571
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  2] 0.0000-0.0061 sec  0.004 MBytes  5.79 Mbits/sec  274.989 ms 1345/1348 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  3] local 10.0.0.32 port 5027 connected with 10.0.0.1 port 58571
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  3] 0.0000-0.0028 sec  0.004 MBytes  12.6 Mbits/sec  275.050 ms 1351/1354 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  4] local 10.0.0.32 port 5027 connected with 10.0.0.1 port 58571
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  4] 0.0000-0.0035 sec  0.003 MBytes  6.77 Mbits/sec  288.385 ms 1369/1371 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  5] local 10.0.0.32 port 5027 connected with 10.0.0.1 port 58571
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  5] 0.0000-0.0027 sec  0.003 MBytes  8.57 Mbits/sec  287.277 ms 1376/1378 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  6] local 10.0.0.32 port 5027 connected with 10.0.0.1 port 58571
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  6] 0.0000-0.0024 sec  0.003 MBytes  9.71 Mbits/sec  287.448 ms 1389/1391 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  7] local 10.0.0.32 port 5027 connected with 10.0.0.1 port 58571
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  7] 0.0000-0.4004 sec  0.027 MBytes  0.558 Mbits/sec  85.974 ms 1234/1253 (98%)
+[  7] 0.0000-0.4004 sec  0.027 MBytes  0.558 Mbits/sec  85.974 ms 1234/1253 (98%)

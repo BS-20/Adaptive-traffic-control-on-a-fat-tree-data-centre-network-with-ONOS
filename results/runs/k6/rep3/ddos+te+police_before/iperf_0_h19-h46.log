@@ -1,0 +1,54 @@
+------------------------------------------------------------
+Server listening on UDP port 5001
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.46 port 5001 connected with 10.0.0.19 port 38942
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-1.0000 sec  0.261 MBytes  2.19 Mbits/sec   0.164 ms 0/186 (0%)
+[  1] 0.0000-1.0000 sec  3 datagrams received out-of-order
+[  1] 1.0000-2.0000 sec  0.251 MBytes  2.11 Mbits/sec   0.492 ms 0/179 (0%)
+[  1] 2.0000-3.0000 sec  0.250 MBytes  2.09 Mbits/sec   0.169 ms 0/178 (0%)
+[  1] 3.0000-4.0000 sec  0.250 MBytes  2.09 Mbits/sec   0.247 ms 0/178 (0%)
+[  1] 4.0000-5.0000 sec  0.196 MBytes  1.65 Mbits/sec   1.538 ms 0/140 (0%)
+[  1] 5.0000-6.0000 sec  0.199 MBytes  1.67 Mbits/sec   1.664 ms 0/142 (0%)
+[  1] 6.0000-7.0000 sec  0.199 MBytes  1.67 Mbits/sec   1.452 ms 0/142 (0%)
+[  1] 7.0000-8.0000 sec  0.198 MBytes  1.66 Mbits/sec   1.420 ms 0/141 (0%)
+[  1] 8.0000-9.0000 sec  0.198 MBytes  1.66 Mbits/sec   1.691 ms 0/141 (0%)
+[  1] 9.0000-10.0000 sec  0.182 MBytes  1.53 Mbits/sec   0.998 ms 19/149 (13%)
+[  1] 10.0000-11.0000 sec  0.090 MBytes  0.753 Mbits/sec   0.562 ms 111/175 (63%)
+[  1] 11.0000-12.0000 sec  0.039 MBytes  0.329 Mbits/sec  22.491 ms 148/176 (84%)
+[  1] 12.0000-13.0000 sec  0.020 MBytes  0.165 Mbits/sec  19.791 ms 136/150 (91%)
+[  1] 13.0000-14.0000 sec  0.036 MBytes  0.306 Mbits/sec  14.200 ms 117/143 (82%)
+[  1] 14.0000-15.0000 sec  0.081 MBytes  0.682 Mbits/sec  11.242 ms 288/346 (83%)
+[  1] 15.0000-16.0000 sec  0.048 MBytes  0.400 Mbits/sec   7.360 ms 150/184 (82%)
+[  1] 16.0000-17.0000 sec  0.046 MBytes  0.388 Mbits/sec   6.217 ms 147/180 (82%)
+[  1] 17.0000-18.0000 sec  0.050 MBytes  0.423 Mbits/sec   5.621 ms 138/174 (79%)
+[  1] 18.0000-19.0000 sec  0.062 MBytes  0.517 Mbits/sec   5.291 ms 134/178 (75%)
+[  1] 19.0000-20.0000 sec  0.067 MBytes  0.564 Mbits/sec  107.354 ms 152/200 (76%)
+[  1] 19.0000-20.0000 sec  12 datagrams received out-of-order
+[  1] 20.0000-21.0000 sec  0.036 MBytes  0.306 Mbits/sec  27.531 ms 123/149 (83%)
+[  1] 21.0000-22.0000 sec  0.063 MBytes  0.529 Mbits/sec   8.462 ms 127/172 (74%)
+[  1] 22.0000-23.0000 sec  0.045 MBytes  0.376 Mbits/sec   6.376 ms 145/177 (82%)
+[  1] 23.0000-24.0000 sec  0.036 MBytes  0.306 Mbits/sec  11.401 ms 104/130 (80%)
+[  1] 24.0000-25.0000 sec  0.034 MBytes  0.282 Mbits/sec  13.959 ms 97/121 (80%)
+[  1] 25.0000-26.0000 sec  0.021 MBytes  0.176 Mbits/sec  17.845 ms 95/110 (86%)
+[  1] 26.0000-27.0000 sec  0.029 MBytes  0.247 Mbits/sec  16.607 ms 120/141 (85%)
+[  1] 27.0000-28.0000 sec  0.014 MBytes  0.118 Mbits/sec  14.895 ms 140/150 (93%)
+[  1] 28.0000-29.0000 sec  0.022 MBytes  0.188 Mbits/sec  11.564 ms 184/200 (92%)
+[  1] 29.0000-30.0000 sec  0.032 MBytes  0.270 Mbits/sec   6.720 ms 148/171 (87%)
+[  1] 30.0000-31.0000 sec  0.022 MBytes  0.188 Mbits/sec   6.845 ms 174/190 (92%)
+[  1] 31.0000-32.0000 sec  0.024 MBytes  0.200 Mbits/sec   7.919 ms 159/176 (90%)
+[  1] 32.0000-33.0000 sec  0.014 MBytes  0.118 Mbits/sec   8.519 ms 98/108 (91%)
+[  1] 33.0000-34.0000 sec  0.001 MBytes  0.012 Mbits/sec   9.486 ms 237/238 (1e+02%)
+[  1] 34.0000-35.0000 sec  0.114 MBytes  0.953 Mbits/sec  10.959 ms 434/515 (84%)
+[  1] 34.0000-35.0000 sec  1 datagrams received out-of-order
+[  1] 35.0000-36.0000 sec  0.212 MBytes  1.78 Mbits/sec  80.113 ms 0/140 (0%)
+[  1] 35.0000-36.0000 sec  11 datagrams received out-of-order
+[  1] 36.0000-37.0000 sec  0.240 MBytes  2.01 Mbits/sec   0.938 ms 0/170 (0%)
+[  1] 36.0000-37.0000 sec  1 datagrams received out-of-order
+[  1] 37.0000-38.0000 sec  0.269 MBytes  2.26 Mbits/sec   4.013 ms 11/203 (5.4%)
+[  1] 38.0000-39.0000 sec  0.102 MBytes  0.858 Mbits/sec   1.914 ms 109/182 (60%)
+[  1] 39.0000-40.0000 sec  0.111 MBytes  0.929 Mbits/sec   2.285 ms 94/173 (54%)
+[  1] 0.0000-40.2074 sec  4.19 MBytes  0.874 Mbits/sec   2.145 ms 4149/7137 (58%)
+[  1] 0.0000-40.2074 sec  28 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.

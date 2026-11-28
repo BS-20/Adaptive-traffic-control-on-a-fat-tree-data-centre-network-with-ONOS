@@ -1,0 +1,21 @@
+{
+  "source": "/media/azyan/New Volume/University/SEM 5/DCN/Project/datasets_raw/CICDDoS2019/01-12/DrDoS_MSSQL.csv",
+  "dataset": "CICDDoS2019",
+  "t0": 1543645952.0,
+  "duration": 876.0,
+  "flow_rows": {
+    "DrDoS_MSSQL": 4522492,
+    "BENIGN": 2006
+  },
+  "bad_rows": 0,
+  "attack": {
+    "172.16.0.5": [
+      6,
+      876
+    ],
+    "192.168.50.1": [
+      6,
+      876
+    ]
+  }
+}

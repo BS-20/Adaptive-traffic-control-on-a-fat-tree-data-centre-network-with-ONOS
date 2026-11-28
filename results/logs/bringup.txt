@@ -1,0 +1,12 @@
+started 20 switches, 32 hosts in 3.9 s
+ONOS devices available: 20 of 20
+ONOS directed links:    64 of 64
+pingall loss: 0.0 %
+ONOS hosts:             32 of 32
+ovs meter-features e1: OFPST_METER_FEATURES reply (OF1.3) (xid=0x2): | max_meter:200000 max_bands:1 max_color:0 | band_types: drop | capabilities: kbps pktps burst stats
+ONOS meter 1 on e1 state: None
+ovs dump-meters e1: OFPST_METER_CONFIG reply (OF1.3) (xid=0x2): | meter=1 kbps burst bands= | type=drop rate=2000 burst_size=400
+metered rule state: PENDING_ADD {"instructions": [{"type": "OUTPUT", "port": "4"}, {"type": "METER", "meterId": "1"}], "deferred": []}
+8 Mbit/s offered through a 2 Mbit/s meter, server saw: [  1] 0.0000-8.0018 sec  1.90 MBytes  1.99 Mbits/sec   0.015 ms 4354/5710 (76%)
+delta port stats sample: {"port": 1, "packetsReceived": 3, "packetsSent": 4, "bytesReceived": 348, "bytesSent": 556, "packetsRxDropped": 0, "packetsTxDropped": 0, "packetsRxErrors": 0, "packetsTxErrors": 0, "durationSec": 5}
+flow poll config: {"org.onosproject.provider.of.flow.impl.OpenFlowRuleProvider": {"flowPollFrequency": "2", "adaptiveFlowSampling": "false"}}

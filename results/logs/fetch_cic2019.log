@@ -1,0 +1,59 @@
+2026-11-24 23:42:50 get 03-11/Syn.csv try 1 (314 of 1877 MB) https://huggingface.co/datasets/baalajimaestro/CICDDoS2019/resolve/main/03-11/Syn.csv
+Syn: 4320541 flows {'Syn': 4284751, 'BENIGN': 35790}, 0 bad rows -> 61415 host-rounds, 11840 attack, 21991 s, attackers ['172.16.0.5', '192.168.50.4']
+2026-11-24 23:55:44 ok 03-11/Syn
+2026-11-24 23:55:47 get 03-11/UDP.csv try 1 (314 of 1792 MB) https://huggingface.co/datasets/baalajimaestro/CICDDoS2019/resolve/main/03-11/UDP.csv
+UDP: 3782206 flows {'MSSQL': 24392, 'BENIGN': 3134, 'UDP': 3754680}, 0 bad rows -> 3466 host-rounds, 1086 attack, 1126 s, attackers ['172.16.0.5', '192.168.50.4']
+2026-11-25 00:10:48 ok 03-11/UDP
+2026-11-25 00:10:50 get 03-11/LDAP.csv try 1 (0 of 871 MB) https://huggingface.co/datasets/baalajimaestro/CICDDoS2019/resolve/main/03-11/LDAP.csv
+LDAP: 2113234 flows {'NetBIOS': 202919, 'BENIGN': 5124, 'LDAP': 1905191}, 0 bad rows -> 3747 host-rounds, 927 attack, 1252 s, attackers ['172.16.0.5', '192.168.50.4']
+2026-11-25 00:19:21 ok 03-11/LDAP
+2026-11-25 00:19:24 get 03-11/NetBIOS.csv try 1 (0 of 1418 MB) https://huggingface.co/datasets/baalajimaestro/CICDDoS2019/resolve/main/03-11/NetBIOS.csv
+NetBIOS: 3455899 flows {'NetBIOS': 3454578, 'BENIGN': 1321}, 0 bad rows -> 1174 host-rounds, 409 attack, 432 s, attackers ['172.16.0.5', '192.168.50.4']
+2026-11-25 00:32:25 ok 03-11/NetBIOS
+2026-11-25 00:32:27 get 03-11/MSSQL.csv try 1 (0 of 2386 MB) https://huggingface.co/datasets/baalajimaestro/CICDDoS2019/resolve/main/03-11/MSSQL.csv
+MSSQL: 5775786 flows {'LDAP': 9931, 'BENIGN': 2794, 'MSSQL': 5763061}, 0 bad rows -> 2382 host-rounds, 758 attack, 785 s, attackers ['172.16.0.5', '192.168.50.4']
+2026-11-25 00:55:47 ok 03-11/MSSQL
+Portmap: 191694 flows {'BENIGN': 4734, 'Portmap': 186960}, 0 bad rows -> 7902 host-rounds, 1543 attack, 2612 s, attackers ['172.16.0.5', '192.168.50.4']
+2026-11-25 00:55:51 ok 03-11/Portmap
+UDPLag: 725165 flows {'UDP': 112475, 'BENIGN': 4068, 'UDPLag': 1873, 'Syn': 606749}, 0 bad rows -> 5671 host-rounds, 1474 attack, 1722 s, attackers ['172.16.0.5', '192.168.50.4']
+2026-11-25 00:56:07 ok 03-11/UDPLag
+2026-11-25 00:56:10 get 01-12/UDPLag.csv try 1 (0 of 157 MB) https://huggingface.co/datasets/baalajimaestro/CICDDoS2019/resolve/main/01-12/UDPLag.csv
+UDPLag: 370605 flows {'UDP-lag': 366461, 'BENIGN': 3705, 'WebDDoS': 439}, 0 bad rows -> 4988 host-rounds, 992 attack, 1545 s, attackers ['172.16.0.5', '192.168.50.1']
+2026-11-25 00:57:29 ok 01-12/UDPLag (raw deleted)
+2026-11-25 00:57:31 get 01-12/Syn.csv try 1 (0 of 637 MB) https://huggingface.co/datasets/baalajimaestro/CICDDoS2019/resolve/main/01-12/Syn.csv
+--- restart 2026-11-25 05:26:49
+2026-11-25 05:26:51 get 01-12/Syn.csv try 1 (317 of 637 MB) https://huggingface.co/datasets/baalajimaestro/CICDDoS2019/resolve/main/01-12/Syn.csv
+Syn: 1582681 flows {'Syn': 1582289, 'BENIGN': 392}, 0 bad rows -> 706 host-rounds, 116 attack, 237 s, attackers ['172.16.0.5']
+2026-11-25 05:30:50 ok 01-12/Syn (raw deleted)
+2026-11-25 05:30:53 get 01-12/DrDoS_NTP.csv try 1 (0 of 645 MB) https://huggingface.co/datasets/baalajimaestro/CICDDoS2019/resolve/main/01-12/DrDoS_NTP.csv
+DrDoS_NTP: 1217007 flows {'DrDoS_NTP': 1202642, 'BENIGN': 14365}, 0 bad rows -> 17303 host-rounds, 3068 attack, 5668 s, attackers ['172.16.0.5', '192.168.50.1']
+2026-11-25 05:35:52 ok 01-12/DrDoS_NTP (raw deleted)
+2026-11-25 05:35:54 get 01-12/DrDoS_LDAP.csv try 1 (0 of 917 MB) https://huggingface.co/datasets/baalajimaestro/CICDDoS2019/resolve/main/01-12/DrDoS_LDAP.csv
+DrDoS_LDAP: 2181542 flows {'DrDoS_LDAP': 2179930, 'BENIGN': 1612}, 0 bad rows -> 1380 host-rounds, 565 attack, 592 s, attackers ['172.16.0.5', '192.168.50.1']
+2026-11-25 05:43:01 ok 01-12/DrDoS_LDAP (raw deleted)
+2026-11-25 05:43:03 get 01-12/DrDoS_SSDP.csv try 1 (0 of 1252 MB) https://huggingface.co/datasets/baalajimaestro/CICDDoS2019/resolve/main/01-12/DrDoS_SSDP.csv
+DrDoS_SSDP: 2611374 flows {'DrDoS_SSDP': 2610611, 'BENIGN': 763}, 0 bad rows -> 2007 host-rounds, 712 attack, 824 s, attackers ['172.16.0.5', '192.168.50.1']
+2026-11-25 05:53:19 ok 01-12/DrDoS_SSDP (raw deleted)
+2026-11-25 05:53:21 get 01-12/DrDoS_UDP.csv try 1 (0 of 1506 MB) https://huggingface.co/datasets/baalajimaestro/CICDDoS2019/resolve/main/01-12/DrDoS_UDP.csv
+DrDoS_UDP: 3136802 flows {'DrDoS_UDP': 3134645, 'BENIGN': 2157}, 0 bad rows -> 4257 host-rounds, 1368 attack, 1668 s, attackers ['172.16.0.5', '192.168.50.1']
+2026-11-25 06:06:07 ok 01-12/DrDoS_UDP (raw deleted)
+2026-11-25 06:06:09 get 01-12/DrDoS_NetBIOS.csv try 1 (0 of 1697 MB) https://huggingface.co/datasets/baalajimaestro/CICDDoS2019/resolve/main/01-12/DrDoS_NetBIOS.csv
+DrDoS_NetBIOS: 4094986 flows {'DrDoS_NetBIOS': 4093279, 'BENIGN': 1707}, 0 bad rows -> 2318 host-rounds, 564 attack, 785 s, attackers ['172.16.0.5', '192.168.50.1']
+2026-11-25 06:20:21 ok 01-12/DrDoS_NetBIOS (raw deleted)
+2026-11-25 06:20:24 get 01-12/DrDoS_MSSQL.csv try 1 (0 of 1889 MB) https://huggingface.co/datasets/baalajimaestro/CICDDoS2019/resolve/main/01-12/DrDoS_MSSQL.csv
+DrDoS_MSSQL: 4524498 flows {'DrDoS_MSSQL': 4522492, 'BENIGN': 2006}, 0 bad rows -> 2384 host-rounds, 702 attack, 876 s, attackers ['172.16.0.5', '192.168.50.1']
+2026-11-25 06:37:08 ok 01-12/DrDoS_MSSQL (raw deleted)
+2026-11-25 06:37:10 get 01-12/DrDoS_DNS.csv try 1 (0 of 2133 MB) https://huggingface.co/datasets/baalajimaestro/CICDDoS2019/resolve/main/01-12/DrDoS_DNS.csv
+DrDoS_DNS: 5074413 flows {'DrDoS_DNS': 5071011, 'BENIGN': 3402}, 0 bad rows -> 5164 host-rounds, 1460 attack, 1861 s, attackers ['172.16.0.5', '192.168.50.1']
+2026-11-25 06:57:08 ok 01-12/DrDoS_DNS (raw deleted)
+2026-11-25 06:57:11 get 01-12/DrDoS_SNMP.csv try 1 (0 of 2172 MB) https://huggingface.co/datasets/baalajimaestro/CICDDoS2019/resolve/main/01-12/DrDoS_SNMP.csv
+DrDoS_SNMP: 5161377 flows {'DrDoS_SNMP': 5159870, 'BENIGN': 1507}, 0 bad rows -> 3386 host-rounds, 1096 attack, 1380 s, attackers ['172.16.0.5', '192.168.50.1']
+2026-11-25 07:16:20 ok 01-12/DrDoS_SNMP (raw deleted)
+2026-11-25 07:16:22 get 01-12/TFTP.csv try 1 (0 of 9302 MB) https://huggingface.co/datasets/baalajimaestro/CICDDoS2019/resolve/main/01-12/TFTP.csv
+--- stopped by user 2026-11-25 07:45:03
+2026-11-25 09:28:36 get 01-12/TFTP.csv try 1 (3732 of 9302 MB) https://huggingface.co/datasets/baalajimaestro/CICDDoS2019/resolve/main/01-12/TFTP.csv
+TFTP: 20107827 flows {'TFTP': 20082580, 'BENIGN': 25247}, 0 bad rows -> 40471 host-rounds, 7718 attack, 13332 s, attackers ['172.16.0.5', '192.168.50.1']
+2026-11-25 11:11:05 ok 01-12/TFTP (raw deleted)
+2026-11-25 11:11:05 all done
+8.2G	/media/azyan/New Volume/University/SEM 5/DCN/Project/task2/../datasets_raw/CICDDoS2019
+15M	/media/azyan/New Volume/University/SEM 5/DCN/Project/task2/results/datasets/cic2019

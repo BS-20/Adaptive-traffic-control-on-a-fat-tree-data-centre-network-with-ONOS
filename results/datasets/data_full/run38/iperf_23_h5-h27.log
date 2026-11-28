@@ -1,0 +1,47 @@
+------------------------------------------------------------
+Server listening on UDP port 5024
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.27 port 5024 connected with 10.0.0.5 port 58257
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-1.0000 sec  0.188 MBytes  1.58 Mbits/sec   0.352 ms 241/375 (64%)
+[  1] 1.0000-2.0000 sec  0.172 MBytes  1.45 Mbits/sec   0.300 ms 254/377 (67%)
+[  1] 2.0000-2.9373 sec  0.179 MBytes  1.61 Mbits/sec  66.429 ms 754/882 (85%)
+[  1] 0.0000-2.9373 sec  0.540 MBytes  1.54 Mbits/sec  66.429 ms 1249/1634 (76%)
+[  3] WARNING: ack of last datagram failed.
+[  2] local 10.0.0.27 port 5024 connected with 10.0.0.5 port 58257
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  2] 0.0000-0.0667 sec  0.014 MBytes  1.76 Mbits/sec  185.083 ms 1637/1647 (99%)
+[  4] WARNING: ack of last datagram failed.
+[  3] local 10.0.0.27 port 5024 connected with 10.0.0.5 port 58257
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  3] 0.0000-0.0038 sec  0.004 MBytes  9.27 Mbits/sec  253.627 ms 1650/1653 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  4] local 10.0.0.27 port 5024 connected with 10.0.0.5 port 58257
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  4] 0.0000-0.0075 sec  0.004 MBytes  4.73 Mbits/sec  249.213 ms 1657/1660 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  5] local 10.0.0.27 port 5024 connected with 10.0.0.5 port 58257
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  5] 0.0000-0.0135 sec  0.007 MBytes  4.35 Mbits/sec  220.092 ms 1663/1668 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  6] local 10.0.0.27 port 5024 connected with 10.0.0.5 port 58257
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  6] 0.0000-0.0725 sec  0.014 MBytes  1.62 Mbits/sec  163.321 ms 1665/1675 (99%)
+[  4] WARNING: ack of last datagram failed.
+[  7] local 10.0.0.27 port 5024 connected with 10.0.0.5 port 58257
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  7] 0.0000-0.0506 sec  0.014 MBytes  2.32 Mbits/sec  155.630 ms 1671/1681 (99%)
+[  3] WARNING: ack of last datagram failed.
+[  8] local 10.0.0.27 port 5024 connected with 10.0.0.5 port 58257
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  8] 0.0000-0.0168 sec  0.006 MBytes  2.80 Mbits/sec  210.225 ms 1681/1685 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  9] local 10.0.0.27 port 5024 connected with 10.0.0.5 port 58257
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  9] 0.0000-0.0192 sec  0.004 MBytes  1.84 Mbits/sec  217.677 ms 1686/1689 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 10] local 10.0.0.27 port 5024 connected with 10.0.0.5 port 58257
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 10] 0.0000-0.1559 sec  0.031 MBytes  1.66 Mbits/sec  63.261 ms 1678/1700 (99%)
+[  4] WARNING: ack of last datagram failed.

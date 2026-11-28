@@ -1,0 +1,13 @@
+{
+  "k": 8,
+  "hosts_per_edge": 3,
+  "te_pairs": "h1:h85,h2:h86,h4:h88,h5:h89,h13:h91,h14:h92",
+  "te_ping": "h7:h87",
+  "police_flows": "h16:h85@30,h17:h86@3,h18:h89@3",
+  "police_ping": "h19:h90",
+  "ddos_legit": "h25:h85@2,h26:h85@2",
+  "ddos_bulk": "h37:h38@30",
+  "ddos_flooders": "h49:h85,h52:h85",
+  "ddos_ping": "h28:h85",
+  "discovery_wait": 40
+}

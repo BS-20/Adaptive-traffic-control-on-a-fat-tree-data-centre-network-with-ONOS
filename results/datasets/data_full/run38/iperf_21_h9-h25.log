@@ -1,0 +1,25 @@
+------------------------------------------------------------
+Server listening on UDP port 5022
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.25 port 5022 connected with 10.0.0.9 port 56901
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-1.0000 sec  0.638 MBytes  5.35 Mbits/sec   0.411 ms 377/832 (45%)
+[  1] 1.0000-2.0000 sec  0.478 MBytes  4.01 Mbits/sec   0.915 ms 252/593 (42%)
+[  1] 2.0000-3.0000 sec  0.482 MBytes  4.05 Mbits/sec   0.879 ms 271/615 (44%)
+[  1] 0.0000-3.1783 sec  1.69 MBytes  4.45 Mbits/sec  15.815 ms 1275/2477 (51%)
+[  3] WARNING: ack of last datagram failed.
+[  2] local 10.0.0.25 port 5022 connected with 10.0.0.9 port 56901
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  2] 0.0000-0.0102 sec  0.006 MBytes  4.59 Mbits/sec  103.699 ms 2477/2481 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  3] local 10.0.0.25 port 5022 connected with 10.0.0.9 port 56901
+recvmsg failed: Connection refused
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  3] 0.0000-0.0019 sec  0.001 MBytes  6.16 Mbits/sec   0.000 ms 2169/2171 (1e+02%)
+[  3] 0.0000-0.0019 sec  1 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[  4] local 10.0.0.25 port 5022 connected with 10.0.0.9 port 56901
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  4] 0.0000-0.2395 sec  0.118 MBytes  4.13 Mbits/sec   1.365 ms 2247/2331 (96%)
+[  4] WARNING: ack of last datagram failed.

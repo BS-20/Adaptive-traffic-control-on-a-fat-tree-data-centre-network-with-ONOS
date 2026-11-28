@@ -1,0 +1,18 @@
+# The "mininet-studio" image run.sh uses. Same packages as the image on Azyan's laptop.
+# start.sh builds it the first time:  docker build -t mininet-studio -f Dockerfile.mininet .
+# Open vSwitch itself runs on the host (run.sh mounts /var/run/openvswitch), so the host needs
+# openvswitch-switch installed and running.
+FROM python:3.11-slim-bookworm
+ENV DEBIAN_FRONTEND=noninteractive PYTHONUNBUFFERED=1
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      build-essential ca-certificates ethtool git iperf iperf3 iproute2 iputils-ping \
+      telnet net-tools openvswitch-switch openvswitch-testcontroller procps socat sudo tcpdump hping3 \
+    && rm -rf /var/lib/apt/lists/*
+RUN ln -sf /usr/bin/ovs-testcontroller /usr/local/bin/controller \
+    && ln -sf /usr/bin/ovs-testcontroller /usr/local/bin/ovs-controller
+RUN git clone --depth 1 https://github.com/mininet/mininet /opt/mininet \
+    && cd /opt/mininet && make mnexec \
+    && install -m 0755 /opt/mininet/mnexec /usr/local/bin/mnexec \
+    && pip install --no-cache-dir . && rm -rf /opt/mininet
+WORKDIR /task2
+CMD ["python3"]

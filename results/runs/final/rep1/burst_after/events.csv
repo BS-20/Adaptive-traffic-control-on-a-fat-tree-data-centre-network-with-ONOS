@@ -1,0 +1,4 @@
+time,feature,event,subject,detail
+1795569599.3,app,START,police,"poll 2 s, police adaptive, detect xgboost models/xgb.json"
+1795569613.33,police,NO_METER,h13,"5.8 Mbit/s, busiest link c3-a8 at 65%"
+1795569613.33,police,NO_METER,h17,"5.8 Mbit/s, busiest link a5-c2 at 58%"

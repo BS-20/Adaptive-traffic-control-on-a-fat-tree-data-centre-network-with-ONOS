@@ -1,0 +1,42 @@
+pingall loss %: 0.0
+*** te_before: 40 s of traffic
+1794808378.04 app START te poll 2 s
+*** te_after: 40 s of traffic
+1794808392.07 te REROUTE h9>h27 c2-a7 at 95%: e3-a3-c2-a7-e7 -> e3-a4-c4-a8-e7 (max 43%)
+1794808392.08 te REROUTE h10>h31 e3-a3 at 86%: e3-a3-c2-a7-e8 -> e3-a3-c1-a7-e8 (max 43%)
+1794808440.12 te RESTORE h10>h31 flow ended
+1794808442.11 te RESTORE h9>h27 flow ended
+*** te: own rules left after quiet period: 0, after app exit: 0
+phase,flow,offered,goodput,loss,ping_ms
+te_before,h1-h25,4,1.82,56.67,20.11
+te_before,h2-h26,4,0.47,88.7,20.11
+te_before,h3-h29,4,4.2,0.0,20.11
+te_before,h4-h30,4,4.2,0.0,20.11
+te_before,h9-h27,4,3.86,16.09,20.11
+te_before,h10-h31,4,2.74,39.78,20.11
+te_before,TOTAL,24,17.29,33.54,jain=0.814
+te_after,h1-h25,4,4.22,0.0,20.309
+te_after,h2-h26,4,4.22,0.0,20.309
+te_after,h3-h29,4,4.2,0.0,20.309
+te_after,h4-h30,4,4.2,0.0,20.309
+te_after,h9-h27,4,4.2,0.0,20.309
+te_after,h10-h31,4,4.2,0.0,20.309
+te_after,TOTAL,24,25.24,0.0,jain=1.000
+
+*** police_before: 40 s of traffic
+1794808513.33 app START police poll 2 s
+*** police_after: 40 s of traffic
+1794808523.36 police METER h5 15.4 Mbit/s > 5, meter 1 on e2
+1794808577.39 police RELEASE h5 below 70 % of limit for 10 s
+*** police: own rules left after quiet period: 0, after app exit: 0
+phase,flow,offered,goodput,loss,ping_ms
+police_before,h5-h27,30,9.96,68.36,1006.372
+police_before,h6-h28,3,0.42,86.6,1006.372
+police_before,h7-h31,3,0.7,77.71,1006.372
+police_before,TOTAL,36,11.08,77.56,jain=0.410
+police_after,h5-h27,30,4.87,85.2,616.157
+police_after,h6-h28,3,3.27,1.59,616.157
+police_after,h7-h31,3,2.97,10.5,616.157
+police_after,TOTAL,36,11.11,32.43,jain=0.952
+
+exit=0

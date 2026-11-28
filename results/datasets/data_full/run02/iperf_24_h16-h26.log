@@ -1,0 +1,25 @@
+------------------------------------------------------------
+Server listening on UDP port 5025
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.26 port 5025 connected with 10.0.0.16 port 59025
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-0.0296 sec  0.015 MBytes  4.37 Mbits/sec   6.237 ms 724/735 (99%)
+[  3] WARNING: ack of last datagram failed.
+WARN: this test may have been CPU bound (2) (or may not be detecting the underlying network devices)
+[  2] local 10.0.0.26 port 5025 connected with 10.0.0.16 port 59025
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  2] 0.0000-1.0000 sec  0.258 MBytes  2.16 Mbits/sec  190.327 ms 518/702 (74%)
+[  2] 0.0000-1.0000 sec  70 datagrams received out-of-order
+[  2] 1.0000-2.0000 sec  0.006 MBytes  0.047 Mbits/sec  170.945 ms 17/22 (77%)
+[  2] 1.0000-2.0000 sec  1 datagrams received out-of-order
+[  2] 2.0000-3.0000 sec  0.000 MBytes  0.000 Mbits/sec  170.945 ms 0/0 (-nan%)
+[  2] 3.0000-4.0000 sec  0.000 MBytes  0.000 Mbits/sec  170.945 ms 0/0 (-nan%)
+[  2] 4.0000-5.0000 sec  0.000 MBytes  0.000 Mbits/sec  170.945 ms 0/0 (-nan%)
+[  2] 5.0000-6.0000 sec  0.000 MBytes  0.000 Mbits/sec  170.945 ms 0/0 (-nan%)
+[  2] 6.0000-7.0000 sec  0.000 MBytes  0.000 Mbits/sec  170.945 ms 0/0 (-nan%)
+Waiting for server threads to complete. Interrupt again to force quit.
+[  2] 7.0000-8.0000 sec  0.000 MBytes  0.000 Mbits/sec  170.945 ms 0/0 (-nan%)
+[  2] 0.0000-8.0733 sec  0.264 MBytes  0.274 Mbits/sec  170.945 ms 535/724 (74%)
+[  2] 0.0000-8.0733 sec  71 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.

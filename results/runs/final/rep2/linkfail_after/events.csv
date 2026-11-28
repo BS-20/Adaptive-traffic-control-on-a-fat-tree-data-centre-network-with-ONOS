@@ -1,0 +1,21 @@
+time,feature,event,subject,detail
+1795570898.15,app,START,te,"poll 2 s, police adaptive, detect xgboost models/xgb.json"
+1795570910.17,te,REROUTE,h2>h26,e1-a1 at 82%: e1-a1-c2-a7-e7 -> e1-a2-c4-a8-e7 (max 43%)
+1795570912.18,te,REROUTE,h9>h27,c2-a7 at 100%: e3-a3-c2-a7-e7 -> e3-a3-c1-a7-e7 (max 70%)
+1795570912.18,te,REROUTE,h1>h25,e1-a1 at 100%: e1-a1-c2-a7-e7 -> e1-a2-c4-a8-e7 (max 57%)
+1795570924.17,te,REROUTE,h3>h29,e1-a2 at 100%: e1-a2-c4-a8-e8 -> e1-a1-c2-a7-e8 (max 58%)
+1795570926.18,te,LINK_DOWN,a2-e1,
+1795570926.18,te,LINK_DOWN,e1-a2,
+1795570926.19,te,REPATH,h2>h26,a2-e1 down: -> e1-a1-c2-a7-e7 (max 86%)
+1795570926.19,te,REPATH,h4>h30,a2-e1 down: -> e1-a1-c1-a7-e8 (max 105%)
+1795570926.2,te,REPATH,h3>h29,a2-e1 down: -> e1-a1-c1-a7-e8 (max 147%)
+1795570926.21,te,REPATH,h1>h25,a2-e1 down: -> e1-a1-c1-a7-e7 (max 190%)
+1795570938.19,te,LINK_LOST,e1-a1,"LLDP lost but port up: congestion, not a failure"
+1795570944.18,te,LINK_LOST,c1-a7,"LLDP lost but port up: congestion, not a failure"
+1795570950.17,te,LINK_UP,a2-e1,
+1795570950.17,te,LINK_UP,e1-a2,
+1795570960.18,te,RESTORE,h9>h27,flow ended
+1795570960.19,te,RESTORE,h2>h26,flow ended
+1795570960.2,te,RESTORE,h4>h30,flow ended
+1795570960.21,te,RESTORE,h3>h29,flow ended
+1795570960.22,te,RESTORE,h1>h25,flow ended

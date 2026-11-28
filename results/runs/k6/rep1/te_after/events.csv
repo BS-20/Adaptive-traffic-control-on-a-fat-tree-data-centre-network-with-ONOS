@@ -1,0 +1,20 @@
+time,feature,event,subject,detail
+1795573939.88,app,START,te,"poll 2 s, police adaptive, detect xgboost models/xgb.json"
+1795573953.91,te,REROUTE,h1>h46,a3-c7 at 100%: e1-a3-c7-a18-e16 -> e1-a2-c4-a17-e16 (max 48%)
+1795573953.92,te,REROUTE,h2>h47,c7-a18 at 87%: e1-a3-c7-a18-e16 -> e1-a3-c8-a18-e16 (max 48%)
+1795573955.92,te,REROUTE,h5>h50,a3-c7 at 100%: e2-a3-c7-a18-e17 -> e2-a1-c1-a16-e17 (max 44%)
+1795573955.92,te,REROUTE,h4>h49,c7-a18 at 100%: e2-a3-c7-a18-e17 -> e2-a3-c9-a18-e17 (max 44%)
+1795573957.92,te,REROUTE,h11>h53,a5-c6 at 86%: e4-a5-c6-a17-e18 -> e4-a4-c3-a16-e18 (max 44%)
+1795573973.92,te,RESTORE,h1>h46,a3-c7 has room
+1795573973.93,te,RESTORE,h5>h50,a3-c7 has room
+1795573975.92,te,RESTORE,h2>h47,c7-a18 has room
+1795573975.93,te,RESTORE,h4>h49,c7-a18 has room
+1795573977.92,te,REROUTE,h2>h47,c8-a18 at 86%: e1-a3-c8-a18-e16 -> e1-a1-c2-a16-e16 (max 44%)
+1795573977.92,te,REROUTE,h4>h49,a3-c8 at 86%: e2-a3-c8-a18-e17 -> e2-a2-c5-a17-e17 (max 44%)
+1795573981.91,te,REROUTE,h1>h46,a3-c7 at 86%: e1-a3-c7-a18-e16 -> e1-a2-c4-a17-e16 (max 43%)
+1795573981.91,te,REROUTE,h5>h50,c7-a18 at 86%: e2-a3-c7-a18-e17 -> e2-a1-c1-a16-e17 (max 43%)
+1795573995.92,te,RESTORE,h2>h47,flow ended
+1795573995.93,te,RESTORE,h4>h49,flow ended
+1795573999.93,te,RESTORE,h1>h46,flow ended
+1795573999.95,te,RESTORE,h5>h50,flow ended
+1795574001.92,te,RESTORE,h11>h53,flow ended

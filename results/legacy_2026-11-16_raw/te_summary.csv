@@ -1,0 +1,15 @@
+phase,flow,offered,goodput,loss,ping_ms
+te_before,h1-h25,4,1.82,56.67,20.11
+te_before,h2-h26,4,0.47,88.7,20.11
+te_before,h3-h29,4,4.2,0.0,20.11
+te_before,h4-h30,4,4.2,0.0,20.11
+te_before,h9-h27,4,3.86,16.09,20.11
+te_before,h10-h31,4,2.74,39.78,20.11
+te_before,TOTAL,24,17.29,33.54,jain=0.814
+te_after,h1-h25,4,4.22,0.0,20.309
+te_after,h2-h26,4,4.22,0.0,20.309
+te_after,h3-h29,4,4.2,0.0,20.309
+te_after,h4-h30,4,4.2,0.0,20.309
+te_after,h9-h27,4,4.2,0.0,20.309
+te_after,h10-h31,4,4.2,0.0,20.309
+te_after,TOTAL,24,25.24,0.0,jain=1.000

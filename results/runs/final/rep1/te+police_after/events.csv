@@ -1,0 +1,49 @@
+time,feature,event,subject,detail
+1795568777.6,app,START,"police,te","poll 2 s, police adaptive, detect xgboost models/xgb.json"
+1795568789.63,police,METER,h5,"25.9 Mbit/s, a1-c2 at 83%, fair share 5.4, meter 12.9 Mbit/s"
+1795568789.64,te,REROUTE,h1>h25,a1-c1 at 84%: e1-a1-c1-a7-e7 -> e1-a2-c4-a8-e7 (max 75%)
+1795568789.64,te,REROUTE,h6>h28,a1-c2 at 83%: e2-a1-c2-a7-e7 -> e2-a1-c1-a7-e7 (max 80%)
+1795568791.62,police,NO_METER,h1,"4.3 Mbit/s, busiest link a2-c4 at 46%"
+1795568791.63,police,METER,h2,"4.3 Mbit/s, e1-a1 at 100%, fair share 2.7, meter 2.7 Mbit/s"
+1795568791.64,police,METER,h3,"4.3 Mbit/s, e1-a1 at 100%, fair share 2.7, meter 2.7 Mbit/s"
+1795568791.64,police,METER,h4,"4.3 Mbit/s, e1-a1 at 100%, fair share 2.7, meter 2.7 Mbit/s"
+1795568791.64,police,NO_METER,h6,"3.2 Mbit/s, within its fair share 3.2 of e2-a1"
+1795568791.64,police,NO_METER,h7,"3.2 Mbit/s, busiest link a8-e8 at 75%"
+1795568791.64,police,NO_METER,h9,"4.3 Mbit/s, within its fair share 4.0 of c2-a7"
+1795568791.64,police,NO_METER,h10,"4.3 Mbit/s, busiest link a8-e8 at 75%"
+1795568791.64,police,DECREASE,h5,e2-a1 at 100%: 12.9 -> 6.5 Mbit/s (share 4.8)
+1795568793.62,police,DECREASE,h5,e2-a1 at 100%: 6.5 -> 5.2 Mbit/s (share 5.2)
+1795568793.64,te,REROUTE,h2>h26,e1-a1 at 100%: e1-a1-c1-a7-e7 -> e1-a2-c3-a8-e7 (max 67%)
+1795568795.63,police,DECREASE,h5,a7-e7 at 100%: 5.2 -> 2.6 Mbit/s (share 2.1)
+1795568795.64,police,DECREASE,h2,a7-e7 at 100%: 2.7 -> 2.1 Mbit/s (share 2.1)
+1795568795.66,police,DECREASE,h3,c1-a7 at 100%: 2.7 -> 2.1 Mbit/s (share 2.1)
+1795568795.68,police,DECREASE,h4,c1-a7 at 100%: 2.7 -> 2.1 Mbit/s (share 2.1)
+1795568797.68,te,REROUTE,h9>h27,a7-e7 at 100%: e3-a3-c2-a7-e7 -> e3-a4-c3-a8-e7 (max 70%)
+1795568799.75,police,DECREASE,h3,c1-a7 at 84%: 3.2 -> 3.0 Mbit/s (share 3.0)
+1795568799.79,police,DECREASE,h4,c1-a7 at 84%: 3.2 -> 3.0 Mbit/s (share 3.0)
+1795568801.64,police,DECREASE,h5,a7-e7 at 100%: 6.0 -> 5.0 Mbit/s (share 5.0)
+1795568801.68,police,DECREASE,h3,a1-c1 at 91%: 3.0 -> 2.7 Mbit/s (share 2.7)
+1795568801.72,police,DECREASE,h4,a1-c1 at 91%: 3.0 -> 2.7 Mbit/s (share 2.7)
+1795568803.67,police,DECREASE,h5,a7-e7 at 100%: 5.0 -> 4.8 Mbit/s (share 4.8)
+1795568803.69,police,DECREASE,h2,c3-a8 at 95%: 3.1 -> 2.7 Mbit/s (share 2.7)
+1795568807.7,police,METER,h1,"4.3 Mbit/s, a8-e7 at 100%, fair share 2.7, meter 2.7 Mbit/s"
+1795568807.71,police,METER,h9,"4.3 Mbit/s, a8-e7 at 100%, fair share 2.7, meter 2.7 Mbit/s"
+1795568807.72,police,METER,h10,"4.3 Mbit/s, c3-a8 at 100%, fair share 2.7, meter 2.7 Mbit/s"
+1795568811.63,police,METER,h6,"3.2 Mbit/s, c1-a7 at 86%, fair share 2.7, meter 2.7 Mbit/s"
+1795568819.63,police,DECREASE,h5,e2-a1 at 82%: 5.8 -> 4.8 Mbit/s (share 4.8)
+1795568821.65,police,DECREASE,h3,a1-c1 at 86%: 3.2 -> 2.7 Mbit/s (share 2.7)
+1795568821.67,police,DECREASE,h4,a1-c1 at 86%: 3.2 -> 2.7 Mbit/s (share 2.7)
+1795568823.67,police,DECREASE,h10,c3-a8 at 82%: 3.2 -> 2.7 Mbit/s (share 2.7)
+1795568823.72,police,DECREASE,h6,a1-c1 at 91%: 3.2 -> 2.7 Mbit/s (share 2.7)
+1795568837.65,police,RELEASE,h2,meter above demand 0.0 Mbit/s for 10 s
+1795568837.68,police,RELEASE,h3,meter above demand 0.0 Mbit/s for 10 s
+1795568837.7,police,RELEASE,h4,meter above demand 0.0 Mbit/s for 10 s
+1795568837.71,police,RELEASE,h1,meter above demand 0.0 Mbit/s for 10 s
+1795568837.73,police,RELEASE,h9,meter above demand 0.0 Mbit/s for 10 s
+1795568837.76,police,RELEASE,h10,meter above demand 0.0 Mbit/s for 10 s
+1795568837.78,police,RELEASE,h6,meter above demand 0.0 Mbit/s for 10 s
+1795568837.84,te,RESTORE,h6>h28,flow ended
+1795568837.89,te,RESTORE,h2>h26,flow ended
+1795568839.67,te,RESTORE,h1>h25,flow ended
+1795568839.7,te,RESTORE,h9>h27,flow ended
+1795568841.63,police,RELEASE,h5,meter above demand 0.0 Mbit/s for 10 s

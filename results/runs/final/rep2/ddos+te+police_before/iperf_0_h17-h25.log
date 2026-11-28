@@ -1,0 +1,74 @@
+------------------------------------------------------------
+Server listening on UDP port 5001
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 39949
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-1.0000 sec  0.255 MBytes  2.14 Mbits/sec   0.024 ms 0/182 (0%)
+[  1] 1.0000-2.0000 sec  0.250 MBytes  2.09 Mbits/sec   0.016 ms 0/178 (0%)
+[  1] 2.0000-3.0000 sec  0.250 MBytes  2.09 Mbits/sec   0.015 ms 0/178 (0%)
+[  1] 3.0000-4.0000 sec  0.251 MBytes  2.11 Mbits/sec   0.016 ms 0/179 (0%)
+[  1] 4.0000-5.0000 sec  0.250 MBytes  2.09 Mbits/sec   0.009 ms 0/178 (0%)
+[  1] 5.0000-6.0000 sec  0.250 MBytes  2.09 Mbits/sec   0.015 ms 0/178 (0%)
+[  1] 6.0000-7.0000 sec  0.250 MBytes  2.09 Mbits/sec   0.016 ms 0/178 (0%)
+[  1] 7.0000-8.0000 sec  0.216 MBytes  1.81 Mbits/sec   1.954 ms 0/154 (0%)
+[  1] 8.0000-9.0000 sec  0.185 MBytes  1.55 Mbits/sec   1.992 ms 0/132 (0%)
+[  1] 9.0000-10.0000 sec  0.184 MBytes  1.54 Mbits/sec   2.133 ms 0/131 (0%)
+[  1] 10.0000-11.0000 sec  0.207 MBytes  1.74 Mbits/sec   2.216 ms 0/148 (0%)
+[  1] 11.0000-12.0000 sec  0.181 MBytes  1.52 Mbits/sec   2.278 ms 0/129 (0%)
+[  1] 12.0000-13.0000 sec  0.097 MBytes  0.811 Mbits/sec   0.823 ms 92/161 (57%)
+[  1] 13.0000-14.0000 sec  0.132 MBytes  1.11 Mbits/sec   0.554 ms 84/178 (47%)
+[  1] 14.0000-15.0000 sec  0.077 MBytes  0.647 Mbits/sec   0.453 ms 122/177 (69%)
+[  1] 15.0000-16.0000 sec  0.074 MBytes  0.623 Mbits/sec   0.555 ms 124/177 (70%)
+[  1] 16.0000-17.0000 sec  0.077 MBytes  0.647 Mbits/sec   0.932 ms 127/182 (70%)
+[  1] 17.0000-18.0000 sec  0.090 MBytes  0.753 Mbits/sec   0.955 ms 114/178 (64%)
+[  1] 18.0000-19.0000 sec  0.086 MBytes  0.717 Mbits/sec   0.985 ms 115/176 (65%)
+[  1] 19.0000-20.0000 sec  0.080 MBytes  0.670 Mbits/sec   0.712 ms 124/181 (69%)
+[  1] 20.0000-21.0000 sec  0.108 MBytes  0.906 Mbits/sec   0.635 ms 101/178 (57%)
+[  1] 21.0000-22.0000 sec  0.154 MBytes  1.29 Mbits/sec   3.078 ms 96/206 (47%)
+[  1] 22.0000-23.0000 sec  0.472 MBytes  3.96 Mbits/sec   0.686 ms 0/337 (0%)
+[  1] 23.0000-24.0000 sec  0.268 MBytes  2.25 Mbits/sec   0.662 ms 0/191 (0%)
+[  1] 24.0000-25.0000 sec  0.269 MBytes  2.26 Mbits/sec   0.665 ms 0/192 (0%)
+[  1] 25.0000-26.0000 sec  0.226 MBytes  1.89 Mbits/sec   1.183 ms 0/161 (0%)
+[  1] 26.0000-27.0000 sec  0.206 MBytes  1.73 Mbits/sec   1.188 ms 0/147 (0%)
+[  1] 27.0000-28.0000 sec  0.207 MBytes  1.74 Mbits/sec   1.182 ms 0/148 (0%)
+[  1] 28.0000-29.0000 sec  0.209 MBytes  1.75 Mbits/sec   1.072 ms 0/149 (0%)
+[  1] 29.0000-30.0000 sec  0.206 MBytes  1.73 Mbits/sec   1.315 ms 0/147 (0%)
+[  1] 30.0000-31.0000 sec  0.209 MBytes  1.75 Mbits/sec   1.296 ms 0/149 (0%)
+[  1] 31.0000-32.0000 sec  0.207 MBytes  1.74 Mbits/sec   1.139 ms 0/148 (0%)
+[  1] 32.0000-33.0000 sec  0.226 MBytes  1.89 Mbits/sec   1.057 ms 4/165 (2.4%)
+[  1] 33.0000-34.0000 sec  0.209 MBytes  1.75 Mbits/sec   1.003 ms 28/177 (16%)
+[  1] 34.0000-35.0000 sec  0.207 MBytes  1.74 Mbits/sec   1.077 ms 31/179 (17%)
+[  1] 35.0000-36.0000 sec  0.181 MBytes  1.52 Mbits/sec   0.596 ms 49/178 (28%)
+[  1] 36.0000-37.0000 sec  0.158 MBytes  1.33 Mbits/sec   0.483 ms 67/180 (37%)
+[  1] 37.0000-38.0000 sec  0.142 MBytes  1.19 Mbits/sec   0.422 ms 77/178 (43%)
+[  1] 38.0000-39.0000 sec  0.186 MBytes  1.56 Mbits/sec   0.601 ms 45/178 (25%)
+[  1] 39.0000-40.0000 sec  0.233 MBytes  1.95 Mbits/sec   0.622 ms 13/179 (7.3%)
+[  1] 40.0000-40.4803 sec  0.101 MBytes  1.76 Mbits/sec  45.977 ms 189/261 (72%)
+[  1] 0.0000-40.4803 sec  7.82 MBytes  1.62 Mbits/sec  45.977 ms 1602/7183 (22%)
+[  3] WARNING: ack of last datagram failed.
+[  2] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 39949
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  2] 0.0000-0.0344 sec  0.011 MBytes  2.73 Mbits/sec  88.183 ms 7177/7185 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  3] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 39949
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  3] 0.0000-0.0332 sec  0.008 MBytes  2.12 Mbits/sec  88.861 ms 7181/7187 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  4] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 39949
+recvmsg failed: Connection refused
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  4] 0.0000-0.0110 sec  0.003 MBytes  2.15 Mbits/sec  67.185 ms 7046/7049 (1e+02%)
+[  4] 0.0000-0.0110 sec  1 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[  5] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 39949
+recvmsg failed: Connection refused
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  5] 0.0000-0.0213 sec  0.004 MBytes  1.66 Mbits/sec  63.003 ms 7053/7057 (1e+02%)
+[  5] 0.0000-0.0213 sec  1 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[  6] local 10.0.0.25 port 5001 connected with 10.0.0.17 port 39949
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  6] 0.0000-0.3728 sec  0.074 MBytes  1.67 Mbits/sec   3.211 ms 7084/7137 (99%)
+[  6] 0.0000-0.3728 sec  0.074 MBytes  1.67 Mbits/sec   3.211 ms 7084/7137 (99%)
+[  4] WARNING: ack of last datagram failed.

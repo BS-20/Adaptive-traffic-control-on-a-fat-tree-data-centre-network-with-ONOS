@@ -1,0 +1,21 @@
+{
+  "source": "/media/azyan/New Volume/University/SEM 5/DCN/Project/datasets_raw/CICDDoS2019/03-11/Syn.csv",
+  "dataset": "CICDDoS2019",
+  "t0": 1541226625.0,
+  "duration": 21991.0,
+  "flow_rows": {
+    "Syn": 4284751,
+    "BENIGN": 35790
+  },
+  "bad_rows": 0,
+  "attack": {
+    "172.16.0.5": [
+      6,
+      21990
+    ],
+    "192.168.50.4": [
+      418,
+      20850
+    ]
+  }
+}

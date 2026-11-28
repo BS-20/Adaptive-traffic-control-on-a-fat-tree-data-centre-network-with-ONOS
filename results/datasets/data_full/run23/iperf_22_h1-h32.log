@@ -1,0 +1,32 @@
+------------------------------------------------------------
+Server listening on UDP port 5023
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.32 port 5023 connected with 10.0.0.1 port 49690
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-1.0000 sec  0.408 MBytes  3.42 Mbits/sec   0.428 ms 334/625 (53%)
+[  1] 0.0000-1.1302 sec  0.460 MBytes  3.41 Mbits/sec  55.219 ms 956/1284 (74%)
+[  3] WARNING: ack of last datagram failed.
+[  2] local 10.0.0.32 port 5023 connected with 10.0.0.1 port 49690
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  2] 0.0000-0.0085 sec  0.003 MBytes  2.78 Mbits/sec  125.354 ms 1285/1287 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  3] local 10.0.0.32 port 5023 connected with 10.0.0.1 port 49690
+recvmsg failed: Connection refused
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  3] 0.0000-0.0025 sec  0.001 MBytes  4.78 Mbits/sec   0.000 ms 734/736 (1e+02%)
+[  3] 0.0000-0.0025 sec  1 datagrams received out-of-order
+write-ackfin failed: Connection refused
+[  3] WARNING: ack of last datagram failed.
+[  4] local 10.0.0.32 port 5023 connected with 10.0.0.1 port 49690
+recvmsg failed: Connection refused
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  4] 0.0000-0.0049 sec  0.003 MBytes  4.82 Mbits/sec  69.681 ms 743/746 (1e+02%)
+[  4] 0.0000-0.0049 sec  1 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[  5] local 10.0.0.32 port 5023 connected with 10.0.0.1 port 49690
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  5] 0.0000-1.0000 sec  0.266 MBytes  2.23 Mbits/sec   2.106 ms 966/1156 (84%)
+[  5] 1.0000-1.2667 sec  0.070 MBytes  2.20 Mbits/sec   3.181 ms 47/97 (48%)
+[  5] 0.0000-1.2667 sec  0.336 MBytes  2.23 Mbits/sec   3.181 ms 1013/1253 (81%)
+[  3] WARNING: ack of last datagram failed.

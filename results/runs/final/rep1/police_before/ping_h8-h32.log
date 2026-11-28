@@ -1,0 +1,37 @@
+PING 10.0.0.32 (10.0.0.32) 56(84) bytes of data.
+64 bytes from 10.0.0.32: icmp_seq=1 ttl=64 time=49.7 ms
+64 bytes from 10.0.0.32: icmp_seq=2 ttl=64 time=20.8 ms
+64 bytes from 10.0.0.32: icmp_seq=3 ttl=64 time=20.1 ms
+64 bytes from 10.0.0.32: icmp_seq=4 ttl=64 time=20.1 ms
+64 bytes from 10.0.0.32: icmp_seq=5 ttl=64 time=20.1 ms
+64 bytes from 10.0.0.32: icmp_seq=6 ttl=64 time=20.1 ms
+64 bytes from 10.0.0.32: icmp_seq=7 ttl=64 time=20.1 ms
+64 bytes from 10.0.0.32: icmp_seq=8 ttl=64 time=20.1 ms
+64 bytes from 10.0.0.32: icmp_seq=9 ttl=64 time=20.1 ms
+64 bytes from 10.0.0.32: icmp_seq=10 ttl=64 time=20.1 ms
+64 bytes from 10.0.0.32: icmp_seq=11 ttl=64 time=20.1 ms
+64 bytes from 10.0.0.32: icmp_seq=12 ttl=64 time=20.1 ms
+64 bytes from 10.0.0.32: icmp_seq=13 ttl=64 time=20.1 ms
+64 bytes from 10.0.0.32: icmp_seq=14 ttl=64 time=20.1 ms
+64 bytes from 10.0.0.32: icmp_seq=15 ttl=64 time=20.1 ms
+64 bytes from 10.0.0.32: icmp_seq=16 ttl=64 time=20.1 ms
+64 bytes from 10.0.0.32: icmp_seq=17 ttl=64 time=20.1 ms
+64 bytes from 10.0.0.32: icmp_seq=18 ttl=64 time=20.1 ms
+64 bytes from 10.0.0.32: icmp_seq=19 ttl=64 time=20.1 ms
+64 bytes from 10.0.0.32: icmp_seq=20 ttl=64 time=20.1 ms
+64 bytes from 10.0.0.32: icmp_seq=21 ttl=64 time=20.1 ms
+64 bytes from 10.0.0.32: icmp_seq=22 ttl=64 time=20.1 ms
+64 bytes from 10.0.0.32: icmp_seq=23 ttl=64 time=20.1 ms
+64 bytes from 10.0.0.32: icmp_seq=24 ttl=64 time=571 ms
+64 bytes from 10.0.0.32: icmp_seq=32 ttl=64 time=1228 ms
+64 bytes from 10.0.0.32: icmp_seq=35 ttl=64 time=1228 ms
+64 bytes from 10.0.0.32: icmp_seq=37 ttl=64 time=1227 ms
+64 bytes from 10.0.0.32: icmp_seq=38 ttl=64 time=1227 ms
+64 bytes from 10.0.0.32: icmp_seq=42 ttl=64 time=816 ms
+64 bytes from 10.0.0.32: icmp_seq=55 ttl=64 time=1229 ms
+64 bytes from 10.0.0.32: icmp_seq=60 ttl=64 time=998 ms
+64 bytes from 10.0.0.32: icmp_seq=78 ttl=64 time=1206 ms
+
+--- 10.0.0.32 ping statistics ---
+80 packets transmitted, 32 received, 60% packet loss, time 39720ms
+rtt min/avg/max/mdev = 20.067/319.500/1228.525/491.383 ms, pipe 3

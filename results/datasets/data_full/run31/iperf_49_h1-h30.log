@@ -1,0 +1,55 @@
+------------------------------------------------------------
+Server listening on UDP port 5050
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.30 port 5050 connected with 10.0.0.1 port 38299
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-1.0000 sec  0.114 MBytes  0.953 Mbits/sec   3.676 ms 350/431 (81%)
+[  1] 1.0000-2.0000 sec  0.095 MBytes  0.800 Mbits/sec   3.496 ms 452/520 (87%)
+[  1] 2.0000-2.8212 sec  0.102 MBytes  1.05 Mbits/sec  50.210 ms 769/842 (91%)
+[  1] 0.0000-2.8212 sec  0.311 MBytes  0.925 Mbits/sec  50.210 ms 1571/1793 (88%)
+[  3] WARNING: ack of last datagram failed.
+[  2] local 10.0.0.30 port 5050 connected with 10.0.0.1 port 38299
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  2] 0.0000-0.0314 sec  0.007 MBytes  1.87 Mbits/sec  123.864 ms 1792/1797 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  3] local 10.0.0.30 port 5050 connected with 10.0.0.1 port 38299
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  3] 0.0000-0.0278 sec  0.003 MBytes  0.846 Mbits/sec  139.350 ms 1799/1801 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  4] local 10.0.0.30 port 5050 connected with 10.0.0.1 port 38299
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  4] 0.0000-0.0109 sec  0.003 MBytes  2.16 Mbits/sec  142.007 ms 1803/1805 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  5] local 10.0.0.30 port 5050 connected with 10.0.0.1 port 38299
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  5] 0.0000-0.0109 sec  0.003 MBytes  2.16 Mbits/sec  143.993 ms 1806/1808 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  6] local 10.0.0.30 port 5050 connected with 10.0.0.1 port 38299
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  6] 0.0000-0.0109 sec  0.003 MBytes  2.16 Mbits/sec  144.743 ms 1810/1812 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  7] local 10.0.0.30 port 5050 connected with 10.0.0.1 port 38299
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  7] 0.0000-0.0314 sec  0.007 MBytes  1.87 Mbits/sec  126.123 ms 1811/1816 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  8] local 10.0.0.30 port 5050 connected with 10.0.0.1 port 38299
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  8] 0.0000-0.0242 sec  0.006 MBytes  1.95 Mbits/sec  133.122 ms 1816/1820 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  9] local 10.0.0.30 port 5050 connected with 10.0.0.1 port 38299
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  9] 0.0000-0.0230 sec  0.004 MBytes  1.54 Mbits/sec  141.119 ms 1821/1824 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 10] local 10.0.0.30 port 5050 connected with 10.0.0.1 port 38299
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 10] 0.0000-0.0302 sec  0.004 MBytes  1.17 Mbits/sec  140.113 ms 1826/1829 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 11] local 10.0.0.30 port 5050 connected with 10.0.0.1 port 38299
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 11] 0.0000-0.0411 sec  0.007 MBytes  1.43 Mbits/sec  122.737 ms 1829/1834 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 12] local 10.0.0.30 port 5050 connected with 10.0.0.1 port 38299
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 12] 0.0000-0.0242 sec  0.003 MBytes  0.973 Mbits/sec  146.260 ms 1837/1839 (1e+02%)
+[  4] WARNING: ack of last datagram failed.

@@ -1,0 +1,11 @@
+------------------------------------------------------------
+Server listening on UDP port 5016
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.27 port 5016 connected with 10.0.0.5 port 37198
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-1.0000 sec  0.289 MBytes  2.42 Mbits/sec   0.877 ms 312/518 (60%)
+[  1] 1.0000-2.0000 sec  0.283 MBytes  2.38 Mbits/sec   1.254 ms 388/590 (66%)
+[  1] 2.0000-2.3122 sec  0.081 MBytes  2.19 Mbits/sec   1.438 ms 106/164 (65%)
+[  1] 0.0000-2.3122 sec  0.653 MBytes  2.37 Mbits/sec   1.438 ms 806/1272 (63%)
+[  3] WARNING: ack of last datagram failed.

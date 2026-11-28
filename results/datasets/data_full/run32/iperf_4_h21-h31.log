@@ -1,0 +1,39 @@
+------------------------------------------------------------
+Server listening on UDP port 5005
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.31 port 5005 connected with 10.0.0.21 port 50286
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-1.0000 sec  0.635 MBytes  5.33 Mbits/sec   0.294 ms 355/808 (44%)
+[  1] 1.0000-2.0000 sec  0.830 MBytes  6.96 Mbits/sec   0.143 ms 203/795 (26%)
+[  1] 2.0000-2.5586 sec  0.531 MBytes  7.98 Mbits/sec  22.898 ms 455/834 (55%)
+[  1] 0.0000-2.5586 sec  2.00 MBytes  6.54 Mbits/sec  22.898 ms 1013/2437 (42%)
+[  3] WARNING: ack of last datagram failed.
+[  2] local 10.0.0.31 port 5005 connected with 10.0.0.21 port 50286
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  2] 0.0000-0.0145 sec  0.015 MBytes  8.92 Mbits/sec  100.159 ms 2429/2440 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  3] local 10.0.0.31 port 5005 connected with 10.0.0.21 port 50286
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  3] 0.0000-0.0109 sec  0.008 MBytes  6.49 Mbits/sec  128.225 ms 2437/2443 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  4] local 10.0.0.31 port 5005 connected with 10.0.0.21 port 50286
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  4] 0.0000-0.0883 sec  0.087 MBytes  8.25 Mbits/sec  15.120 ms 2391/2453 (97%)
+[  4] WARNING: ack of last datagram failed.
+[  5] local 10.0.0.31 port 5005 connected with 10.0.0.21 port 50286
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  5] 0.0000-0.0133 sec  0.017 MBytes  10.6 Mbits/sec  84.256 ms 2444/2456 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  6] local 10.0.0.31 port 5005 connected with 10.0.0.21 port 50286
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  6] 0.0000-0.0169 sec  0.017 MBytes  8.34 Mbits/sec  82.147 ms 2447/2459 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  7] local 10.0.0.31 port 5005 connected with 10.0.0.21 port 50286
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  7] 0.0000-0.0447 sec  0.046 MBytes  8.67 Mbits/sec  23.270 ms 2432/2465 (99%)
+[  3] WARNING: ack of last datagram failed.
+[  8] local 10.0.0.31 port 5005 connected with 10.0.0.21 port 50286
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  8] 0.0000-0.0484 sec  0.052 MBytes  9.00 Mbits/sec  14.773 ms 2320/2357 (98%)
+[  4] WARNING: ack of last datagram failed.

@@ -1,0 +1,17 @@
+phase,flow,role,offered,goodput,loss,ping_ms
+before,h17-h25,legit,2.0,2.1,0.0,20.406
+before,h18-h26,legit,2.0,2.1,0.0,20.406
+before,h21-h27,voip,3.0,3.15,0.0,20.406
+before,h11-h25,flood,0.768,0.81,0.0,20.406
+before,h15-h26,flood,0.3584,0.38,0.0,20.406
+before,h16-h26,flood,0.3584,0.38,0.0,20.406
+before,h23-h26,flood,0.3584,0.38,0.0,20.406
+before,h24-h26,flood,0.3584,0.38,0.0,20.406
+after,h17-h25,legit,2.0,2.1,0.0,20.351
+after,h18-h26,legit,2.0,2.1,0.0,20.351
+after,h21-h27,voip,3.0,3.15,0.0,20.351
+after,h11-h25,flood,0.768,0.06,0.0,20.351
+after,h15-h26,flood,0.3584,0.05,0.0,20.351
+after,h16-h26,flood,0.3584,0.05,0.0,20.351
+after,h23-h26,flood,0.3584,0.03,0.0,20.351
+after,h24-h26,flood,0.3584,0.03,0.0,20.351

@@ -1,0 +1,69 @@
+{
+ "scenario": "burst",
+ "phase": "after",
+ "rep": 3,
+ "settle": 15,
+ "duration": 40,
+ "flows": [
+  {
+   "src": "h13",
+   "dst": "h29",
+   "rate": 6.0,
+   "role": "main",
+   "pkt": 1470,
+   "offset": 0.0,
+   "port": 5001,
+   "log": "iperf_0_h13-h29.log"
+  },
+  {
+   "src": "h17",
+   "dst": "h30",
+   "rate": 8.0,
+   "role": "burst",
+   "offset": 0.0,
+   "length": 4.0,
+   "pkt": 1470,
+   "port": 5002,
+   "log": "iperf_1_h17-h30.log"
+  },
+  {
+   "src": "h17",
+   "dst": "h30",
+   "rate": 8.0,
+   "role": "burst",
+   "offset": 12.0,
+   "length": 4.0,
+   "pkt": 1470,
+   "port": 5003,
+   "log": "iperf_2_h17-h30.log"
+  },
+  {
+   "src": "h17",
+   "dst": "h30",
+   "rate": 8.0,
+   "role": "burst",
+   "offset": 24.0,
+   "length": 4.0,
+   "pkt": 1470,
+   "port": 5004,
+   "log": "iperf_3_h17-h30.log"
+  },
+  {
+   "src": "h17",
+   "dst": "h30",
+   "rate": 8.0,
+   "role": "burst",
+   "offset": 36.0,
+   "length": 4.0,
+   "pkt": 1470,
+   "port": 5005,
+   "log": "iperf_4_h17-h30.log"
+  }
+ ],
+ "ping": {
+  "src": "h8",
+  "dst": "h32",
+  "log": "ping_h8-h32.log"
+ },
+ "t0": 1795572475.180144
+}

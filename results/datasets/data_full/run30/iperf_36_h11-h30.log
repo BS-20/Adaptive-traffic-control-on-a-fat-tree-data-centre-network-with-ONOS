@@ -1,0 +1,180 @@
+------------------------------------------------------------
+Server listening on UDP port 5037
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-0.0096 sec  0.011 MBytes  9.81 Mbits/sec  755.924 ms 3272/3280 (1e+02%)
+[  1] 0.0000-0.0096 sec  2 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+WARN: this test may have been CPU bound (1) (or may not be detecting the underlying network devices)
+[  2] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  2] 0.0000-0.0048 sec  0.004 MBytes  7.37 Mbits/sec  589.123 ms 3279/3282 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+WARN: this test may have been CPU bound (2) (or may not be detecting the underlying network devices)
+[  3] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  3] 0.0000-0.0072 sec  0.006 MBytes  6.50 Mbits/sec  433.480 ms 3280/3284 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  4] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  4] 0.0000-0.0121 sec  0.008 MBytes  5.84 Mbits/sec  655.189 ms 3280/3286 (1e+02%)
+[  4] 0.0000-0.0121 sec  1 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[  5] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  5] 0.0000-0.0072 sec  0.004 MBytes  4.87 Mbits/sec  453.339 ms 3285/3288 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  6] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  6] 0.0000-0.0218 sec  0.011 MBytes  4.32 Mbits/sec  706.253 ms 3282/3290 (1e+02%)
+[  6] 0.0000-0.0218 sec  2 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[  7] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  7] 0.0000-0.0072 sec  0.003 MBytes  3.25 Mbits/sec  476.380 ms 3290/3292 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  8] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  8] 0.0000-0.0218 sec  0.011 MBytes  4.32 Mbits/sec  707.288 ms 3286/3294 (1e+02%)
+[  8] 0.0000-0.0218 sec  2 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[  9] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  9] 0.0000-0.0072 sec  0.004 MBytes  4.89 Mbits/sec  451.189 ms 3293/3296 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 10] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 10] 0.0000-0.0229 sec  0.011 MBytes  4.10 Mbits/sec  586.938 ms 3290/3298 (1e+02%)
+[ 10] 0.0000-0.0229 sec  2 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 11] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 11] 0.0000-0.0085 sec  0.006 MBytes  5.56 Mbits/sec  224.743 ms 3296/3300 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 12] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 12] 0.0000-0.0145 sec  0.007 MBytes  4.05 Mbits/sec  409.945 ms 3297/3302 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 13] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 13] 0.0000-0.0060 sec  0.004 MBytes  5.84 Mbits/sec  238.723 ms 3301/3304 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 14] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 14] 0.0000-0.0072 sec  0.006 MBytes  6.51 Mbits/sec  459.754 ms 3302/3306 (1e+02%)
+[ 14] 0.0000-0.0072 sec  1 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 15] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 15] 0.0000-0.6435 sec  0.269 MBytes  3.51 Mbits/sec  618.588 ms 2915/3107 (94%)
+[ 15] 0.0000-0.6435 sec  148 datagrams received out-of-order
+[ 15] 0.0000-0.6435 sec  0.269 MBytes  3.51 Mbits/sec  618.588 ms 2915/3107 (94%)
+[ 15] 0.0000-0.6435 sec  148 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 16] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 16] 0.0000-0.0123 sec  0.007 MBytes  4.79 Mbits/sec  565.773 ms 3105/3110 (1e+02%)
+[ 16] 0.0000-0.0123 sec  1 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 17] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 17] 0.0000-0.1996 sec  0.151 MBytes  6.36 Mbits/sec  428.026 ms 3037/3145 (97%)
+[ 17] 0.0000-0.1996 sec  25 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 18] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 18] 0.0000-0.0036 sec  0.004 MBytes  9.78 Mbits/sec  607.392 ms 3145/3148 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 19] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 19] 0.0000-0.0036 sec  0.004 MBytes  9.74 Mbits/sec  616.227 ms 3148/3151 (1e+02%)
+[ 19] 0.0000-0.0036 sec  1 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 20] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+recvmsg failed: Connection refused
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 20] 0.0000-0.1065 sec  0.053 MBytes  4.19 Mbits/sec  672.666 ms 1638/1677 (98%)
+[ 20] 0.0000-0.1065 sec  12 datagrams received out-of-order
+write-ackfin failed: Connection refused
+[  4] WARNING: ack of last datagram failed.
+[ 21] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 21] 0.0000-0.0290 sec  0.014 MBytes  4.05 Mbits/sec  703.205 ms 3154/3164 (1e+02%)
+[ 21] 0.0000-0.0290 sec  3 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 22] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 22] 0.0000-0.0193 sec  0.013 MBytes  5.48 Mbits/sec  467.776 ms 3158/3167 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 23] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 23] 0.0000-0.0048 sec  0.004 MBytes  7.31 Mbits/sec  470.650 ms 3166/3169 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 24] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 24] 0.0000-0.0024 sec  0.003 MBytes  9.76 Mbits/sec  494.312 ms 3169/3171 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 25] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 25] 0.0000-0.0048 sec  0.004 MBytes  7.32 Mbits/sec  466.858 ms 3172/3175 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 26] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 26] 0.0000-0.0266 sec  0.013 MBytes  3.98 Mbits/sec  628.848 ms 3172/3181 (1e+02%)
+[ 26] 0.0000-0.0266 sec  3 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 27] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 27] 0.0000-0.0193 sec  0.013 MBytes  5.47 Mbits/sec  471.068 ms 3178/3187 (1e+02%)
+[ 27] 0.0000-0.0193 sec  3 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 28] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 28] 0.0000-0.0121 sec  0.006 MBytes  3.90 Mbits/sec  594.614 ms 3188/3192 (1e+02%)
+[ 28] 0.0000-0.0121 sec  2 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 29] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 29] 0.0000-0.0048 sec  0.004 MBytes  7.29 Mbits/sec  616.758 ms 3193/3196 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 30] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 30] 0.0000-0.0048 sec  0.004 MBytes  7.31 Mbits/sec  615.781 ms 3197/3200 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 31] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 31] 0.0000-0.0072 sec  0.006 MBytes  6.49 Mbits/sec  576.897 ms 3200/3204 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 32] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 32] 0.0000-0.0048 sec  0.004 MBytes  7.35 Mbits/sec  608.531 ms 3205/3208 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 33] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 33] 0.0000-0.0145 sec  0.008 MBytes  4.87 Mbits/sec  689.244 ms 3207/3213 (1e+02%)
+[ 33] 0.0000-0.0145 sec  2 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 34] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 34] 0.0000-0.0096 sec  0.006 MBytes  4.88 Mbits/sec  578.946 ms 3214/3218 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 35] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 35] 0.0000-0.0097 sec  0.007 MBytes  6.08 Mbits/sec  672.409 ms 3217/3222 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 36] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 36] 0.0000-0.0072 sec  0.006 MBytes  6.51 Mbits/sec  715.425 ms 3222/3226 (1e+02%)
+[ 36] 0.0000-0.0072 sec  1 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 37] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 37] 0.0000-0.0072 sec  0.006 MBytes  6.49 Mbits/sec  404.295 ms 3226/3230 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 38] local 10.0.0.30 port 5037 connected with 10.0.0.11 port 60584
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 38] 0.0000-0.0048 sec  0.004 MBytes  7.31 Mbits/sec  615.459 ms 3231/3234 (1e+02%)
+[ 38] 0.0000-0.0048 sec  1 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.

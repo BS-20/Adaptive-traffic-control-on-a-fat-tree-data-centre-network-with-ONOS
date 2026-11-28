@@ -1,0 +1,11 @@
+------------------------------------------------------------
+Server listening on UDP port 5009
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.27 port 5009 connected with 10.0.0.4 port 44401
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-1.0000 sec  0.523 MBytes  4.39 Mbits/sec   1.231 ms 0/373 (0%)
+[  1] 1.0000-2.0000 sec  0.541 MBytes  4.54 Mbits/sec   0.756 ms 16/402 (4%)
+[  1] 2.0000-2.7688 sec  0.404 MBytes  4.41 Mbits/sec   0.719 ms 171/459 (37%)
+[  1] 0.0000-2.7688 sec  1.47 MBytes  4.45 Mbits/sec   0.719 ms 187/1234 (15%)
+[  3] WARNING: ack of last datagram failed.

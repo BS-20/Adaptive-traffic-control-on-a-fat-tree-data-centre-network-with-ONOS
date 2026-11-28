@@ -1,0 +1,21 @@
+time,feature,event,subject,detail
+1794807971.35,app,START,te,poll 2 s
+1794807979.38,te,REROUTE,h3>h29,a8-e8 at 91%: e1-a2-c3-a8-e8 -> e1-a1-c1-a7-e8 (max 68%)
+1794807981.38,te,REROUTE,h9>h27,c2-a7 at 123%: e3-a3-c2-a7-e7 -> e3-a4-c4-a8-e7 (max 70%)
+1794807995.38,te,REROUTE,h10>h31,c1-a7 at 100%: e3-a3-c2-a5-c1-a7-e8 -> e3-a3-c2-a7-e8 (max 73%)
+1794808009.38,te,REROUTE,h2>h26,a2-c3 at 100%: e1-a2-c3-a8-e7 -> e1-a1-c1-a7-e7 (max 79%)
+1794808015.38,te,REROUTE,h4>h30,e1-a1 at 100%: e1-a1-c2-a7-e8 -> e1-a2-c3-a8-e8 (max 43%)
+1794808021.41,te,REROUTE,h1>h25,e1-a1 at 100%: e1-a1-c2-a7-e7 -> e1-a2-c4-a8-e7 (max 65%)
+1794808025.44,te,RESTORE,h2>h26,flow ended
+1794808031.43,te,RESTORE,h3>h29,flow ended
+1794808031.44,te,RESTORE,h1>h25,flow ended
+1794808033.43,te,RESTORE,h9>h27,flow ended
+1794808033.44,te,RESTORE,h10>h31,flow ended
+1794808033.46,te,RESTORE,h4>h30,flow ended
+1794808106.61,app,START,police,poll 2 s
+1794808114.64,police,METER,h5,"7.0 Mbit/s > 5, meter 1 on e2"
+1794808118.64,police,METER,h6,"6.5 Mbit/s > 5, meter 2 on e2"
+1794808118.65,police,METER,h7,"6.5 Mbit/s > 5, meter 3 on e2"
+1794808162.68,police,RELEASE,h6,below 70 % of limit for 10 s
+1794808162.69,police,RELEASE,h7,below 70 % of limit for 10 s
+1794808166.68,police,RELEASE,h5,below 70 % of limit for 10 s

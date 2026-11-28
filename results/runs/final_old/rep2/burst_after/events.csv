@@ -1,0 +1,6 @@
+time,feature,event,subject,detail
+1795573279.34,app,START,police,"poll 2 s, police fixed, detect fixed rule on every host"
+1795573293.36,police,METER,h13,"5.8 Mbit/s > 5, meter 1 on e4"
+1795573293.36,police,METER,h17,"5.8 Mbit/s > 5, meter 1 on e5"
+1795573341.36,police,RELEASE,h13,below 70% of limit for 10 s
+1795573343.36,police,RELEASE,h17,below 70% of limit for 10 s

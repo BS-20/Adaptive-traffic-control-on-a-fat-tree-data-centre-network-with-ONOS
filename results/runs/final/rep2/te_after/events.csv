@@ -1,0 +1,15 @@
+time,feature,event,subject,detail
+1795569946.72,app,START,te,"poll 2 s, police adaptive, detect xgboost models/xgb.json"
+1795569958.75,te,REROUTE,h3>h29,a1-c2 at 83%: e1-a1-c2-a7-e8 -> e1-a2-c4-a8-e8 (max 70%)
+1795569960.75,te,REROUTE,h2>h26,e1-a1 at 100%: e1-a1-c2-a7-e7 -> e1-a2-c4-a8-e7 (max 58%)
+1795569960.75,te,REROUTE,h1>h25,a1-c2 at 100%: e1-a1-c2-a7-e7 -> e1-a1-c1-a7-e7 (max 56%)
+1795569962.75,te,LINK_LOST,e1-a1,"LLDP lost but port up: congestion, not a failure"
+1795569962.75,te,REROUTE,h9>h27,c2-a7 at 100%: e3-a3-c2-a7-e7 -> e3-a3-c1-a7-e7 (max 70%)
+1795569968.75,te,REROUTE,h4>h30,a2-c4 at 97%: e1-a2-c4-a8-e8 -> e1-a1-c1-a7-e8 (max 74%)
+1795569972.82,te,LINK_LOST,e1-a2,"LLDP lost but port up: congestion, not a failure"
+1795569984.75,te,LINK_LOST,e1-a1,"LLDP lost but port up: congestion, not a failure"
+1795569998.76,te,RESTORE,h3>h29,a1-c2 has room
+1795569998.77,te,RESTORE,h1>h25,a1-c2 has room
+1795570000.78,te,RESTORE,h2>h26,e1-a1 has room
+1795570002.76,te,RESTORE,h9>h27,flow ended
+1795570010.79,te,RESTORE,h4>h30,flow ended

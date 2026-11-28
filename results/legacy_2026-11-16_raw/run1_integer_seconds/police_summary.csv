@@ -1,0 +1,9 @@
+phase,flow,offered,goodput,loss,ping_ms
+police_before,h5-h27,30,10.1,71.18,1126.487
+police_before,h6-h28,3,0.61,82.39,1126.487
+police_before,h7-h31,3,0.37,89.03,1126.487
+police_before,TOTAL,36,11.08,80.87,jain=0.399
+police_after,h5-h27,30,5.07,85.04,1191.401
+police_after,h6-h28,3,2.99,14.44,1191.401
+police_after,h7-h31,3,2.55,27.18,1191.401
+police_after,TOTAL,36,10.61,42.22,jain=0.912

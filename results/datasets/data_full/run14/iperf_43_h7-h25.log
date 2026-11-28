@@ -1,0 +1,20 @@
+------------------------------------------------------------
+Server listening on UDP port 5044
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.25 port 5044 connected with 10.0.0.7 port 52634
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-1.0000 sec  0.307 MBytes  2.58 Mbits/sec   1.140 ms 192/411 (47%)
+[  1] 1.0000-2.0000 sec  0.280 MBytes  2.35 Mbits/sec   1.286 ms 213/413 (52%)
+[  1] 2.0000-3.0000 sec  0.000 MBytes  0.000 Mbits/sec   1.286 ms 0/0 (-nan%)
+[  1] 3.0000-4.0000 sec  0.000 MBytes  0.000 Mbits/sec   1.286 ms 0/0 (-nan%)
+[  1] 4.0000-5.0000 sec  0.000 MBytes  0.000 Mbits/sec   1.286 ms 0/0 (-nan%)
+[  1] 5.0000-6.0000 sec  0.000 MBytes  0.000 Mbits/sec   1.286 ms 0/0 (-nan%)
+[  1] 6.0000-7.0000 sec  0.000 MBytes  0.000 Mbits/sec   1.286 ms 0/0 (-nan%)
+[  1] 7.0000-8.0000 sec  0.000 MBytes  0.000 Mbits/sec   1.286 ms 0/0 (-nan%)
+[  1] 8.0000-9.0000 sec  0.000 MBytes  0.000 Mbits/sec   1.286 ms 0/0 (-nan%)
+[  1] 9.0000-10.0000 sec  0.000 MBytes  0.000 Mbits/sec   1.286 ms 0/0 (-nan%)
+[  1] 10.0000-11.0000 sec  0.000 MBytes  0.000 Mbits/sec   1.286 ms 0/0 (-nan%)
+[  1] 11.0000-12.0000 sec  0.000 MBytes  0.000 Mbits/sec   1.286 ms 0/0 (-nan%)
+Waiting for server threads to complete. Interrupt again to force quit.
+[  1] 0.0000-12.8952 sec  0.587 MBytes  0.382 Mbits/sec   1.286 ms 405/824 (49%)

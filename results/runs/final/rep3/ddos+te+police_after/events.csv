@@ -1,0 +1,84 @@
+time,feature,event,subject,detail
+1795572187.94,app,START,"ddos,police,te","poll 2 s, police adaptive, detect xgboost models/xgb.json"
+1795572201.96,ddos,NORMAL,h1,"P=0.00 (over_s=6, fan_in=4, growth=4.314)"
+1795572201.96,ddos,NORMAL,h2,"P=0.00 (over_s=6, growth=4.314, n_dst=1)"
+1795572201.96,ddos,NORMAL,h3,"P=0.00 (over_s=6, growth=4.314, n_dst=1)"
+1795572201.96,ddos,NORMAL,h4,"P=0.00 (over_s=6, growth=4.314, n_dst=1)"
+1795572201.96,ddos,NORMAL,h5,"P=0.00 (pps=2263.2, over_s=6, growth=27.373)"
+1795572201.96,ddos,NORMAL,h21,"P=0.00 (pps=2514, over_s=6, growth=30.407)"
+1795572201.97,police,METER,h1,"4.3 Mbit/s, c2-a7 at 100%, fair share 1.3, meter 2.2 Mbit/s"
+1795572201.97,police,METER,h2,"4.3 Mbit/s, c2-a7 at 100%, fair share 1.3, meter 2.2 Mbit/s"
+1795572201.97,police,METER,h3,"4.3 Mbit/s, c2-a7 at 100%, fair share 1.3, meter 2.2 Mbit/s"
+1795572201.98,police,METER,h4,"4.3 Mbit/s, c2-a7 at 100%, fair share 1.3, meter 2.2 Mbit/s"
+1795572201.98,police,METER,h5,"27.4 Mbit/s, c2-a7 at 100%, fair share 1.3, meter 13.7 Mbit/s"
+1795572201.98,police,NO_METER,h21,"30.4 Mbit/s, busiest link - at 0%"
+1795572202.0,te,REROUTE,h6>h28,c2-a7 at 100%: e2-a1-c2-a7-e7 -> e2-a2-c4-a8-e7 (max 74%)
+1795572203.96,te,LINK_LOST,a1-c2,"LLDP lost but port up: congestion, not a failure"
+1795572203.96,ddos,NORMAL,h6,"P=0.00 (over_s=6, growth=3.236, n_dst=1)"
+1795572203.96,ddos,NORMAL,h7,"P=0.00 (over_s=6, dst_share=0.4232, growth=3.236)"
+1795572203.96,ddos,NORMAL,h9,"P=0.00 (over_s=6, growth=4.314, n_dst=1)"
+1795572203.96,ddos,NORMAL,h10,"P=0.00 (over_s=6, growth=4.316, n_dst=1)"
+1795572203.96,ddos,NORMAL,h17,"P=0.00 (over_s=6, fan_in=3, growth=2.157)"
+1795572203.96,ddos,NORMAL,h18,"P=0.00 (over_s=6, fan_in=3, growth=2.157)"
+1795572203.96,police,NO_METER,h6,"3.2 Mbit/s, busiest link a8-e7 at 49%"
+1795572203.96,police,NO_METER,h7,"3.2 Mbit/s, busiest link a8-e8 at 76%"
+1795572203.97,police,METER,h9,"4.3 Mbit/s, a7-e7 at 100%, fair share 2.0, meter 2.2 Mbit/s"
+1795572203.97,police,METER,h10,"4.3 Mbit/s, c3-a8 at 86%, fair share 3.7, meter 3.7 Mbit/s"
+1795572203.97,police,NO_METER,h17,"2.2 Mbit/s, within its fair share 2.2 of c3-a8"
+1795572203.97,police,NO_METER,h18,"2.2 Mbit/s, within its fair share 2.2 of c3-a8"
+1795572203.97,police,DECREASE,h1,e1-a1 at 100%: 2.2 -> 2.0 Mbit/s (share 2.0)
+1795572203.98,police,DECREASE,h2,e1-a1 at 100%: 2.2 -> 2.0 Mbit/s (share 2.0)
+1795572203.99,police,DECREASE,h3,e1-a1 at 100%: 2.2 -> 2.0 Mbit/s (share 2.0)
+1795572204.0,police,DECREASE,h4,e1-a1 at 100%: 2.2 -> 2.0 Mbit/s (share 2.0)
+1795572204.01,police,DECREASE,h5,e2-a1 at 100%: 13.7 -> 8.0 Mbit/s (share 8.0)
+1795572204.03,te,REROUTE,h1>h25,c2-a7 at 100%: e1-a1-c1-a7-e7 -> e1-a2-c4-a8-e7 (max 65%)
+1795572204.04,te,REROUTE,h17>h25,c3-a8 at 86%: e5-a6-c3-a8-e7 -> e5-a6-c4-a8-e7 (max 77%)
+1795572205.97,police,DECREASE,h9,a7-e7 at 100%: 2.2 -> 2.0 Mbit/s (share 2.0)
+1795572205.99,te,REROUTE,h2>h26,a7-e7 at 100%: e1-a1-c1-a7-e7 -> e1-a2-c4-a8-e7 (max 68%)
+1795572207.96,police,DECREASE,h2,a7-e7 at 100%: 2.0 -> 1.7 Mbit/s (share 1.7)
+1795572207.97,police,DECREASE,h3,c1-a7 at 82%: 2.0 -> 1.6 Mbit/s (share 1.6)
+1795572207.98,police,DECREASE,h4,c1-a7 at 82%: 2.0 -> 1.6 Mbit/s (share 1.6)
+1795572207.99,police,DECREASE,h5,a7-e7 at 100%: 8.0 -> 4.0 Mbit/s (share 1.7)
+1795572208.01,police,DECREASE,h9,a7-e7 at 100%: 2.0 -> 1.7 Mbit/s (share 1.7)
+1795572210.0,police,DECREASE,h5,c1-a7 at 100%: 4.0 -> 2.0 Mbit/s (share 2.0)
+1795572212.03,ddos,BLOCK,h11,"P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e3 port 5, hold 10 s"
+1795572212.04,ddos,BLOCK,h15,"P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e4 port 5, hold 10 s"
+1795572213.96,police,DECREASE,h1,c4-a8 at 100%: 2.0 -> 1.1 Mbit/s (share 1.1)
+1795572213.97,police,DECREASE,h2,c4-a8 at 100%: 2.2 -> 1.7 Mbit/s (share 1.7)
+1795572215.96,police,METER,h7,"3.2 Mbit/s, c4-a8 at 100%, fair share 1.6, meter 1.6 Mbit/s"
+1795572215.97,police,DECREASE,h2,c4-a8 at 100%: 1.7 -> 1.6 Mbit/s (share 1.6)
+1795572215.99,te,REROUTE,h7>h31,c4-a8 at 100%: e2-a2-c4-a8-e8 -> e2-a1-c2-a7-e8 (max 78%)
+1795572217.96,police,METER,h6,"3.2 Mbit/s, c4-a8 at 100%, fair share 1.6, meter 1.6 Mbit/s"
+1795572217.97,police,METER,h17,"2.2 Mbit/s, c4-a8 at 100%, fair share 1.6, meter 1.6 Mbit/s"
+1795572217.98,police,METER,h18,"2.2 Mbit/s, a8-e7 at 95%, fair share 1.6, meter 1.6 Mbit/s"
+1795572217.98,police,RELEASE,h10,meter above demand 4.3 Mbit/s for 10 s
+1795572217.98,police,DECREASE,h7,c4-a8 at 100%: 1.6 -> 1.6 Mbit/s (share 1.6)
+1795572218.01,te,REROUTE,h4>h30,c1-a7 at 99%: e1-a1-c1-a7-e8 -> e1-a1-c2-a7-e8 (max 69%)
+1795572220.05,te,REROUTE,h18>h25,a8-e7 at 97%: e5-a6-c3-a8-e7 -> e5-a5-c2-a7-e7 (max 69%)
+1795572220.06,te,REROUTE,h9>h27,c1-a7 at 88%: e3-a3-c1-a7-e7 -> e3-a3-c2-a7-e7 (max 78%)
+1795572225.96,police,DECREASE,h3,a7-e8 at 83%: 3.7 -> 2.7 Mbit/s (share 2.7)
+1795572225.97,police,DECREASE,h4,c2-a7 at 88%: 3.5 -> 2.0 Mbit/s (share 2.0)
+1795572225.99,police,DECREASE,h9,c2-a7 at 88%: 3.7 -> 2.0 Mbit/s (share 2.0)
+1795572226.0,police,DECREASE,h7,c2-a7 at 88%: 3.1 -> 2.0 Mbit/s (share 2.0)
+1795572226.01,police,DECREASE,h18,c2-a7 at 88%: 2.1 -> 2.0 Mbit/s (share 2.0)
+1795572227.96,police,DECREASE,h5,a7-e7 at 82%: 4.2 -> 2.9 Mbit/s (share 2.9)
+1795572227.97,te,REROUTE,h3>h29,a7-e8 at 88%: e1-a1-c1-a7-e8 -> e1-a2-c3-a8-e8 (max 79%)
+1795572245.97,police,RELEASE,h3,meter above demand 0.0 Mbit/s for 10 s
+1795572245.97,police,RELEASE,h17,meter above demand 0.0 Mbit/s for 10 s
+1795572245.98,police,RELEASE,h18,meter above demand 0.0 Mbit/s for 10 s
+1795572247.97,police,RELEASE,h1,meter above demand 0.0 Mbit/s for 10 s
+1795572247.98,police,RELEASE,h2,meter above demand 0.0 Mbit/s for 10 s
+1795572247.98,police,RELEASE,h4,meter above demand 0.0 Mbit/s for 10 s
+1795572247.99,police,RELEASE,h7,meter above demand 0.0 Mbit/s for 10 s
+1795572247.99,police,RELEASE,h6,meter above demand 0.0 Mbit/s for 10 s
+1795572248.0,te,RESTORE,h4>h30,flow ended
+1795572248.01,te,RESTORE,h9>h27,flow ended
+1795572249.98,police,RELEASE,h9,meter above demand 0.0 Mbit/s for 10 s
+1795572249.99,te,RESTORE,h6>h28,flow ended
+1795572250.0,te,RESTORE,h1>h25,flow ended
+1795572250.01,te,RESTORE,h17>h25,flow ended
+1795572250.01,te,RESTORE,h2>h26,flow ended
+1795572250.02,te,RESTORE,h7>h31,flow ended
+1795572250.03,te,RESTORE,h18>h25,flow ended
+1795572250.04,te,RESTORE,h3>h29,flow ended
+1795572251.96,police,RELEASE,h5,meter above demand 0.0 Mbit/s for 10 s

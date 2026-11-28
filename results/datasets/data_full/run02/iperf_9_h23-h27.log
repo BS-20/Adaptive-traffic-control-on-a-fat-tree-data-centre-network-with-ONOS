@@ -1,0 +1,38 @@
+------------------------------------------------------------
+Server listening on UDP port 5010
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.27 port 5010 connected with 10.0.0.23 port 35600
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-1.0000 sec  0.467 MBytes  3.92 Mbits/sec   0.841 ms 12/345 (3.5%)
+[  1] 1.0000-2.0000 sec  0.502 MBytes  4.21 Mbits/sec  482.265 ms 351/709 (50%)
+[  1] 1.0000-2.0000 sec  161 datagrams received out-of-order
+[  1] 2.0000-2.6767 sec  0.352 MBytes  4.36 Mbits/sec  364.662 ms 0/91 (0%)
+[  1] 2.0000-2.6767 sec  160 datagrams received out-of-order
+[  1] 0.0000-2.6767 sec  1.32 MBytes  4.14 Mbits/sec  364.662 ms 203/1145 (18%)
+[  1] 0.0000-2.6767 sec  321 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[  2] local 10.0.0.27 port 5010 connected with 10.0.0.23 port 35600
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  2] 0.0000-0.0218 sec  0.010 MBytes  3.78 Mbits/sec  124.275 ms 1140/1147 (99%)
+[  4] WARNING: ack of last datagram failed.
+[  3] local 10.0.0.27 port 5010 connected with 10.0.0.23 port 35600
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  3] 0.0000-0.0145 sec  0.007 MBytes  4.05 Mbits/sec  137.019 ms 1144/1149 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  4] local 10.0.0.27 port 5010 connected with 10.0.0.23 port 35600
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  4] 0.0000-0.0133 sec  0.006 MBytes  3.54 Mbits/sec  143.824 ms 1147/1151 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  5] local 10.0.0.27 port 5010 connected with 10.0.0.23 port 35600
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  5] 0.0000-0.0169 sec  0.007 MBytes  3.48 Mbits/sec  136.099 ms 1148/1153 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  6] local 10.0.0.27 port 5010 connected with 10.0.0.23 port 35600
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  6] 0.0000-0.0169 sec  0.008 MBytes  4.18 Mbits/sec  128.745 ms 1149/1155 (99%)
+[  4] WARNING: ack of last datagram failed.
+[  7] local 10.0.0.27 port 5010 connected with 10.0.0.23 port 35600
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  7] 0.0000-0.0169 sec  0.007 MBytes  3.48 Mbits/sec  135.374 ms 1152/1157 (1e+02%)
+[  3] WARNING: ack of last datagram failed.

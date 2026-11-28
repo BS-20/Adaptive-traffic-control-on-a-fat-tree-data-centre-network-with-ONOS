@@ -1,0 +1,198 @@
+{
+  "run": 19,
+  "t0": 1795548690.4759538,
+  "duration": 120,
+  "flows": [
+    {
+      "src": "h2",
+      "dst": "h32",
+      "rate": 26.7,
+      "role": "bulk",
+      "offset": 17.1,
+      "pkt": 1470,
+      "port": 5001,
+      "log": "iperf_0_h2-h32.log"
+    },
+    {
+      "src": "h11",
+      "dst": "h32",
+      "rate": 6.54,
+      "role": "legit",
+      "offset": 34.9,
+      "pkt": 1470,
+      "port": 5002,
+      "log": "iperf_1_h11-h32.log"
+    },
+    {
+      "src": "h7",
+      "dst": "h31",
+      "rate": 5.76,
+      "role": "legit",
+      "proto": "tcp",
+      "offset": 6.1,
+      "pkt": 1470,
+      "port": 5003,
+      "log": "iperf_2_h7-h31.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h25",
+      "rate": 1.27,
+      "role": "legit",
+      "offset": 10.5,
+      "pkt": 1470,
+      "port": 5004,
+      "log": "iperf_3_h4-h25.log"
+    },
+    {
+      "src": "h8",
+      "dst": "h31",
+      "rate": 25.4,
+      "role": "bulk",
+      "offset": 28.9,
+      "pkt": 1470,
+      "port": 5005,
+      "log": "iperf_4_h8-h31.log"
+    },
+    {
+      "src": "h15",
+      "dst": "h26",
+      "rate": 26.4,
+      "role": "bulk",
+      "offset": 10.7,
+      "pkt": 1470,
+      "port": 5006,
+      "log": "iperf_5_h15-h26.log"
+    },
+    {
+      "src": "h18",
+      "dst": "h28",
+      "rate": 3.8,
+      "role": "legit",
+      "offset": 16.7,
+      "pkt": 1470,
+      "port": 5007,
+      "log": "iperf_6_h18-h28.log"
+    },
+    {
+      "src": "h20",
+      "dst": "h28",
+      "rate": 7.9,
+      "role": "burst",
+      "offset": 18.0,
+      "length": 2.4,
+      "pkt": 1470,
+      "port": 5008,
+      "log": "iperf_7_h20-h28.log"
+    },
+    {
+      "src": "h20",
+      "dst": "h28",
+      "rate": 7.9,
+      "role": "burst",
+      "offset": 29.1,
+      "length": 2.4,
+      "pkt": 1470,
+      "port": 5009,
+      "log": "iperf_8_h20-h28.log"
+    },
+    {
+      "src": "h20",
+      "dst": "h28",
+      "rate": 7.9,
+      "role": "burst",
+      "offset": 40.3,
+      "length": 2.4,
+      "pkt": 1470,
+      "port": 5010,
+      "log": "iperf_9_h20-h28.log"
+    },
+    {
+      "src": "h20",
+      "dst": "h28",
+      "rate": 7.9,
+      "role": "burst",
+      "offset": 51.4,
+      "length": 2.4,
+      "pkt": 1470,
+      "port": 5011,
+      "log": "iperf_10_h20-h28.log"
+    },
+    {
+      "src": "h20",
+      "dst": "h28",
+      "rate": 7.9,
+      "role": "burst",
+      "offset": 62.5,
+      "length": 2.4,
+      "pkt": 1470,
+      "port": 5012,
+      "log": "iperf_11_h20-h28.log"
+    },
+    {
+      "src": "h20",
+      "dst": "h28",
+      "rate": 7.9,
+      "role": "burst",
+      "offset": 73.7,
+      "length": 2.4,
+      "pkt": 1470,
+      "port": 5013,
+      "log": "iperf_12_h20-h28.log"
+    },
+    {
+      "src": "h20",
+      "dst": "h28",
+      "rate": 7.9,
+      "role": "burst",
+      "offset": 84.8,
+      "length": 2.4,
+      "pkt": 1470,
+      "port": 5014,
+      "log": "iperf_13_h20-h28.log"
+    },
+    {
+      "src": "h20",
+      "dst": "h28",
+      "rate": 7.9,
+      "role": "burst",
+      "offset": 95.9,
+      "length": 2.4,
+      "pkt": 1470,
+      "port": 5015,
+      "log": "iperf_14_h20-h28.log"
+    },
+    {
+      "src": "h20",
+      "dst": "h28",
+      "rate": 7.9,
+      "role": "burst",
+      "offset": 107.0,
+      "length": 2.4,
+      "pkt": 1470,
+      "port": 5016,
+      "log": "iperf_15_h20-h28.log"
+    },
+    {
+      "src": "h10",
+      "dst": "h27",
+      "rate": 1.13,
+      "role": "legit",
+      "offset": 21.9,
+      "pkt": 1470,
+      "port": 5017,
+      "log": "iperf_16_h10-h27.log"
+    },
+    {
+      "src": "h13",
+      "dst": "h31",
+      "rate": 3.61,
+      "role": "legit",
+      "offset": 14.1,
+      "pkt": 1470,
+      "port": 5018,
+      "log": "iperf_17_h13-h31.log"
+    }
+  ],
+  "attack": {}
+}

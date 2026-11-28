@@ -1,0 +1,15 @@
+time,feature,event,subject,detail
+1795571173.39,app,START,ddos,"poll 2 s, police adaptive, detect xgboost models/xgb.json"
+1795571185.41,ddos,NORMAL,h21,"P=0.00 (pps=2518.7, avg_bytes=162, over_s=6)"
+1795571189.41,ddos,NORMAL,h17,"P=0.00 (over_s=6, growth=2.157, n_dst=1)"
+1795571189.41,ddos,NORMAL,h18,"P=0.00 (over_s=6, growth=2.157, n_dst=1)"
+1795571197.41,ddos,BLOCK,h11,"P=1.00 (avg_bytes=106, over_s=6, pps=1572.8) at e3 port 5, hold 10 s"
+1795571197.41,ddos,BLOCK,h23,"P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e6 port 5, hold 10 s"
+1795571197.41,ddos,BLOCK,h24,"P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e6 port 6, hold 10 s"
+1795571199.41,ddos,BLOCK,h15,"P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e4 port 5, hold 10 s"
+1795571199.41,ddos,BLOCK,h16,"P=1.00 (avg_bytes=106, over_s=6, n_dst=1) at e4 port 6, hold 10 s"
+1795571237.41,ddos,UNBLOCK,h11,below 0.5 x threshold for 10 s
+1795571237.42,ddos,UNBLOCK,h23,below 0.5 x threshold for 10 s
+1795571237.42,ddos,UNBLOCK,h24,below 0.5 x threshold for 10 s
+1795571237.42,ddos,UNBLOCK,h15,below 0.5 x threshold for 10 s
+1795571237.42,ddos,UNBLOCK,h16,below 0.5 x threshold for 10 s

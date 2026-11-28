@@ -1,0 +1,22 @@
+{
+  "source": "/media/azyan/New Volume/University/SEM 5/DCN/Project/datasets_raw/CICDDoS2019/01-12/UDPLag.csv",
+  "dataset": "CICDDoS2019",
+  "t0": 1543651485.0,
+  "duration": 1545.0,
+  "flow_rows": {
+    "UDP-lag": 366461,
+    "BENIGN": 3705,
+    "WebDDoS": 439
+  },
+  "bad_rows": 0,
+  "attack": {
+    "172.16.0.5": [
+      6,
+      1544
+    ],
+    "192.168.50.1": [
+      6,
+      1424
+    ]
+  }
+}

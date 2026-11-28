@@ -1,0 +1,4 @@
+time,feature,event,subject,detail
+1795573144.16,app,START,ddos,"poll 2 s, police fixed, detect fixed rule on every host"
+1795573156.18,ddos,BLOCK,h21,2610 pkt/s avg 162 B at e6 port 3
+1795573206.18,ddos,UNBLOCK,h21,quiet for 10 s

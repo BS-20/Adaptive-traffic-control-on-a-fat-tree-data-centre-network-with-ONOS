@@ -1,0 +1,42 @@
+------------------------------------------------------------
+Server listening on UDP port 5012
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.27 port 5012 connected with 10.0.0.23 port 39109
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-1.0000 sec  0.114 MBytes  0.953 Mbits/sec   2.256 ms 362/443 (82%)
+[  1] 1.0000-2.0000 sec  0.064 MBytes  0.541 Mbits/sec   2.373 ms 313/359 (87%)
+[  1] 2.0000-2.6025 sec  0.049 MBytes  0.683 Mbits/sec  100.341 ms 647/682 (95%)
+[  1] 2.0000-2.6025 sec  2 datagrams received out-of-order
+[  1] 0.0000-2.6025 sec  0.227 MBytes  0.732 Mbits/sec  100.341 ms 1322/1484 (89%)
+[  1] 0.0000-2.6025 sec  2 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[  2] local 10.0.0.27 port 5012 connected with 10.0.0.23 port 39109
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  2] 0.0000-0.0888 sec  0.004 MBytes  0.397 Mbits/sec  221.472 ms 1486/1489 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  3] local 10.0.0.27 port 5012 connected with 10.0.0.23 port 39109
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  3] 0.0000-0.0070 sec  0.003 MBytes  3.37 Mbits/sec  226.824 ms 1495/1497 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  4] local 10.0.0.27 port 5012 connected with 10.0.0.23 port 39109
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  4] 0.0000-0.0401 sec  0.006 MBytes  1.17 Mbits/sec  208.205 ms 1501/1505 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  5] local 10.0.0.27 port 5012 connected with 10.0.0.23 port 39109
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  5] 0.0000-0.1187 sec  0.004 MBytes  0.297 Mbits/sec  210.305 ms 1538/1541 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  6] local 10.0.0.27 port 5012 connected with 10.0.0.23 port 39109
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  6] 0.0000-0.0879 sec  0.007 MBytes  0.669 Mbits/sec  188.676 ms 1564/1569 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  7] local 10.0.0.27 port 5012 connected with 10.0.0.23 port 39109
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  7] 0.0000-0.0038 sec  0.003 MBytes  6.27 Mbits/sec  222.750 ms 1587/1589 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  8] local 10.0.0.27 port 5012 connected with 10.0.0.23 port 39109
+recvmsg failed: Connection refused
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  8] 0.0000-0.0863 sec  0.007 MBytes  0.681 Mbits/sec  166.668 ms 1420/1426 (1e+02%)
+[  8] 0.0000-0.0863 sec  1 datagrams received out-of-order

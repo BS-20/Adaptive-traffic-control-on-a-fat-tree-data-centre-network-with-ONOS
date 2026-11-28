@@ -1,0 +1,80 @@
+------------------------------------------------------------
+Server listening on UDP port 5042
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.32 port 5042 connected with 10.0.0.20 port 43224
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-1.0000 sec  0.144 MBytes  1.21 Mbits/sec   1.181 ms 224/327 (69%)
+[  1] 1.0000-2.0000 sec  0.296 MBytes  2.48 Mbits/sec   0.750 ms 211/422 (50%)
+[  1] 2.0000-2.3715 sec  0.070 MBytes  1.58 Mbits/sec  583.996 ms 930/980 (95%)
+[  1] 2.0000-2.3715 sec  7 datagrams received out-of-order
+[  1] 0.0000-2.3715 sec  0.510 MBytes  1.81 Mbits/sec  583.996 ms 1365/1729 (79%)
+[  1] 0.0000-2.3715 sec  7 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[  2] local 10.0.0.32 port 5042 connected with 10.0.0.20 port 43224
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  2] 0.0000-0.0514 sec  0.048 MBytes  7.78 Mbits/sec  699.232 ms 1696/1730 (98%)
+[  2] 0.0000-0.0514 sec  20 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[  3] local 10.0.0.32 port 5042 connected with 10.0.0.20 port 43224
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  3] 0.0000-0.0708 sec  0.066 MBytes  7.81 Mbits/sec  713.221 ms 1684/1731 (97%)
+[  3] 0.0000-0.0708 sec  30 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[  4] local 10.0.0.32 port 5042 connected with 10.0.0.20 port 43224
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  4] 0.0000-0.0345 sec  0.035 MBytes  8.53 Mbits/sec  616.496 ms 1707/1732 (99%)
+[  4] 0.0000-0.0345 sec  15 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[  5] local 10.0.0.32 port 5042 connected with 10.0.0.20 port 43224
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  5] 0.0000-0.0544 sec  0.050 MBytes  7.78 Mbits/sec  630.077 ms 1697/1733 (98%)
+[  5] 0.0000-0.0544 sec  24 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[  6] local 10.0.0.32 port 5042 connected with 10.0.0.20 port 43224
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  6] 0.0000-0.0453 sec  0.045 MBytes  8.30 Mbits/sec  657.444 ms 1702/1734 (98%)
+[  6] 0.0000-0.0453 sec  20 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[  7] local 10.0.0.32 port 5042 connected with 10.0.0.20 port 43224
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  7] 0.0000-0.0526 sec  0.048 MBytes  7.60 Mbits/sec  519.505 ms 1701/1735 (98%)
+[  7] 0.0000-0.0526 sec  22 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[  8] local 10.0.0.32 port 5042 connected with 10.0.0.20 port 43224
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  8] 0.0000-0.0496 sec  0.046 MBytes  7.82 Mbits/sec  600.824 ms 1703/1736 (98%)
+[  8] 0.0000-0.0496 sec  21 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[  9] local 10.0.0.32 port 5042 connected with 10.0.0.20 port 43224
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  9] 0.0000-0.0599 sec  0.056 MBytes  7.85 Mbits/sec  486.579 ms 1697/1737 (98%)
+[  9] 0.0000-0.0599 sec  25 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[ 10] local 10.0.0.32 port 5042 connected with 10.0.0.20 port 43224
+recvmsg failed: Connection refused
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 10] 0.0000-0.0406 sec  0.035 MBytes  7.24 Mbits/sec  403.320 ms 1484/1510 (98%)
+[ 10] 0.0000-0.0406 sec  16 datagrams received out-of-order
+write-ackfin failed: Connection refused
+[  4] WARNING: ack of last datagram failed.
+[ 11] local 10.0.0.32 port 5042 connected with 10.0.0.20 port 43224
+recvmsg failed: Connection refused
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 11] 0.0000-0.0036 sec  0.004 MBytes  9.88 Mbits/sec  123.583 ms 1172/1176 (1e+02%)
+[ 11] 0.0000-0.0036 sec  1 datagrams received out-of-order
+write-ackfin failed: Connection refused
+[  3] WARNING: ack of last datagram failed.
+[ 12] local 10.0.0.32 port 5042 connected with 10.0.0.20 port 43224
+recvmsg failed: Connection refused
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 12] 0.0000-0.0148 sec  0.017 MBytes  9.56 Mbits/sec  344.320 ms 1507/1520 (99%)
+[ 12] 0.0000-0.0148 sec  8 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[ 13] local 10.0.0.32 port 5042 connected with 10.0.0.20 port 43224
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 13] 0.0000-0.7455 sec  0.314 MBytes  3.53 Mbits/sec  105.775 ms 1456/1680 (87%)
+[ 13] 0.0000-0.7455 sec  101 datagrams received out-of-order
+[ 13] 0.0000-0.7455 sec  0.314 MBytes  3.53 Mbits/sec  105.775 ms 1456/1680 (87%)
+[ 13] 0.0000-0.7455 sec  101 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.

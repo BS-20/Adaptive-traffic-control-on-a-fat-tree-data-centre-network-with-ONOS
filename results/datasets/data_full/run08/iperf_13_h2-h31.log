@@ -1,0 +1,54 @@
+------------------------------------------------------------
+Server listening on UDP port 5014
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.31 port 5014 connected with 10.0.0.2 port 50964
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-1.0000 sec  0.097 MBytes  0.811 Mbits/sec   3.102 ms 356/425 (84%)
+[  1] 1.0000-1.4165 sec  0.001 MBytes  0.028 Mbits/sec  154.191 ms 1561/1562 (1e+02%)
+[  1] 0.0000-1.4165 sec  0.098 MBytes  0.581 Mbits/sec  154.191 ms 1917/1987 (96%)
+[  3] WARNING: ack of last datagram failed.
+[  2] local 10.0.0.31 port 5014 connected with 10.0.0.2 port 50964
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  2] 0.0000-0.0036 sec  0.003 MBytes  6.53 Mbits/sec  276.633 ms 2056/2058 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  3] local 10.0.0.31 port 5014 connected with 10.0.0.2 port 50964
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  3] 0.0000-1.0000 sec  0.001 MBytes  0.012 Mbits/sec   0.000 ms 1801/1803 (1e+02%)
+[  3] 0.0000-1.0000 sec  1 datagrams received out-of-order
+[  3] 1.0000-2.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 2.0000-3.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 3.0000-4.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 4.0000-5.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 5.0000-6.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 6.0000-7.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 7.0000-8.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 8.0000-9.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 9.0000-10.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 10.0000-11.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 11.0000-12.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 12.0000-13.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 13.0000-14.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 14.0000-15.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 15.0000-16.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 16.0000-17.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 17.0000-18.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 18.0000-19.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 19.0000-20.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 20.0000-21.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 21.0000-22.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 22.0000-23.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 23.0000-24.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 24.0000-25.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 25.0000-26.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 26.0000-27.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 27.0000-28.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 28.0000-29.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 29.0000-30.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 30.0000-31.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 31.0000-32.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 32.0000-33.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+[  3] 33.0000-34.0000 sec  0.000 MBytes  0.000 Mbits/sec   0.000 ms 0/0 (-nan%)
+Waiting for server threads to complete. Interrupt again to force quit.
+[  3] 0.0000-34.7745 sec  0.001 MBytes  0.000 Mbits/sec   0.000 ms 1801/1803 (1e+02%)
+[  3] 0.0000-34.7745 sec  1 datagrams received out-of-order

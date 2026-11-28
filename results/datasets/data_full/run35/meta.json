@@ -1,0 +1,287 @@
+{
+  "run": 35,
+  "t0": 1795567153.837656,
+  "duration": 120,
+  "flows": [
+    {
+      "src": "h21",
+      "dst": "h31",
+      "rate": 0.4744,
+      "pkt": 32,
+      "role": "flood",
+      "offset": 48.7,
+      "length": 37.3,
+      "port": 5001,
+      "log": "iperf_0_h21-h31.log"
+    },
+    {
+      "src": "h15",
+      "dst": "h31",
+      "rate": 0.206,
+      "pkt": 32,
+      "role": "flood",
+      "offset": 48.7,
+      "length": 37.3,
+      "port": 5002,
+      "log": "iperf_1_h15-h31.log"
+    },
+    {
+      "src": "h5",
+      "dst": "h31",
+      "rate": 0.4457,
+      "pkt": 32,
+      "role": "flood",
+      "offset": 48.7,
+      "length": 37.3,
+      "port": 5003,
+      "log": "iperf_2_h5-h31.log"
+    },
+    {
+      "src": "h9",
+      "dst": "h31",
+      "rate": 0.4694,
+      "pkt": 32,
+      "role": "flood",
+      "offset": 48.7,
+      "length": 37.3,
+      "port": 5004,
+      "log": "iperf_3_h9-h31.log"
+    },
+    {
+      "src": "h6",
+      "dst": "h30",
+      "rate": 4.3181,
+      "pkt": 160,
+      "role": "voip",
+      "offset": 33.0,
+      "port": 5005,
+      "log": "iperf_4_h6-h30.log"
+    },
+    {
+      "src": "h3",
+      "dst": "h31",
+      "rate": 1.89,
+      "role": "legit",
+      "offset": 12.7,
+      "pkt": 1470,
+      "port": 5006,
+      "log": "iperf_5_h3-h31.log"
+    },
+    {
+      "src": "h2",
+      "dst": "h25",
+      "rate": 0.93,
+      "role": "legit",
+      "offset": 26.6,
+      "pkt": 1470,
+      "port": 5007,
+      "log": "iperf_6_h2-h25.log"
+    },
+    {
+      "src": "h13",
+      "dst": "h31",
+      "rate": 1.42,
+      "role": "legit",
+      "offset": 16.3,
+      "pkt": 1470,
+      "port": 5008,
+      "log": "iperf_7_h13-h31.log"
+    },
+    {
+      "src": "h1",
+      "dst": "h25",
+      "rate": 7.11,
+      "role": "legit",
+      "offset": 27.4,
+      "pkt": 1470,
+      "port": 5009,
+      "log": "iperf_8_h1-h25.log"
+    },
+    {
+      "src": "h24",
+      "dst": "h27",
+      "rate": 1.1,
+      "role": "legit",
+      "offset": 0.9,
+      "pkt": 1470,
+      "port": 5010,
+      "log": "iperf_9_h24-h27.log"
+    },
+    {
+      "src": "h12",
+      "dst": "h29",
+      "rate": 4.2691,
+      "pkt": 160,
+      "role": "voip",
+      "offset": 29.6,
+      "port": 5011,
+      "log": "iperf_10_h12-h29.log"
+    },
+    {
+      "src": "h4",
+      "dst": "h32",
+      "rate": 7.01,
+      "role": "legit",
+      "offset": 19.3,
+      "pkt": 1470,
+      "port": 5012,
+      "log": "iperf_11_h4-h32.log"
+    },
+    {
+      "src": "h22",
+      "dst": "h31",
+      "rate": 20.3,
+      "role": "bulk",
+      "offset": 20.7,
+      "pkt": 1470,
+      "port": 5013,
+      "log": "iperf_12_h22-h31.log"
+    },
+    {
+      "src": "h17",
+      "dst": "h25",
+      "rate": 3.0,
+      "role": "legit",
+      "offset": 13.8,
+      "pkt": 1470,
+      "port": 5014,
+      "log": "iperf_13_h17-h25.log"
+    },
+    {
+      "src": "h16",
+      "dst": "h25",
+      "rate": 6.2,
+      "role": "burst",
+      "offset": 12.5,
+      "length": 3.6,
+      "pkt": 1470,
+      "port": 5015,
+      "log": "iperf_14_h16-h25.log"
+    },
+    {
+      "src": "h16",
+      "dst": "h25",
+      "rate": 6.2,
+      "role": "burst",
+      "offset": 25.5,
+      "length": 3.6,
+      "pkt": 1470,
+      "port": 5016,
+      "log": "iperf_15_h16-h25.log"
+    },
+    {
+      "src": "h16",
+      "dst": "h25",
+      "rate": 6.2,
+      "role": "burst",
+      "offset": 38.6,
+      "length": 3.6,
+      "pkt": 1470,
+      "port": 5017,
+      "log": "iperf_16_h16-h25.log"
+    },
+    {
+      "src": "h16",
+      "dst": "h25",
+      "rate": 6.2,
+      "role": "burst",
+      "offset": 51.6,
+      "length": 3.6,
+      "pkt": 1470,
+      "port": 5018,
+      "log": "iperf_17_h16-h25.log"
+    },
+    {
+      "src": "h16",
+      "dst": "h25",
+      "rate": 6.2,
+      "role": "burst",
+      "offset": 64.7,
+      "length": 3.6,
+      "pkt": 1470,
+      "port": 5019,
+      "log": "iperf_18_h16-h25.log"
+    },
+    {
+      "src": "h16",
+      "dst": "h25",
+      "rate": 6.2,
+      "role": "burst",
+      "offset": 77.7,
+      "length": 3.6,
+      "pkt": 1470,
+      "port": 5020,
+      "log": "iperf_19_h16-h25.log"
+    },
+    {
+      "src": "h16",
+      "dst": "h25",
+      "rate": 6.2,
+      "role": "burst",
+      "offset": 90.7,
+      "length": 3.6,
+      "pkt": 1470,
+      "port": 5021,
+      "log": "iperf_20_h16-h25.log"
+    },
+    {
+      "src": "h16",
+      "dst": "h25",
+      "rate": 6.2,
+      "role": "burst",
+      "offset": 103.8,
+      "length": 3.6,
+      "pkt": 1470,
+      "port": 5022,
+      "log": "iperf_21_h16-h25.log"
+    },
+    {
+      "src": "h20",
+      "dst": "h26",
+      "rate": 1.2192,
+      "pkt": 80,
+      "role": "voip",
+      "offset": 25.6,
+      "port": 5023,
+      "log": "iperf_22_h20-h26.log"
+    },
+    {
+      "src": "h7",
+      "dst": "h25",
+      "rate": 7.28,
+      "role": "legit",
+      "offset": 21.7,
+      "pkt": 1470,
+      "port": 5024,
+      "log": "iperf_23_h7-h25.log"
+    },
+    {
+      "src": "h19",
+      "dst": "h25",
+      "rate": 4.75,
+      "role": "legit",
+      "offset": 13.1,
+      "pkt": 1470,
+      "port": 5025,
+      "log": "iperf_24_h19-h25.log"
+    }
+  ],
+  "attack": {
+    "h21": [
+      48.7,
+      86.0
+    ],
+    "h15": [
+      48.7,
+      86.0
+    ],
+    "h5": [
+      48.7,
+      86.0
+    ],
+    "h9": [
+      48.7,
+      86.0
+    ]
+  }
+}

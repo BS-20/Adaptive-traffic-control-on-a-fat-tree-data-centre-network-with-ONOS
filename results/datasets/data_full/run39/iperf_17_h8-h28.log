@@ -1,0 +1,44 @@
+------------------------------------------------------------
+Server listening on UDP port 5018
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.28 port 5018 connected with 10.0.0.8 port 41987
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-1.0000 sec  0.364 MBytes  3.06 Mbits/sec   0.684 ms 151/411 (37%)
+[  1] 1.0000-2.0000 sec  0.025 MBytes  0.212 Mbits/sec  10.411 ms 629/647 (97%)
+[  1] 0.0000-2.2076 sec  0.456 MBytes  1.73 Mbits/sec  114.565 ms 2553/2878 (89%)
+[  3] WARNING: ack of last datagram failed.
+[  2] local 10.0.0.28 port 5018 connected with 10.0.0.8 port 41987
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  2] 0.0000-0.0237 sec  0.006 MBytes  1.99 Mbits/sec  218.997 ms 2884/2888 (1e+02%)
+[  2] 0.0000-0.0237 sec  1 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[  3] local 10.0.0.28 port 5018 connected with 10.0.0.8 port 41987
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  3] 0.0000-1.0000 sec  0.070 MBytes  0.588 Mbits/sec  156.170 ms 2672/2722 (98%)
+[  3] 0.0000-1.0000 sec  10 datagrams received out-of-order
+[  3] 0.0000-1.2170 sec  0.095 MBytes  0.657 Mbits/sec  327.232 ms 2729/2797 (98%)
+[  3] 0.0000-1.2170 sec  15 datagrams received out-of-order
+[  3] WARNING: ack of last datagram failed.
+[  4] local 10.0.0.28 port 5018 connected with 10.0.0.8 port 41987
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  4] 0.0000-0.0195 sec  0.003 MBytes  1.20 Mbits/sec  231.822 ms 2836/2838 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  5] local 10.0.0.28 port 5018 connected with 10.0.0.8 port 41987
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  5] 0.0000-0.0256 sec  0.003 MBytes  0.919 Mbits/sec  230.916 ms 2867/2869 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  6] local 10.0.0.28 port 5018 connected with 10.0.0.8 port 41987
+recvmsg failed: Connection refused
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  6] 0.0000-0.3449 sec  0.027 MBytes  0.648 Mbits/sec  215.696 ms 2761/2781 (99%)
+[  6] 0.0000-0.3449 sec  2 datagrams received out-of-order
+[  6] 0.0000-0.3449 sec  0.027 MBytes  0.648 Mbits/sec  215.696 ms 2761/2781 (99%)
+[  6] 0.0000-0.3449 sec  2 datagrams received out-of-order
+[  4] WARNING: ack of last datagram failed.
+[  7] local 10.0.0.28 port 5018 connected with 10.0.0.8 port 41987
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  7] 0.0000-0.9690 sec  0.015 MBytes  0.133 Mbits/sec  175.212 ms 2792/2803 (1e+02%)
+[  7] 0.0000-0.9690 sec  1 datagrams received out-of-order
+[  7] 0.0000-0.9690 sec  0.015 MBytes  0.133 Mbits/sec  175.212 ms 2792/2803 (1e+02%)
+[  7] 0.0000-0.9690 sec  1 datagrams received out-of-order

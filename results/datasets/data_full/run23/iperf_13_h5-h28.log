@@ -1,0 +1,77 @@
+------------------------------------------------------------
+Server listening on UDP port 5014
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.28 port 5014 connected with 10.0.0.5 port 60197
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-1.0000 sec  0.513 MBytes  4.30 Mbits/sec   1.673 ms 204/570 (36%)
+[  1] 1.0000-2.0000 sec  0.324 MBytes  2.72 Mbits/sec   3.190 ms 589/820 (72%)
+[  1] 2.0000-3.0000 sec  0.229 MBytes  1.92 Mbits/sec   1.799 ms 290/453 (64%)
+[  1] 3.0000-4.0000 sec  0.213 MBytes  1.79 Mbits/sec   2.313 ms 315/467 (67%)
+[  1] 4.0000-4.4024 sec  0.086 MBytes  1.78 Mbits/sec  51.873 ms 777/838 (93%)
+[  1] 0.0000-4.4024 sec  1.36 MBytes  2.60 Mbits/sec  51.873 ms 2175/3148 (69%)
+[  3] WARNING: ack of last datagram failed.
+[  2] local 10.0.0.28 port 5014 connected with 10.0.0.5 port 60197
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  2] 0.0000-0.0066 sec  0.006 MBytes  7.18 Mbits/sec  203.431 ms 3158/3162 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  3] local 10.0.0.28 port 5014 connected with 10.0.0.5 port 60197
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  3] 0.0000-0.0113 sec  0.007 MBytes  5.20 Mbits/sec  193.173 ms 3173/3178 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  4] local 10.0.0.28 port 5014 connected with 10.0.0.5 port 60197
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  4] 0.0000-0.0061 sec  0.004 MBytes  5.74 Mbits/sec  212.810 ms 3184/3187 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  5] local 10.0.0.28 port 5014 connected with 10.0.0.5 port 60197
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  5] 0.0000-0.0055 sec  0.003 MBytes  4.25 Mbits/sec  220.844 ms 3204/3206 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  6] local 10.0.0.28 port 5014 connected with 10.0.0.5 port 60197
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  6] 0.0000-0.0079 sec  0.006 MBytes  5.96 Mbits/sec  196.080 ms 3222/3226 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  7] local 10.0.0.28 port 5014 connected with 10.0.0.5 port 60197
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  7] 0.0000-0.0066 sec  0.004 MBytes  5.37 Mbits/sec  202.792 ms 3240/3243 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[  8] local 10.0.0.28 port 5014 connected with 10.0.0.5 port 60197
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  8] 0.0000-0.0014 sec  0.003 MBytes  16.6 Mbits/sec  211.756 ms 3257/3259 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[  9] local 10.0.0.28 port 5014 connected with 10.0.0.5 port 60197
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  9] 0.0000-0.0063 sec  0.006 MBytes  7.52 Mbits/sec  187.529 ms 3261/3265 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 10] local 10.0.0.28 port 5014 connected with 10.0.0.5 port 60197
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 10] 0.0000-0.0118 sec  0.003 MBytes  2.00 Mbits/sec  206.930 ms 3268/3270 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 11] local 10.0.0.28 port 5014 connected with 10.0.0.5 port 60197
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 11] 0.0000-0.0317 sec  0.017 MBytes  4.45 Mbits/sec  116.719 ms 3266/3278 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 12] local 10.0.0.28 port 5014 connected with 10.0.0.5 port 60197
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 12] 0.0000-0.0085 sec  0.007 MBytes  6.95 Mbits/sec  167.752 ms 3280/3285 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 13] local 10.0.0.28 port 5014 connected with 10.0.0.5 port 60197
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 13] 0.0000-0.0211 sec  0.011 MBytes  4.47 Mbits/sec  136.093 ms 3286/3294 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 14] local 10.0.0.28 port 5014 connected with 10.0.0.5 port 60197
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 14] 0.0000-0.0139 sec  0.010 MBytes  5.93 Mbits/sec  140.727 ms 3292/3299 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 15] local 10.0.0.28 port 5014 connected with 10.0.0.5 port 60197
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 15] 0.0000-0.0031 sec  0.003 MBytes  7.57 Mbits/sec  190.076 ms 3300/3302 (1e+02%)
+[  3] WARNING: ack of last datagram failed.
+[ 16] local 10.0.0.28 port 5014 connected with 10.0.0.5 port 60197
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 16] 0.0000-0.0084 sec  0.006 MBytes  5.63 Mbits/sec  165.358 ms 3301/3305 (1e+02%)
+[  4] WARNING: ack of last datagram failed.
+[ 17] local 10.0.0.28 port 5014 connected with 10.0.0.5 port 60197
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[ 17] 0.0000-0.0743 sec  0.031 MBytes  3.48 Mbits/sec  51.121 ms 3084/3106 (99%)
+[  3] WARNING: ack of last datagram failed.

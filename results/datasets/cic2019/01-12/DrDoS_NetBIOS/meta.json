@@ -1,0 +1,21 @@
+{
+  "source": "/media/azyan/New Volume/University/SEM 5/DCN/Project/datasets_raw/CICDDoS2019/01-12/DrDoS_NetBIOS.csv",
+  "dataset": "CICDDoS2019",
+  "t0": 1543646828.0,
+  "duration": 785.0,
+  "flow_rows": {
+    "DrDoS_NetBIOS": 4093279,
+    "BENIGN": 1707
+  },
+  "bad_rows": 0,
+  "attack": {
+    "172.16.0.5": [
+      6,
+      784
+    ],
+    "192.168.50.1": [
+      6,
+      784
+    ]
+  }
+}
