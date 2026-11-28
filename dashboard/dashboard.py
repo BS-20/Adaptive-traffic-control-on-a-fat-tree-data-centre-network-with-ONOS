@@ -414,7 +414,7 @@ def seen_state(step, state, f):
 
 def running_k(root):
     """k of the network that is up now, or None."""
-    if not steps.container_running("dcn-demo"):
+    if not steps.network_up():
         return None
     _, demo_dir = live_dirs(root)
     demo = read_json(os.path.join(demo_dir, "demo.json")) if demo_dir else None

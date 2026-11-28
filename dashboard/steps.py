@@ -124,9 +124,20 @@ def container_running(name):
     return out == "true"
 
 
+def network_up():
+    """A network from this project is up: container dcn-demo (Docker mode), or demo.py running on this
+    machine (native mode, no Docker image: run.sh starts it with sudo)."""
+    if container_running("dcn-demo"):
+        return True
+    try:
+        return subprocess.run(["pgrep", "-f", r"^\S*python3 -u dashboard/demo\.py --out"], capture_output=True, timeout=5).returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
 def facts():
     """What is up right now. Cheap enough to poll every couple of seconds."""
-    return {"onos": onos_up(), "network": container_running("dcn-demo"), "studio": container_running("mininet-studio")}
+    return {"onos": onos_up(), "network": network_up(), "studio": container_running("mininet-studio")}
 
 
 def refuse(step, f):
@@ -230,7 +241,7 @@ def shutdown(jobs, say=print):
             subprocess.run(argv, cwd=ROOT, timeout=t, stdin=subprocess.DEVNULL)
         except (OSError, subprocess.TimeoutExpired) as e:
             say(f"  {' '.join(argv)}: {e}")
-    if container_running("dcn-demo"):
+    if network_up():                                       # Docker or native: demo-stop handles both
         say("  stopping the network: ./run.sh demo-stop")
         sh(["./run.sh", "demo-stop"], 90)
     if container_running("mininet-studio"):
@@ -239,3 +250,5 @@ def shutdown(jobs, say=print):
     if container_running("onos"):
         say("  stopping ONOS: docker stop onos   (kept for next time: ./start.sh onos runs docker start onos)")
         sh(["docker", "stop", "-t", "5", "onos"], 30)   # onos-service ignores SIGTERM: it always ends in a kill
+    elif onos_up():                                        # ONOS from the tarball (no Docker): not ours to kill
+        say("  ONOS (no Docker) is still running. Stop it with: ../onos-2.7.0/apache-karaf-*/bin/stop")
