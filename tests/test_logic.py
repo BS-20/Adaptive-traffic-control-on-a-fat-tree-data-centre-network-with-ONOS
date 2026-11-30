@@ -213,7 +213,7 @@ class Config(unittest.TestCase):
         c, _ = config.resolve([])
         self.assertEqual((c["k"], c["hosts_per_edge"], c["fabric_bw"], c["host_bw"]), (4, 4, 10.0, 100.0))
         self.assertEqual((c["duration"], c["settle"], c["te_high"], c["police_limit"]), (40, 15, 0.8, 5.0))
-        self.assertIsNone(c["queue_pkts"])
+        self.assertEqual(c["queue_pkts"], 100)        # 30 Nov: shallow buffer, not Mininet's 1000
 
     def test_flags_override_and_types(self):
         c, _ = config.resolve(["--fabric-bw", "5", "--repeats", "3", "--queue-pkts", "50",
@@ -295,8 +295,10 @@ class TopologyParams(unittest.TestCase):
         self.assertEqual(servers, [f"h{i}" for i in range(46, 55)])
 
     def test_link_params_default_and_set(self):
-        self.assertEqual(fattree.link_params("fabric"), {"bw": 10.0, "delay": "2ms"})
-        self.assertEqual(fattree.link_params("host"), {"bw": 100.0, "delay": "1ms"})
+        self.assertEqual(fattree.link_params("fabric"), {"bw": 10.0, "delay": "2ms", "max_queue_size": 100})
+        self.assertEqual(fattree.link_params("host"), {"bw": 100.0, "delay": "1ms", "max_queue_size": 100})
+        old = dict(config.defaults(), queue_pkts=None)                # the 16 Nov to 28 Nov links
+        self.assertEqual(fattree.link_params("fabric", old), {"bw": 10.0, "delay": "2ms"})
         c = dict(config.defaults(), fabric_loss=1.0, queue_pkts=50, fabric_delay="5ms")
         self.assertEqual(fattree.link_params("fabric", c),
                          {"bw": 10.0, "delay": "5ms", "loss": 1.0, "max_queue_size": 50})

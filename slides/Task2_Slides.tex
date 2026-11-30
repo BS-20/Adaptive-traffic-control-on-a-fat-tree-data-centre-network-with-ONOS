@@ -9,12 +9,54 @@
 
 \graphicspath{{fig_task2/}}
 
-\definecolor{accent}{HTML}{5B2C83}
-\definecolor{accent2}{HTML}{C0392B}
-\setbeamercolor{progress bar}{fg=accent}
-\setbeamercolor{frametitle}{bg=accent}
+% Theme follows the viva dashboard (dashboard/app.css): Material 3 light tokens, IBM Plex Sans,
+% dark ONOS-style masthead as the frame title bar, light grey work area, white cards.
+\usepackage{fontspec}
+\setsansfont{IBMPlexSans}[Path=../dashboard/fonts/, Extension=.ttf, Scale=0.93,
+  UprightFont=*-Regular, BoldFont=*-SemiBold]
+\newfontfamily\condfont{IBMPlexSansCondensed}[Path=../dashboard/fonts/, Extension=.ttf, Scale=0.93,
+  UprightFont=*-Medium, BoldFont=*-SemiBold]
+\definecolor{accent}{HTML}{2B5CAD}      % primary
+\definecolor{accent2}{HTML}{BA1A1A}     % error
+\definecolor{okgreen}{HTML}{1D6B3B}     % success
+\definecolor{mast}{HTML}{2C2F33}        % inverse surface (masthead)
+\definecolor{onmast}{HTML}{EFF1F4}
+\definecolor{surface}{HTML}{F5F6F8}
+\definecolor{onsurface}{HTML}{1A1C1F}
+\definecolor{onvariant}{HTML}{464A52}
+\definecolor{outlinev}{HTML}{C8CBD2}
+\setbeamercolor{normal text}{fg=onsurface, bg=surface}
+\setbeamercolor{background canvas}{bg=surface}
+\setbeamercolor{frametitle}{fg=onmast, bg=mast}
+\setbeamercolor{progress bar}{fg=accent, bg=outlinev}
 \setbeamercolor{title separator}{fg=accent}
+\setbeamercolor{title}{fg=onsurface}
+\setbeamercolor{subtitle}{fg=onvariant}
+\setbeamercolor{author}{fg=onvariant}
+\setbeamercolor{institute}{fg=onvariant}
+\setbeamercolor{date}{fg=onvariant}
+\setbeamercolor{page number in head/foot}{fg=onvariant}
 \setbeamercolor{alerted text}{fg=accent2}
+\setbeamercolor{example text}{fg=okgreen}
+\setbeamercolor{itemize item}{fg=accent}
+\setbeamercolor{itemize subitem}{fg=onvariant}
+\setbeamercolor{enumerate item}{fg=accent}
+\setbeamercolor{block title}{fg=onsurface, bg=white}
+\setbeamercolor{block body}{fg=onsurface, bg=white}
+\setbeamercolor{block title example}{fg=okgreen, bg=white}
+\setbeamercolor{block title alerted}{fg=accent2, bg=white}
+\setbeamerfont{frametitle}{family=\condfont, series=\bfseries, size=\large}
+\setbeamerfont{title}{family=\condfont, series=\bfseries, size=\huge}
+\setbeamerfont{block title}{series=\bfseries}
+% Dashboard brand mark (red square with a white T) left of every frame title.
+\definecolor{brandred}{HTML}{C8102E}
+\newcommand{\brandmark}{\tikz[baseline=-0.6ex]{\fill[brandred] (0,-.15) rectangle (.32,.17);
+  \fill[white] (.07,.07) rectangle (.25,.10); \fill[white] (.145,-.08) rectangle (.175,.10);}}
+\setbeamertemplate{frametitle}{\nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth, leftskip=.3cm, rightskip=.3cm plus1fil, sep=.32cm]{frametitle}
+    \usebeamerfont{frametitle}\brandmark\hspace{.55em}\strut\insertframetitle\strut
+  \end{beamercolorbox}%
+  \usebeamertemplate*{progress bar in frametitle}}
 
 % Result tables come from task2/report_tables.py. Any table not generated yet shows a placeholder.
 \InputIfFileExists{task2_tables.tex}{}{}
@@ -35,9 +77,17 @@
 \providecommand{\tabImportance}{\need{Feature importance}}
 \providecommand{\tabTCtwelve}{\need{TC12}}
 \providecommand{\tabTCOneThree}{\need{TC13}}
+\providecommand{\tabTCOneT}{\need{TC1T}}
+\providecommand{\tabTCTwoT}{\need{TC2T}}
+\providecommand{\tabTCFourT}{\need{TC4T}}
+\providecommand{\tabTCSevenT}{\need{TC7T}}
+\providecommand{\tabTCEightT}{\need{TC8T}}
+\providecommand{\tabTCOneFour}{\need{TC14}}
+% A number still to be filled in from the final runs shows in red. build_task2.sh refuses to finish while any is left.
+\newcommand{\TBD}[1]{\textcolor{red}{#1??}}
 \providecommand{\cicZeroThreeOneOne}{not run yet}
 \providecommand{\cicZeroOneOneTwo}{not run yet}
-\newcommand{\fig}[2]{\IfFileExists{fig_task2/#1}{\includegraphics[#2]{#1}}{\need{Figure \texttt{#1}}}}
+\newcommand{\fig}[2]{\IfFileExists{fig_task2/#1}{\includegraphics[#2]{#1}}{\need{Figure \texttt{\detokenize{#1}}}}}
 
 \title{Adaptive Traffic Control on ONOS}
 \subtitle{DCN Course Project, Task 2: SDN Solution Implementation and Evaluation}
@@ -77,10 +127,42 @@ reroutes elephant flows, meters greedy hosts to a fair share, and blocks floods 
 \end{frame}
 
 % ------------------------------------------------------------------
+\begin{frame}{Research (1): congestion and bandwidth}
+\footnotesize
+\begin{tabular}{@{}P{2.6cm}P{5.6cm}P{5.0cm}@{}}
+\toprule
+Paper & What it showed & What we took \\
+\midrule
+Hedera [2], NSDI 2010 & ECMP hashing collides big flows. A central scheduler that moves only elephants reaches 96\,\% of optimal bisection bandwidth & Elephant cut-off 10\,\% of a link, least-loaded path, poll every 2 s (Hedera: 5 s) \\
+DevoFlow [6], Mahout [7] & Watching every flow costs the controller too much. Only elephants need control & Only elephants are moved \\
+Benson et al.\ [18] & Measured data-centre traffic: a few large flows, many small ones & The traffic mix of our tests \\
+Deo et al.\ [3] & OpenFlow meters with drop bands cut packet loss per flow & Meters are our policer \\
+Chiu, Jain [A4]; Bertsekas, Gallager [A5] & AIMD converges to a fair share. Max-min fairness gives every host an equal share of a bottleneck & Meter rate: max-min share, then AIMD \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+% ------------------------------------------------------------------
+\begin{frame}{Research (2): DDoS and link failure}
+\footnotesize
+\begin{tabular}{@{}P{2.6cm}P{5.6cm}P{5.0cm}@{}}
+\toprule
+Paper & What it showed & What we took \\
+\midrule
+Braga [4], Mousavi [11] & Flow statistics (SOM) and destination entropy detect floods in SDN & 9 features from ONOS counters. Entropy as a baseline \\
+Alamri, Thayananthan [A1] & Threshold and TVC first, then XGBoost. Bandwidth control before blocking & Our two-stage pipeline, TVC = 3 \\
+Gayantha et al.\ [A2] & Machine learning on synthetic SDN traffic & Same data limit, stated \\
+Zhijun et al.\ [10] & Low-rate floods stay under fixed thresholds & TC11 and TC14 \\
+Sharma et al.\ [13] & Controller restoration misses the 50 ms carrier target. Switch-local protection meets it & Fast link check; we measure our restoration time \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+% ------------------------------------------------------------------
 \begin{frame}{SDN architecture}
 \centering
-\begin{tikzpicture}[box/.style={draw=accent, very thick, rounded corners, align=center, minimum height=1.2cm, minimum width=2.1cm, font=\small},
-                    arr/.style={-{Latex[length=2.5mm]}, thick}, lab/.style={font=\scriptsize, fill=white, inner sep=1pt}]
+\begin{tikzpicture}[box/.style={draw=accent, fill=white, very thick, rounded corners, align=center, minimum height=1.2cm, minimum width=2.1cm, font=\small},
+                    arr/.style={-{Latex[length=2.5mm]}, thick}, lab/.style={font=\scriptsize, fill=surface, inner sep=1pt}]
   \node[box] (mn) {\textbf{Mininet}\\k=4 fat-tree};
   \node[box, right=1.0cm of mn] (ovs) {\textbf{Open vSwitch}\\20 switches};
   \node[box, right=2.0cm of ovs] (onos) {\textbf{ONOS 2.7}\\controller};
@@ -100,22 +182,27 @@ reroutes elephant flows, meters greedy hosts to a fair share, and blocks floods 
 \end{frame}
 
 % ------------------------------------------------------------------
-\begin{frame}{Topology: k=4 fat-tree}
+\begin{frame}{Topology: k=4 fat-tree, as data centres are built}
 \begin{columns}[T]
-\column{0.55\textwidth}
-\begin{itemize}
-  \item 4 core, 8 aggregation, 8 edge switches, 32 hosts
-  \item Host links 100 Mbit/s, fabric links 10 Mbit/s
-  \item Edge oversubscription 20:1, so the fabric really congests
-  \item Equal-cost paths between pods: 4 per host pair
-  \item Built by \texttt{fattree.py} for any even $k$. TC12 uses $k=6$: 45 switches, 54 hosts
+\column{0.62\textwidth}
+\footnotesize
+\begin{itemize}\setlength\itemsep{1pt}
+  \item \textbf{Fat-tree} (Al-Fares et al.\ [1]): a Clos network of identical commodity switches.
+  Google's Jupiter [19] and Facebook's fabric [20] are Clos networks too
+  \item Same fabric as Hedera's testbed [2]: twenty 4-port switches. 4 core, 8 aggregation, 8 edge;
+  4 equal-cost paths between pods
+  \item 4 hosts per edge switch, 32 hosts: 2:1 in ports. Commercial designs run 2.5:1 to 8:1 [1]
+  \item Scaled so one laptop can congest it: hosts 100 Mbit/s, fabric 10 Mbit/s (20:1 in speed)
+  \item \textbf{Shallow buffers}, 100 packets a port (120 ms at 10 Mbit/s). Mininet's default 1000 is 1.2 s a hop:
+  TCP filled it, ONOS rejected its own LLDP probes as stale and deleted busy links
 \end{itemize}
-\column{0.42\textwidth}
+\column{0.35\textwidth}
 \metroset{block=fill}
 \begin{exampleblock}{Stack}
-Mininet 2.3.0\\
+\footnotesize
+Mininet 2.3.0 [16]\\
 Open vSwitch 3.3.9, OpenFlow 1.3\\
-ONOS 2.7.0 in Docker\\
+ONOS 2.7.0 [17] in Docker\\
 Python 3, xgboost, scikit-learn\\
 Ubuntu 24.04
 \end{exampleblock}
@@ -126,7 +213,7 @@ Ubuntu 24.04
 \begin{frame}{The control loop: observe, decide, act}
 Every 2 s (\texttt{app.py}):
 \begin{enumerate}
-  \item \textbf{Observe}: port and flow counters from ONOS. Rates over a 6 s window.
+  \item \textbf{Observe}: port and flow counters from ONOS. Rates over a 6 s window. Links alone are re-read every 0.2 s between rounds
   \item \textbf{Detect}: an adaptive threshold per host,
   $\mathit{thr} = \max\bigl(\mathit{floor},\ 1.2\,(\mu + 3\sigma)\bigr)$ over a 30 s EWMA baseline.
   A host acts only after 3 violations in a row (TVC = 3, 6 s).
@@ -144,8 +231,9 @@ Every 2 s (\texttt{app.py}):
   \item A link above 80\,\% is congested. Only elephant flows ($>10\,\%$ of link capacity) move, as in Hedera [2]
   \item New path: widest path. Among equal-length paths, pick the one whose busiest link is least busy
   \item At most 2 moves per round. A moved flow goes back when its old path stays under 50\,\%
-  \item \textbf{Link failure (TC8)}: a port goes down, the app finds stranded pairs and repaths them.
-  A link that vanishes from ONOS while its port is up is congestion (lost LLDP), not a failure
+  \item The unit moved is a host pair (source and destination MAC), because ONOS forwarding rules match on MACs
+  \item \textbf{Link failure (TC8)}: the 0.2 s link check sees the link vanish. If the port at either end is down,
+  the app repaths every pair stranded on it. A link that vanishes while both ports are up is lost LLDP, not a failure
 \end{itemize}
 \end{frame}
 
@@ -187,11 +275,15 @@ Trained on 40 labelled Mininet runs (\texttt{collect.py}), because ONOS gives co
 
 % ------------------------------------------------------------------
 \begin{frame}{DDoS mitigation: graded response}
-\begin{itemize}
+\footnotesize\begin{itemize}\setlength\itemsep{1pt}
   \item $P(\text{attack}) \ge 0.5$: \textbf{quarantine}. Meter the host's ingress port to 1 Mbit/s
-  \item $P(\text{attack}) \ge 0.9$: \textbf{block}. Drop rule at the ingress port, so the flood never enters the fabric
-  \item Release when the host stays under half its threshold for the hold time
-  \item Mitigated again within 60 s: the hold doubles
+  \item $P(\text{attack}) \ge 0.9$: \textbf{block}. IPv4 and IPv6 drop rules at the ingress port, so the flood never
+  enters the fabric. A port cannot be spoofed, so random source addresses do not help the attacker
+  \item Release when the host stays under half its threshold for the hold time.
+  Mitigated again within 60 s: the hold doubles
+  \item \textbf{Responder check}: a host that gets more from its own peers than it sends them is answering,
+  not attacking: the ACKs of a TCP download. It is not scored. Added after the TCP tests: the model
+  had blocked a bulk-TCP receiver at $P = 0.90$, because it never saw one in training
   \item The dashboard has Unblock and Trust buttons for the operator
 \end{itemize}
 \medskip
@@ -202,16 +294,17 @@ Trained on 40 labelled Mininet runs (\texttt{collect.py}), because ONOS gives co
 \begin{frame}{Experimental setup}
 \begin{columns}[T]
 \column{0.5\textwidth}
-\small
-\begin{itemize}
-  \item Each test runs the same traffic twice: app off (ONOS reactive forwarding only), then app on
+\scriptsize
+\begin{itemize}\setlength\itemsep{1pt}
+  \item Each test runs the same traffic twice: app off (ONOS reactive forwarding, app only observes), then app on
   \item 40 s of iperf traffic per phase, first 15 s excluded as settling
-  \item 3 repeats, fresh Mininet each time, mean $\pm$ sample std
-  \item One command: \texttt{./run.sh experiment --scenario ... --repeats 3}
-  \item Tables come straight from the raw logs (\texttt{report\_tables.py})
+  \item UDP tests: 3 repeats, fresh Mininet each time, mean $\pm$ sample std. TCP tests and TC14: 1 run (30 Nov)
+  \item \textbf{UDP} tests: fixed-rate flows, so the network's effect is easy to see. Tables: \numUDPruns
+  \item \textbf{TCP} tests (\texttt{--transport tcp}): real TCP that backs off on loss. Bulk transfers,
+  a host with 8 parallel connections, paced clients, a spoofed SYN flood (hping3)
 \end{itemize}
 \column{0.47\textwidth}
-\scriptsize
+\tiny
 \begin{tabular}{ll}
 \toprule
 Test & Traffic \\
@@ -226,6 +319,9 @@ TC9 & heavy and bursty users \\
 TC10 & detectors, offline \\
 TC11 & hard floods, VoIP host \\
 TC12 & k=6 scale \\
+TC13 & hping3 flood (Alamri's test) \\
+TC14 & uncertain senders, pulsing flood \\
+TC1T--8T & TC1, 2, 4, 7, 8 in real TCP \\
 \bottomrule
 \end{tabular}
 \end{columns}
@@ -241,8 +337,8 @@ TC12 & k=6 scale \\
 \textbf{TC2} one greedy host\\[2pt]
 \scriptsize\fitw{\tabTCTwo}
 \end{columns}
-\bigskip
-\centering\fig{te_timeline.png}{height=3.1cm}
+\medskip
+\centering\fig{te_timeline.png}{height=2.5cm}
 \end{frame}
 
 % ------------------------------------------------------------------
@@ -256,7 +352,7 @@ TC12 & k=6 scale \\
 \scriptsize\fitw{\tabTCFour}
 \end{columns}
 \bigskip
-\centering\fig{ddos_timeline.png}{height=3.1cm}
+\centering\fig{ddos_timeline.png}{height=2.8cm}
 \end{frame}
 
 % ------------------------------------------------------------------
@@ -288,7 +384,7 @@ TC12 & k=6 scale \\
 \textbf{TC8} link e1--a2 fails at 20 s\\[2pt]
 \scriptsize\fitw{\tabTCEight}
 \column{0.49\textwidth}
-\textbf{TC9} old vs new algorithms\\[2pt]
+\textbf{TC9} old vs new algorithms (25 Nov runs)\\[2pt]
 \scriptsize\tabOldTCNine
 \end{columns}
 \bigskip
@@ -317,7 +413,7 @@ day 03-11: \cicZeroThreeOneOne. \ day 01-12: \cicZeroOneOneTwo.
 \textbf{App off vs app on}\\[2pt]
 \scriptsize\fitw{\tabTCOneOne}
 \column{0.49\textwidth}
-\textbf{Old vs new algorithms}\\[2pt]
+\textbf{Old vs new algorithms} (25 Nov runs)\\[2pt]
 \scriptsize\tabOldTCOneOne
 \end{columns}
 \medskip
@@ -339,24 +435,102 @@ Loop time is one round of polling ONOS, deciding and acting.
 \column{0.52\textwidth}
 \small h4 floods victim h9 with \texttt{hping3 -{}-udp} at 10 Mbit/s. Alamri et al.\ [A1] used 500 Mbit/s: $500/50$ fits our 10 Mbit/s links.
 h1 and h2 are normal users of h9.\\[4pt]
-A different flood tool, the same detector, blocked in 6.2 s. One run so far.
+A different flood tool, the same detector, blocked in \numDetectThirteen{} s (\numRunsThirteen{} run(s)).
 \end{columns}
 \medskip
-\centering\fig{hping_timeline.png}{width=\linewidth,height=3.3cm,keepaspectratio}
+\centering\fig{hping_timeline.png}{width=\linewidth,height=2.6cm,keepaspectratio}
+\end{frame}
+
+% ------------------------------------------------------------------
+\begin{frame}{Real TCP: congestion (TC1T) and a greedy host (TC2T)}
+\begin{columns}[T]
+\column{0.49\textwidth}
+\textbf{TC1T} 6 bulk TCP transfers into pod 4\\[2pt]
+\scriptsize\fitw{\tabTCOneT}\\[4pt]
+\small At most 40 Mbit/s can enter pod 4 (4 core links). The app reaches \numTEtcpOn\,\%, ONOS alone \numTEtcpOff\,\%
+\column{0.49\textwidth}
+\textbf{TC2T} 8 TCP connections vs 2 paced users\\[2pt]
+\scriptsize\fitw{\tabTCTwoT}\\[4pt]
+\small TCP shares a link per connection, so 8 connections take 8 shares. The meter gives the host one share.
+Its drops show up as retransmits
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------
+\begin{frame}{Real TCP: SYN flood (TC4T), everything (TC7T), link failure (TC8T)}
+\begin{columns}[T]
+\column{0.33\textwidth}
+\textbf{TC4T} spoofed SYN flood\\[2pt]
+\scriptsize\fitw{\tabTCFourT}
+\column{0.33\textwidth}
+\textbf{TC7T} all three at once\\[2pt]
+\scriptsize\fitw{\tabTCSevenT}
+\column{0.31\textwidth}
+\textbf{TC8T} link e1--a2 fails\\[2pt]
+\scriptsize\fitw{\tabTCEightT}
+\end{columns}
+\medskip
+\footnotesize
+\begin{itemize}\setlength\itemsep{1pt}
+  \item SYN flood: random spoofed sources, so blocking by IP would fail. The drop rule matches the ingress port
+  \item TC7T: fairness costs a little total throughput: the policer meters greedy TCP elephants to their share
+  \item TC8T: the app repaths in \numRepathT{} s. Flows it had spread onto the dead link restart TCP from one segment
+  and wait on the one uplink left, so their blackout is longer than with plain ONOS
+\end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------
+\begin{frame}{TC14: graded response, live}
+\begin{columns}[T]
+\column{0.42\textwidth}
+\scriptsize\fitw{\tabTCOneFour}
+\column{0.55\textwidth}
+\small
+\begin{itemize}\setlength\itemsep{2pt}
+  \item h11, h12 send 1000 B UDP packets at 4 Mbit/s each to h26: an upload burst or an application flood.
+  The model is unsure: $P = \numQuarP$. \textbf{Quarantine}: 1 Mbit/s meter, not a block
+  \item h19 floods h25 in two 12 s pulses. Blocked, released when quiet, blocked again with the
+  hold \textbf{doubled to 20 s}
+  \item Each victim keeps its 2 normal clients
+\end{itemize}
+\end{columns}
+\smallskip
+\centering\fig{pulse_timeline.png}{width=\linewidth,height=2.0cm,keepaspectratio}
+\end{frame}
+
+% ------------------------------------------------------------------
+\begin{frame}{Our results next to the papers'}
+\scriptsize
+\begin{tabular}{@{}P{2.9cm}P{4.5cm}P{5.7cm}@{}}
+\toprule
+Paper & Their result & Ours \\
+\midrule
+Hedera [2], k=4 fat-tree testbed, TCP elephants & 96\,\% of optimal bisection bandwidth (simulated 8192 hosts) & TC1T: \numTEtcpOn\,\% of the 40 Mbit/s that can enter pod 4. ONOS alone: \numTEtcpOff\,\% \\
+Alamri [A1], XGBoost & 99.9\,\% accuracy, 0.0002\,\% false positives & TC10: 99.94\,\% accuracy, 0.03\,\% false positives (offline). Live: 0 false positives in every app-on test \\
+Gayantha [A2], random forest & 95.3\,\% accuracy & TC10 random forest: 98.8\,\% accuracy \\
+Deo [3], OpenFlow meters & Less loss per flow than fixed QoS & TC2: worst flow \numWorstTwoOff{} to \numWorstTwoOn{} Mbit/s. TC2T: \numWorstTwoTOff{} to \numWorstTwoTOn \\
+Chiu, Jain [A4]; Jain index [21] & AIMD converges to a fair share & Jain index \numJainTwoOff{} to \numJainTwoOn{} (TC2), \numJainTwoTOff{} to \numJainTwoTOn{} (TC2T) \\
+Sharma [13], link failure & Controller restoration misses 50 ms; switch protection meets it & Restoration in \numRepathT{} s (TC8T). 50 ms would need switch-local fast-failover groups \\
+\bottomrule
+\end{tabular}
 \end{frame}
 
 % ------------------------------------------------------------------
 \begin{frame}{Limits}
-\small
-\begin{itemize}
-  \item \textbf{Link failure (TC8)}: the app repaths its flows 1.15 s after the port goes down. But its pinned high-priority rules
-  keep pointing at the dead link until then, so the worst flow is cut for 1.7 s, against 0.3 s with plain ONOS forwarding
+\footnotesize
+\begin{itemize}\setlength\itemsep{1pt}
+  \item \textbf{Link failure}: repath is now \numRepathT{} s after the port goes down (1.15 s on 25 Nov). That is controller
+  restoration: 50 ms needs fast-failover groups in the switch [13]. With TCP, flows the app spread onto the dead link
+  restart from one segment, so their blackout is longer than with ONOS alone
+  \item Baseline is ONOS reactive forwarding, not ECMP. Hedera also compares against ECMP [2]
+  \item The detector never saw TCP in training. The responder check fixed the one false block we found;
+  SYN floods were caught anyway (small packets, fan-in)
   \item Training data is synthetic Mininet traffic. Gayantha et al.\ [A2] have the same limit
   \item CICDDoS2019 runs at hundreds of Mbit/s, our links at 10 Mbit/s. We use it as an outside check, not for training.
   The model misses its NetBIOS and Portmap attacks
   \item XGBoost settings were tuned on all 40 runs before the leave-one-run-out test, so its offline scores are slightly optimistic
   \item Detection waits for a 6 s rate window and 3 rounds of TVC: 5 to 7 s in every live test
-  \item Mininet shares one laptop CPU: absolute rates are small, and TC1 varies a lot between repeats
+  \item Mininet shares one laptop CPU: absolute rates are small
 \end{itemize}
 \end{frame}
 
@@ -365,15 +539,15 @@ A different flood tool, the same detector, blocked in 6.2 s. One run so far.
 \footnotesize
 \begin{itemize}
   \item One ONOS app handles congestion, unfair bandwidth and floods, with a different action for each
-  \item TC4: flooders on the clients' own edge switch cost the clients 47\,\% of their packets. The app blocks them in 7.1 s and loss falls to 4\,\%
-  \item With all three problems at once (TC7), fairness rises from 0.60 to 0.95 and flood traffic at the victim falls from 2.8 to 0.1 Mbit/s
-  \item The new pipeline beats the 16 Nov version where it matters:
-  \begin{itemize}\footnotesize
-    \item TC9: a lone heavy user keeps 6.3 Mbit/s. The old fixed cap cut it to 4.9 and metered 2 hosts
-    \item TC11: all 5 hidden flooders stopped, 0 false positives. The old rule stopped none and blocked the VoIP host
-  \end{itemize}
+  \item Real TCP: bulk transfers reach \numTEtcpOn\,\% of what can enter the pod (Hedera: 96\,\% of optimal),
+  against \numTEtcpOff\,\% with ONOS alone (TC1T)
+  \item TC4: the app blocks the flood in \numDetectFour{} s and client loss falls from \numLossFourOff{} to \numLossFourOn\,\%.
+  A spoofed SYN flood is stopped the same way (TC4T)
+  \item All three problems at once: fairness \numJainSevenOff{} to \numJainSevenOn{} (UDP), \numJainSevenTOff{} to \numJainSevenTOn{} (TCP)
+  \item Graded response works live: unsure senders are quarantined, a repeat flooder's hold doubles (TC14)
+  \item The new pipeline beats the 16 Nov version: TC9 heavy user \numHeavyNew{} vs \numHeavyOld{} Mbit/s;
+  TC11 all 5 hidden flooders stopped, where the old rule stopped none and blocked the VoIP host
   \item Offline, XGBoost reaches F1 0.997 against 0.45 for the fixed rule (TC10)
-  \item 0 false positives in every live test, 3 repeats each
   \item The same code runs unchanged on a k=6 fat-tree (TC12)
 \end{itemize}
 \end{frame}
@@ -381,11 +555,11 @@ A different flood tool, the same detector, blocked in 6.2 s. One run so far.
 % ------------------------------------------------------------------
 \begin{frame}{Live demo}
 \begin{enumerate}
-  \item \texttt{docker start onos}, open the ONOS GUI at \texttt{127.0.0.1:8181/onos/ui}
-  \item \texttt{./run.sh dashboard --dir results/runs}, open \texttt{127.0.0.1:8000}
-  \item \texttt{./run.sh experiment --scenario ddos --tag demo}
-  \item Watch: flood starts, threshold crossed, TVC counts to 3, model scores the host, BLOCK
-  \item Show the drop rule on the edge switch in the ONOS flow view
+  \item \texttt{./start.sh} opens the dashboard at \texttt{127.0.0.1:8080}
+  \item Setup tab: start ONOS (GUI at \texttt{127.0.0.1:8181/onos/ui}), then start the k=4 fat-tree with our app
+  \item Network tab: start a flood from the control tray
+  \item Watch: threshold crossed, TVC counts to 3, the model scores the host, BLOCK
+  \item Show the drop rule on the edge switch in the ONOS flow view. Then break a link and watch the REPATH
 \end{enumerate}
 \medskip
 \small About 3 minutes. Observe, decide, act.
@@ -394,14 +568,23 @@ A different flood tool, the same detector, blocked in 6.2 s. One run so far.
 % ------------------------------------------------------------------
 \begin{frame}[allowframebreaks]{References}
 \scriptsize
+Numbers follow our 22-paper list (\texttt{docs/Research\_Papers.pdf}); A1 to A5 were added with the algorithm proposal.
 \begin{itemize}
+  \item[{[1]}] M. Al-Fares, A. Loukissas, A. Vahdat, ``A Scalable, Commodity Data Center Network Architecture,'' ACM SIGCOMM 2008.
   \item[{[2]}] M. Al-Fares et al., ``Hedera: Dynamic Flow Scheduling for Data Center Networks,'' USENIX NSDI 2010.
   \item[{[3]}] K. Deo, K. Chaudhary, M. Assaf, ``Adaptive quality of service for packet loss reduction using OpenFlow meters,'' PeerJ Computer Science 10:e1848, 2024.
   \item[{[4]}] R. Braga, E. Mota, A. Passito, ``Lightweight DDoS flooding attack detection using NOX/OpenFlow,'' IEEE LCN 2010.
   \item[{[6]}] A. R. Curtis et al., ``DevoFlow: Scaling Flow Management for High-Performance Networks,'' ACM SIGCOMM 2011.
   \item[{[7]}] A. R. Curtis, W. Kim, P. Yalagandula, ``Mahout: Low-overhead datacenter traffic management using end-host-based elephant detection,'' IEEE INFOCOM 2011.
+  \item[{[10]}] W. Zhijun, X. Wenjing, W. Liang, Y. Meng, ``Low-Rate DoS Attacks, Detection, Defense, and Challenges: A Survey,'' IEEE Access 8, 2020.
   \item[{[11]}] S. M. Mousavi, M. St-Hilaire, ``Early detection of DDoS attacks against SDN controllers,'' ICNC 2015.
   \item[{[13]}] S. Sharma et al., ``OpenFlow: Meeting carrier-grade recovery requirements,'' Computer Communications 36(6), 2013.
+  \item[{[16]}] B. Lantz, B. Heller, N. McKeown, ``A Network in a Laptop: Rapid Prototyping for Software-Defined Networks,'' ACM HotNets 2010.
+  \item[{[17]}] P. Berde et al., ``ONOS: Towards an Open, Distributed SDN OS,'' ACM HotSDN 2014.
+  \item[{[18]}] T. Benson, A. Akella, D. A. Maltz, ``Network Traffic Characteristics of Data Centers in the Wild,'' ACM IMC 2010.
+  \item[{[19]}] A. Singh et al., ``Jupiter Rising: A Decade of Clos Topologies and Centralized Control in Google's Datacenter Network,'' ACM SIGCOMM 2015.
+  \item[{[20]}] A. Andreyev, ``Introducing data center fabric, the next-generation Facebook data center network,'' Facebook Engineering, 2014.
+  \item[{[21]}] R. Jain, D. Chiu, W. Hawe, ``A Quantitative Measure of Fairness and Discrimination for Resource Allocation in Shared Computer Systems,'' DEC TR-301, 1984.
   \item[{[A1]}] H. A. Alamri, V. Thayananthan, ``Bandwidth Control Mechanism and Extreme Gradient Boosting Algorithm for Protecting Software-Defined Networks Against DDoS Attacks,'' IEEE Access 8, 2020.
   \item[{[A2]}] N. Gayantha, C. Rajapakse, J. Senanayake, ``Advanced DDoS Attack Detection and Mitigation in SDN Environments: An Integrated Machine Learning Approach,'' SCSE 2025.
   \item[{[A3]}] T. Chen, C. Guestrin, ``XGBoost: A Scalable Tree Boosting System,'' ACM KDD 2016.

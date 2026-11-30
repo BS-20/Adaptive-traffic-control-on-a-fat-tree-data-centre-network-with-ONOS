@@ -278,9 +278,9 @@ def replay(set_name, rep, scenario, sets=REPLAY_SETS):
 
 # Results --------------------------------------------------------------------------------
 LOWER = ("Loss", "Ping RTT", "Ping loss", "Flood reaching", "Detection", "False positives", "Outage",
-         "Loop round", "FPR", "Model FPR")
+         "Loop round", "FPR", "Model FPR", "TCP retransmits", "TCP RTT", "Busiest link")
 HIGHER = ("Goodput", "Jain", "Worst flow", "Flooders stopped", "Heavy user", "VoIP goodput",
-          "Precision", "Recall", "F1")
+          "Precision", "Recall", "F1", "Core links in use")
 NUM = re.compile(r"^\s*(-?[\d.]+)\s*(?:±\s*([\d.]+))?\s*%?\s*$")
 
 
@@ -343,7 +343,7 @@ def parse_results(path=os.path.join(ROOT, "results", "RESULTS.md")):
                 cur["text"].append(ln.strip())
     for s in sections:
         s.pop("_closed", None)
-        m = re.match(r"(TC\d+)\s+`([^`]+)`:?\s*(.*)", s["title"] or "")
+        m = re.match(r"(TC\d+T?)\s+`([^`]+)`:?\s*(.*)", s["title"] or "")
         s["tc"], s["scenario"], s["name"] = (m.group(1), m.group(2), m.group(3)) if m else (None, None, None)
         if not s["tc"]:
             m = re.match(r"(TC\d+)", s["group"] or "")

@@ -8,15 +8,22 @@ any other flow. Like iperf, the clock starts when the first flood packet arrives
   udp: Udp NoPorts, datagrams to a port nobody listens on. The flood port has no listener,
        and the legit iperf flows go to listening ports, so they are not counted.
   syn: Tcp InSegs. The scenario sends no other TCP to the victim.
+  spoofsyn: TcpExt IPReversePathFilter. A SYN from a random spoofed source has no route
+       back (Mininet hosts only know 10.0.0.0/24), so the kernel's reverse-path filter
+       (rp_filter 2, the default) drops it on arrival and counts it there. Legit TCP to
+       the same host is not counted, so this works while real TCP clients use the same
+       server (ddos with transport tcp). Checked 30 Nov: 1789 of 1930 SYNs counted, the
+       rest went out while hping3 was still resolving the victim's MAC.
 Rate = packets x bytes on the wire x 8, the unit hping_mbps is set in (106 B UDP, 54 B SYN).
 """
 import sys, time
 
-COUNTER = {"udp": ("Udp:", "NoPorts", 106), "syn": ("Tcp:", "InSegs", 54)}
+COUNTER = {"udp": ("Udp:", "NoPorts", 106), "syn": ("Tcp:", "InSegs", 54),
+           "spoofsyn": ("TcpExt:", "IPReversePathFilter", 54)}
 
 
 def read(prefix, field):
-    with open("/proc/net/snmp") as f:
+    with open("/proc/net/netstat" if prefix == "TcpExt:" else "/proc/net/snmp") as f:
         rows = [ln.split() for ln in f if ln.startswith(prefix)]
     return int(rows[1][rows[0].index(field)])
 

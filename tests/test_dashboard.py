@@ -159,6 +159,7 @@ class TestDriver(unittest.TestCase):
         self.assertNotIn("pid", st["probes"][0])
         self.assertEqual(st["cfg"]["n_hosts"], 32)
 
+    @unittest.skipUnless(os.path.isdir(FINAL), "recorded runs not present")
     def test_goodput_from_iperf_log(self):
         self.send({"id": "g", "action": "legit", "pairs": [["h17", "h25"]]})
         f = self.d.flows[0]
@@ -209,7 +210,8 @@ class TestResults(unittest.TestCase):
 
     def test_tc8_outage_is_a_weak_spot(self):
         w = [x for x in self.R["weak"] if "linkfail" in x["where"] and x["metric"].startswith("Outage")]
-        self.assertEqual(len(w), 1)
+        self.assertEqual(sorted(x["where"].split()[0] for x in w), ["TC8", "TC8T"])   # UDP and TCP both flagged
+        w = [x for x in w if x["where"].startswith("TC8 ")]
         self.assertIn("worse with the app", w[0]["kind"])
         self.assertEqual((w[0]["a"], w[0]["b"]), ("0.33 ± 0.58", "1.67 ± 1.53"))
 
@@ -344,7 +346,7 @@ class NewDashboardParts(unittest.TestCase):
     def test_catalogue(self):
         import testcases
         cases = {t["tc"]: t for t in testcases.catalogue()}
-        self.assertEqual(len(cases), 13)
+        self.assertEqual(len(cases), 14)
         self.assertIn("h25$ iperf -s -u -p 5001", cases["TC4"]["commands"][0])
         self.assertTrue(any("hping3 --udp" in l for l in cases["TC13"]["commands"]))
         self.assertTrue(cases["TC8"]["commands"][-1].startswith("# at 20 s"))

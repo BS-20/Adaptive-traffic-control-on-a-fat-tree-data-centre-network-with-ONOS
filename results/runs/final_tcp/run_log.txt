@@ -1,0 +1,23 @@
+k=4: 20 switches (4 core), 32 hosts, 32 fabric links
+oversubscription edge 20:1, agg 1:1, pod 20:1 (ports only 2:1)
+rep 1 pingall loss %: 0.0
+*** rep 1 te_before: 40 s of traffic
+*** te_before: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 te_after: 40 s of traffic
+*** te_after: own rules left after quiet period: 5, after app exit: 0
+*** rep 1 police_before: 40 s of traffic
+*** police_before: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 police_after: 40 s of traffic
+*** police_after: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 ddos_before: 40 s of traffic
+*** ddos_before: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 ddos_after: 40 s of traffic
+*** ddos_after: own rules left after quiet period: 4, after app exit: 0
+*** rep 1 linkfail_before: 40 s of traffic
+*** linkfail_before: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 linkfail_after: 40 s of traffic
+*** linkfail_after: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 ddos+te+police_before: 40 s of traffic
+*** ddos+te+police_before: own rules left after quiet period: 0, after app exit: 0
+*** rep 1 ddos+te+police_after: 40 s of traffic
+*** ddos+te+police_after: own rules left after quiet period: 0, after app exit: 0

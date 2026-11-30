@@ -79,7 +79,7 @@ Set any of them as a flag (`--fabric-bw 5`), or put a subset in a JSON file and 
 | `--host-bw` / `--fabric-bw` | 100 / 10 | Link bandwidth in Mbit/s. The fabric is the bottleneck on purpose |
 | `--host-delay` / `--fabric-delay` | 1ms / 2ms | One-way delay per link. The default RTT across the core is 2 x (2 x 1 + 4 x 2) = 20 ms |
 | `--host-loss` / `--fabric-loss` | 0 / 0 | Random loss in percent on every link of that kind |
-| `--queue-pkts` | none (1000) | Queue limit per link in packets. Short queue = low delay, more drops |
+| `--queue-pkts` | 100 | Queue limit per link in packets (120 ms at 10 Mbit/s, a shallow switch buffer). `null` = Mininet's 1000, the 16 to 28 Nov runs: TCP fills it, ONOS rejects its own LLDP probes as stale and deletes busy links |
 
 ### Run control
 
@@ -112,6 +112,11 @@ Flows are written `src:dst@rate`, rate in Mbit/s. A flow without `@rate` uses th
 | `--ddos-flood-start` | 10 | Seconds after the legit traffic starts that the flood begins |
 | `--te-ping` / `--police-ping` / `--ddos-ping` | h5:h28 / h8:h32 / h3:h25 | Probe ping for latency |
 
+| `--transport` | udp | `tcp` turns te, police, ddos and linkfail into real TCP: bulk transfers with no rate cap, a greedy host with parallel connections, app-paced clients, and a SYN flood with random spoofed sources |
+| `--tcp-streams` | 8 | Parallel TCP connections of the greedy host in police (TCP) |
+| `--syn-pps` | 12000 | SYN packets/s of each flooder (hping3 -S --rand-source) in ddos (TCP) |
+| `--pulse-*`, `--grey-*` | see `./run.sh config` | TC14 (`--scenario pulse --duration 75`): two uncertain senders and an on-off flooder |
+
 The `ddos` scenario is a benign load test. iperf sends UDP between emulated Mininet hosts on 10.0.0.0/24 inside this laptop. Nothing leaves the emulation.
 
 ### Controller app
@@ -124,6 +129,8 @@ The `ddos` scenario is a benign load test. iperf sends UDP between emulated Mini
 | `--hold` | 10 | Seconds a condition must stay clear before an action is undone |
 | `--police-limit` | 5 | Allowed Mbit/s per client host |
 | `--flood-pps` / `--flood-avg-bytes` | 2000 / 200 | Block a host above 2000 packets/s with an average packet of at most 200 B |
+| `--link-watch` | 0.2 | Seconds between quick link checks between rounds, so a failed link is repathed at once. 0 = once a round |
+| `--responder-ratio` | 1.0 | A flagged host that gets this many times what it sends from its own peers is a TCP receiver sending ACKs: not scored. 0 = off |
 
 ## 5. Three experiments to try
 
@@ -326,3 +333,30 @@ CICDDoS2019, all 31 GB from the Hugging Face mirror `baalajimaestro/CICDDoS2019`
 tools/fetch_cic2019.sh
 ./run.sh cic2019 --check results/datasets/cic2019/03-11 --model models/xgb.json
 ```
+
+
+## 11. What changed on 30 Nov, and the runs that came from it
+
+A live TCP test found three problems the UDP tests could not show, and the code was changed for each. Every live result was then run again from the same code (`tools/final_runs.sh`, about 2 h 45 min, resumable; the 25 Nov folders are in `_archive/runs_2026-11-25/`).
+
+| Change | Why | Where |
+|---|---|---|
+| Real TCP traffic, `--transport tcp` | All live tests were constant-rate UDP. Data-centre traffic is mostly TCP, and Hedera's results are TCP | `network/traffic.py` `to_tcp`, `analysis/measure.py` (TCP goodput, retransmits, RTT) |
+| Shallow buffers, `--queue-pkts 100` | Mininet's 1000-packet queue is 1.2 s per hop. TCP filled it, ONOS rejected LLDP probes older than 1 s ("LLDP Packet failed to validate!") and after 10 s deleted the link, and its forwarding then tore down rules across the fabric | `controller/config.py` |
+| Quick link check every 0.2 s | The app saw a dead link only at its next 2 s round; repath took 1.15 s. Now about 0.2 s | `controller/app.py` `watch_links` |
+| A link is down if the port at either end is down | The quick check raced ONOS: it saw the link gone while the near port still said up | `controller/app.py` `run_linkfail` |
+| Responder check before the model | The model blocked the receiver of a bulk TCP transfer (its ACKs, 1000 pkt/s of 66 B) at P = 0.90. It never saw a fast TCP receiver in training | `controller/app.py` `run_ddos_model` |
+| Block drops IPv4 and IPv6 | It dropped IPv4 only | `controller/app.py` `block` |
+| "App off" phase runs the app in observe mode | Logs link load (`util.csv`) in both phases, with the same ONOS polling | `network/experiment.py` |
+| Outage = longest blackout, measured to 0.1 s | Whole-second sums counted lost capacity as outage | `analysis/measure.py` `outage` |
+| TC14 `pulse` | Quarantine and the doubled hold had never fired live | `network/traffic.py`, config `pulse_*` |
+
+```bash
+setsid nohup tools/final_runs.sh > results/logs/final_runs.log 2>&1 &
+```
+
+| Folder | Tests |
+|---|---|
+| `results/runs/final_tcp/` | TC1T, TC2T, TC4T, TC7T, TC8T: te, police, ddos, ddos+te+police, linkfail in TCP |
+| `results/runs/tc14_pulse/` | TC14, 75 s phases |
+| `results/runs/final/`, `final_old/`, `tc13_hping/`, `k6/` | As in section 10, now with shallow buffers and the 30 Nov app; TC13 now 3 repeats |

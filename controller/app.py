@@ -9,10 +9,14 @@ Every `poll` seconds the loop reads ONOS (topology, port stats, flow stats), the
     police   a flagged host on a link >= te_high gets a meter at max(fair share, F/2), then AIMD:
              +0.5 Mbit/s a round, halve while the link stays busy, removed once above demand
     te       a vanished link: pinned and stranded flows are re-pinned around it (REPATH).
+             The topology is also re-read every link_watch s between rounds, so a dead
+             link is repathed within about 0.2 s, not at the next round.
              A link >= te_high has its heaviest flow moved to the least-loaded path
+    observe  none of the above: read ONOS and log link load only (the "app off" phase)
 Mitigations lift after `hold` s below release level; a repeat offender's hold doubles.
 police_mode fixed and detect_mode rule give the 16 Nov behaviour, for comparison.
-Events go to <out>/events.csv, live state to <out>/state.json, per-host features to
+Events go to <out>/events.csv, live state to <out>/state.json, link load per round to
+<out>/util.csv, per-host features to
 <out>/features.csv. Dashboard commands (unblock, trust) are read from <out>/commands.jsonl.
 
     ./run.sh app                         # all features, output in results/runs/live
@@ -63,13 +67,19 @@ class App:
         else:
             self.model, self.model_desc = None, "fixed rule on every host"
         self.prev_graph, self.last_live, self.last_pairs = None, [], {}
+        self.last_hosts, self.last_util = {}, {}
         self.flagged, self.scores, self.feats, self.no_meter_said, self.share_tvc = [], {}, {}, set(), {}
         self.dead = set()    # links confirmed down: they vanished and their port is down
         self.cmd_pos = 0
-        self.recent, self.log_w, self.feat_w = [], None, None
+        self.recent, self.log_w, self.feat_w, self.util_w = [], None, None, None
         if not logging:      # --cleanup writes nothing
             return
         os.makedirs(outdir, exist_ok=True)
+        new = not os.path.exists(f"{outdir}/util.csv")
+        self.util_f = open(f"{outdir}/util.csv", "a", newline="")
+        self.util_w = csv.writer(self.util_f)
+        if new:
+            self.util_w.writerow(["time", "link", "util"])
         new = not os.path.exists(f"{outdir}/events.csv")
         self.log_f = open(f"{outdir}/events.csv", "a", newline="")
         self.log_w = csv.writer(self.log_f)
@@ -92,12 +102,17 @@ class App:
         print(" ".join(map(str, row)), flush=True)
 
     # Observe -------------------------------------------------------------
-    def snapshot(self):
-        o = self.onos
+    def read_graph(self):
+        """{device: {neighbour: output port}} of the ACTIVE links ONOS knows now."""
         graph = defaultdict(dict)
-        for l in o.get("/links")["links"]:
+        for l in self.onos.get("/links")["links"]:
             if l.get("state", "ACTIVE") == "ACTIVE":
                 graph[l["src"]["device"]][l["dst"]["device"]] = str(l["src"]["port"])
+        return dict(graph)
+
+    def snapshot(self):
+        o = self.onos
+        graph = self.read_graph()
         hosts = {h["mac"].lower(): (h["locations"][0]["elementId"], str(h["locations"][0]["port"]))
                  for h in o.get("/hosts")["hosts"] if h["locations"]}
         port_rate, port_rx, port_pps = {}, {}, {}
@@ -126,7 +141,7 @@ class App:
                           "port": outs[0], "rate": rate, "prio": f["priority"],
                           "app": f.get("appId", "")})
         self.flow_win.forget(seen)
-        return dict(graph), hosts, util, host_rate, host_pps, flows
+        return graph, hosts, util, host_rate, host_pps, flows
 
     @staticmethod
     def live_flows(flows):
@@ -220,6 +235,13 @@ class App:
             cur = self.mitig.active.get(mac, {}).get("kind")
             if cur == "block":
                 continue
+            back = self.feats[mac][detect.FEATURES.index("reverse")]
+            if cur is None and c["responder_ratio"] and back >= c["responder_ratio"]:
+                # It gets more from its peers than it sends them: ACKs of a big TCP transfer to it.
+                # The model never saw a fast TCP receiver (30 Nov: it blocked one at P=0.90).
+                self.monitor.normal(mac, host_rate.get(mac, 0.0), host_pps.get(mac, 0.0))
+                self.event("ddos", "NORMAL", short(mac), f"responder: gets {back:g} x what it sends (TCP ACKs), not scored")
+                continue
             score, top = self.model.explain(self.feats[mac])
             self.scores[mac] = (round(score, 3), top)
             why = ", ".join(f"{n}={v:g}" for n, v, _ in top)
@@ -242,9 +264,12 @@ class App:
         dev, port = hosts[mac]
         if mac in self.policed:                 # the drop rule overrides any meter on the host
             self.unmeter(mac)
-        rule = logic.flow_rule(dev, PRIO_BLOCK, [], port=None, in_port=port)
-        ids = self.onos.add_flows([rule])
-        self.blocked[mac] = {"since": now, "calm": None, "device": dev, "id": ids[0]["flowId"]}
+        # IPv4 and IPv6 from the port, so an IPv6 flood is dropped too. ARP still passes: dropping it
+        # starves the host's ARP cache, it goes quiet, and the block is lifted mid-flood (30 Nov run).
+        rules = [logic.flow_rule(dev, PRIO_BLOCK, [], port=None, in_port=port, eth_type=t) for t in ("0x800", "0x86dd")]
+        ids = self.onos.add_flows(rules)
+        self.blocked[mac] = {"since": now, "calm": None, "device": dev, "id": ids[0]["flowId"],
+                             "ids": [r["flowId"] for r in ids]}
         hold = self.mitig.start(mac, "block", now, score)
         self.event("ddos", "BLOCK", short(mac), f"P={score:.2f} ({why}) at {short(dev)} port {port}, hold {hold:g} s")
 
@@ -262,7 +287,8 @@ class App:
         st = self.mitig.end(mac, now)
         if mac in self.blocked:
             b = self.blocked.pop(mac)
-            self.onos.delete_flow(b["device"], b["id"])
+            for fid in b.get("ids", [b["id"]]):
+                self.onos.delete_flow(b["device"], fid)
         if mac in self.policed and self.policed[mac]["kind"] == "quarantine":
             self.unmeter(mac)
         self.monitor.reset(mac)
@@ -361,7 +387,10 @@ class App:
         self.dead -= back
         down = set()
         for l in sorted(gone):
-            if self.port_down(l[0], prev[l[0]][l[1]]):
+            # Either end's port: ONOS drops a link when the first of its two ports goes down,
+            # and the quick link check can see that before the other port reports down.
+            back_port = prev.get(l[1], {}).get(l[0])
+            if self.port_down(l[0], prev[l[0]][l[1]]) or (back_port is not None and self.port_down(l[1], back_port)):
                 down.add(l)
                 self.event("te", "LINK_DOWN", lname(l))
             else:
@@ -531,8 +560,26 @@ class App:
             self.run_te(graph, hosts, util, live, now)
         if self.feat_w and adaptive:
             self.record(now, pairs)
-        self.last_live, self.last_pairs = live, pairs
+        self.last_live, self.last_pairs, self.last_hosts, self.last_util = live, pairs, hosts, util
+        self.write_util(now, util)
         self.write_state(hosts, util, host_rate, host_pps)
+
+    def write_util(self, now, util):
+        """util.csv: one row per round and busy fabric link (>= 1 %), for link-load results."""
+        if self.util_w is None:
+            return
+        for link, u in sorted(util.items()):
+            if u >= 0.01:
+                self.util_w.writerow([round(now, 2), lname(link), round(u, 3)])
+        self.util_f.flush()
+
+    def watch_links(self):
+        """Between rounds: re-read the topology only. A link whose port went down is repathed
+        now, instead of at the next round up to `poll` s later. Pinned rules would point
+        into the dead link until then, which is what made TC8 worse with the app (25 Nov)."""
+        graph = self.read_graph()
+        if self.prev_graph is not None and graph != self.prev_graph:
+            self.run_linkfail(graph, self.last_hosts, self.last_util, time.time())
 
     def run(self):
         for comp, prop in [("org.onosproject.provider.of.device.impl.OpenFlowDeviceProvider", "portStatsPollFrequency"),
@@ -542,6 +589,7 @@ class App:
                    f"poll {self.cfg['poll']} s, police {self.cfg['police_mode']}, detect {self.model_desc}")
         # loop.csv: one line per round, step time and rules installed so far (TC12 scale metrics)
         loop_f = open(f"{self.outdir}/loop.csv", "a", buffering=1)
+        watch = self.cfg["link_watch"] if "te" in self.features else 0
         while True:
             t = time.time()
             try:
@@ -549,7 +597,14 @@ class App:
             except (OnosError, OSError, KeyError) as e:   # keep the loop alive across ONOS hiccups
                 print("step failed:", e, file=sys.stderr, flush=True)
             loop_f.write(f"{t:.2f},{(time.time() - t) * 1000:.1f},{self.onos.rules_added}\n")
-            time.sleep(max(0.2, self.cfg["poll"] - (time.time() - t)))
+            next_round = max(t + self.cfg["poll"], time.time() + 0.2)
+            while watch and time.time() + watch < next_round:     # quick link checks until the next round
+                time.sleep(watch)
+                try:
+                    self.watch_links()
+                except (OnosError, OSError, KeyError) as e:
+                    print("link check failed:", e, file=sys.stderr, flush=True)
+            time.sleep(max(0.0, next_round - time.time()))
 
     def cleanup(self):
         for f in self.onos.own_flows():

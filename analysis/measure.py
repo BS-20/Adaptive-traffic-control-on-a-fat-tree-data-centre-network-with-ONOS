@@ -18,6 +18,12 @@ import os
 import re
 
 REPORT = re.compile(r"(\d+\.\d+)-\s*(\d+\.\d+) sec\s+[\d.]+ \w+\s+([\d.]+) (\w)bits/sec\s+([\d.]+) ms\s+(\d+)/\s*(\d+)")
+# TCP server line: no jitter, no datagrams. One line per connection, so parallel streams are summed.
+TCP_REPORT = re.compile(r"^\[\s*\d+\]\s+(\d+\.\d+)-\s*(\d+\.\d+) sec\s+[\d.]+ \w+\s+([\d.]+) (\w)bits/sec\s*$", re.M)
+# TCP client line with -e: transfer, writes, retransmits (Rtry), cwnd and smoothed RTT.
+TCP_CLIENT = re.compile(r"^\[\s*\d+\]\s+(\d+\.\d+)-\s*(\d+\.\d+) sec\s+([\d.]+) (\w)Bytes\s+[\d.]+ \w+/sec\s+"
+                        r"\d+/\d+\s+(\d+)\s+\d+\w?/(\d+)\(\d+\) us", re.M)
+MSS = re.compile(r"icwnd/mss/irtt=\d+/(\d+)/")
 PING_RTT = re.compile(r"= [\d.]+/([\d.]+)/")
 PING_LOSS = re.compile(r"(\d+) packets transmitted, (\d+) received")
 
@@ -33,10 +39,16 @@ METRICS = {
     "detect_s": "seconds from flood start to the first BLOCK or QUARANTINE of a flooder (after only)",
     "blocked": "flooding hosts blocked or quarantined (ddos, hard)",
     "false_pos": "non-flooding hosts blocked or quarantined (ddos, hard)",
+    "quarantined": "hosts that got the soft action: a 1 Mbit/s quarantine meter (model unsure, 0.5 <= P < 0.9)",
+    "hold_max": "longest hold time given to a mitigated host, s (doubles for a repeat offender)",
     "voip_goodput": "goodput of the VoIP-like legitimate host, Mbit/s (hard)",
     "heavy_goodput": "goodput of the steady heavy user, Mbit/s (burst)",
     "metered": "hosts that got a bandwidth meter (burst, police)",
-    "outage_s": "worst flow: seconds after the link failure with goodput under 10 % of before (blackholed, linkfail)",
+    "retx": "TCP segments retransmitted, percent of segments sent (TCP flows, the TCP view of loss)",
+    "tcp_rtt_ms": "smoothed TCP round-trip time of the measured TCP flows, ms",
+    "util_max": "busiest fabric link, percent of capacity, mean over the steady-state rounds",
+    "core_links": "directed core links carrying over 10 % load, mean over the steady-state rounds",
+    "outage_s": "worst flow: longest stretch after the link failure with goodput under 10 % of before (blackout, linkfail)",
     "repath_s": "seconds from the link failure to the app's first REPATH (linkfail after only)",
     "actions": "REROUTE + REPATH + METER + QUARANTINE + BLOCK events made by the app",
     "loop_ms": "mean time of one control-loop round (poll ONOS, decide, act), ms (after only)",
@@ -55,10 +67,44 @@ def jain(xs):
 
 
 def parse_iperf(text):
-    """One-second server reports: [(start s, end s, Mbit/s, lost, total)]. Summary lines dropped."""
-    return [(float(a), float(b), mbit(v, u), int(lost), int(tot))
-            for a, b, v, u, _j, lost, tot in REPORT.findall(text)
-            if 0.5 <= float(b) - float(a) <= 1.5]
+    """Interval server reports (UDP or TCP): [(start s, end s, Mbit/s, lost, total)].
+
+    Works for 1 s and 0.1 s report intervals. The whole-run summary line is dropped.
+    TCP has no loss count (lost = total = 0). A TCP sender with parallel connections
+    prints one line per connection: they are summed per interval.
+    """
+    udp = [(float(a), float(b), mbit(v, u), int(lost), int(tot))
+           for a, b, v, u, _j, lost, tot in REPORT.findall(text)]
+    if udp:
+        return [t for t in udp if 0.05 <= t[1] - t[0] <= 1.5]
+    by_start = {}
+    for a, b, v, u in TCP_REPORT.findall(text):
+        a, b = float(a), float(b)
+        if not 0.05 <= b - a <= 1.5:
+            continue
+        k = round(a, 1)
+        s, e, r = by_start.get(k, (a, b, 0.0))
+        by_start[k] = (s, max(e, b), r + mbit(v, u))
+    return [(s, e, round(r, 3), 0, 0) for _, (s, e, r) in sorted(by_start.items())]
+
+
+def parse_tcp_client(text, settle, offset=0.0):
+    """(retransmitted segments %, mean smoothed RTT ms) over the steady-state intervals of an
+    iperf -e client log, or (None, None). Segments sent = bytes / MSS."""
+    m = MSS.search(text)
+    mss = int(m.group(1)) if m else 1448
+    nbytes = retx = 0
+    rtts = []
+    for a, b, v, unit, rtry, rtt in TCP_CLIENT.findall(text):
+        a, b = float(a), float(b)
+        if not 0.05 <= b - a <= 1.5 or a + offset < settle:
+            continue
+        nbytes += float(v) * {"K": 1024, "M": 1024 ** 2, "G": 1024 ** 3}.get(unit, 1)
+        retx += int(rtry)
+        rtts.append(int(rtt) / 1000)
+    if nbytes <= 0:
+        return None, None
+    return round(100 * retx / (nbytes / mss), 3), round(sum(rtts) / len(rtts), 2)
 
 
 def flow_stats(ticks, settle, offset=0.0):
@@ -101,20 +147,28 @@ def phase_metrics(phase_dir):
     for f in meta["flows"]:
         ticks = parse_iperf(_read(os.path.join(phase_dir, f["log"])))
         good, loss = flow_stats(ticks, settle, f["offset"])
+        tcp = f.get("proto") == "tcp"
+        retx, trtt = (parse_tcp_client(_read(os.path.join(phase_dir, f["clog"])), settle, f["offset"])
+                      if tcp and f.get("clog") else (None, None))
         rows.append(dict(flow=f"{f['src']}-{f['dst']}", role=f["role"], offered=f["rate"],
-                         goodput=good, loss=loss))
+                         goodput=good, loss=None if tcp else loss, tcp=tcp, retx=retx, tcp_rtt=trtt))
         timeline += [(f"{f['src']}-{f['dst']}", f["role"], round(t[1] + f["offset"], 2), t[2]) for t in ticks]
     rtt, ploss = parse_ping(_read(os.path.join(phase_dir, meta["ping"]["log"])))
     events = read_events(os.path.join(phase_dir, "events.csv"))
     # Fairness and loss cover the flows the scenario is about: not the flood, not the bulk check.
     measured = [r for r in rows if r["role"] in ("main", "legit")]
     goods = [r["goodput"] for r in measured]
+    udp = [r for r in measured if not r["tcp"]]
+    tcp = [r for r in measured if r["tcp"] and r["retx"] is not None]
     m = {"goodput_total": round(sum(goods), 2),
-         "loss_mean": round(sum(r["loss"] for r in measured) / max(1, len(measured)), 2),
+         "loss_mean": round(sum(r["loss"] for r in udp) / len(udp), 2) if udp else None,
+         "retx": round(sum(r["retx"] for r in tcp) / len(tcp), 3) if tcp else None,
+         "tcp_rtt_ms": round(sum(r["tcp_rtt"] for r in tcp) / len(tcp), 1) if tcp else None,
          "jain": round(jain(goods), 3),
          "worst_goodput": min(goods) if goods else None,
          "ping_ms": rtt, "ping_loss": ploss,
          "actions": sum(1 for e in events if e["event"] in ("REROUTE", "REPATH", "METER", "QUARANTINE", "BLOCK"))}
+    m.update(link_load(os.path.join(phase_dir, "util.csv"), meta["t0"] + settle, meta["t0"] + meta["duration"]))
     parts = meta["scenario"].split("+")
     if {"ddos", "hard"} & set(parts) or any(f["role"] == "flood" for f in meta["flows"]):
         flood_hosts = {f["src"] for f in meta["flows"] if f["role"] == "flood"}
@@ -126,6 +180,9 @@ def phase_metrics(phase_dir):
         m["false_pos"] = len(hit - flood_hosts)
         first = min((e["time"] for e in blocks if e["subject"] in flood_hosts), default=None)
         m["detect_s"] = round(first - flood_start, 2) if first is not None and meta["phase"] == "after" else None
+        m["quarantined"] = len({e["subject"] for e in events if e["event"] == "QUARANTINE"})
+        holds = [float(h) for e in blocks for h in re.findall(r"hold (\d+(?:\.\d+)?) s", e.get("detail") or "")]
+        m["hold_max"] = max(holds) if holds else None
     if any(f["role"] == "voip" for f in meta["flows"]):
         m["voip_goodput"] = round(sum(r["goodput"] for r in rows if r["role"] == "voip"), 2)
     if "burst" in parts or "police" in parts:
@@ -134,8 +191,9 @@ def phase_metrics(phase_dir):
         m["heavy_goodput"] = round(sum(r["goodput"] for r in rows if r["role"] == "main"), 2)
     if "linkfail" in parts and meta.get("link_fail_at") is not None:
         fail = float(meta["link_fail_at"])
-        m["outage_s"] = max((outage(parse_iperf(_read(os.path.join(phase_dir, f["log"]))), f["offset"], fail)
-                             for f in meta["flows"] if f["role"] == "main"), default=None)
+        outs = [outage(parse_iperf(_read(os.path.join(phase_dir, f["log"]))), f["offset"], fail)
+                for f in meta["flows"] if f["role"] == "main"]
+        m["outage_s"] = max((o for o in outs if o is not None), default=None)   # None: no data before the failure
         rep = min((e["time"] for e in events if e["event"] == "REPATH"), default=None)
         m["repath_s"] = round(rep - meta["t0"] - fail, 2) if rep is not None and meta["phase"] == "after" else None
     loop = [ln.split(",") for ln in _read(os.path.join(phase_dir, "loop.csv")).splitlines() if ln.count(",") == 2]
@@ -146,19 +204,45 @@ def phase_metrics(phase_dir):
 
 
 def outage(ticks, offset, fail, window=20, frac=0.1):
-    """Seconds in [fail, fail + window) where a flow got under `frac` of its median goodput before the failure.
+    """Longest unbroken stretch in [fail, fail + window) where a flow got under `frac` of its
+    median goodput before the failure, in seconds.
 
-    This counts blackholed seconds. A flow that keeps going at a lower rate because the
-    fabric lost capacity is not out. iperf prints nothing for a second with no packets,
-    so a missing second counts as an outage.
+    This is the blackout, at the resolution of the iperf reports (1 s or 0.1 s). A flow
+    that keeps going at a lower rate because the fabric lost capacity is not out, and a
+    single slow 0.1 s report of a TCP flow is not an outage either. iperf prints nothing
+    for an interval with no packets, so a missing interval counts as out.
     """
     before = sorted(t[2] for t in ticks if 3 <= t[0] + offset < fail)
     if not before:
         return None
+    dt = sorted(round(t[1] - t[0], 3) for t in ticks)[len(ticks) // 2]
     ref = before[len(before) // 2]
     end = min(fail + window, max(t[1] + offset for t in ticks))
-    good = {int(t[0] + offset) for t in ticks if t[2] >= frac * ref}
-    return sum(1 for s in range(int(fail), int(end)) if s not in good)
+    good = {round((t[0] + offset) / dt) for t in ticks if t[2] >= frac * ref}
+    run = best = 0
+    for s in range(int(math.ceil(fail / dt - 1e-9)), int(end / dt + 1e-9)):
+        run = 0 if s in good else run + 1
+        best = max(best, run)
+    return round(best * dt, 2)
+
+
+def link_load(path, t_from, t_to):
+    """{util_max, core_links} from util.csv over the steady-state rounds, or {} without the file."""
+    rounds = {}
+    try:
+        with open(path, newline="") as f:
+            for r in csv.DictReader(f):
+                t = float(r["time"])
+                if t_from <= t <= t_to:
+                    rounds.setdefault(t, []).append((r["link"], float(r["util"])))
+    except FileNotFoundError:
+        return {}
+    if not rounds:
+        return {}
+    busiest = [max(u for _, u in links) for links in rounds.values()]
+    core = [sum(1 for l, u in links if "c" in l and u > 0.1) for links in rounds.values()]
+    return {"util_max": round(100 * sum(busiest) / len(busiest), 1),
+            "core_links": round(sum(core) / len(core), 1)}
 
 
 def phase_dirs(run_dir):

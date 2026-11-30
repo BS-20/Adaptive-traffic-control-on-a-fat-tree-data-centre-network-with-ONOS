@@ -1,0 +1,8 @@
+time,feature,event,subject,detail
+1796049588.32,app,START,ddos,"poll 2 s, police adaptive, detect xgboost models/xgb.json"
+1796049602.35,ddos,NORMAL,h21,"P=0.00 (pps=1035.5, over_s=6, growth=95.729)"
+1796049602.35,ddos,NORMAL,h22,"responder: gets 10 x what it sends (TCP ACKs), not scored"
+1796049604.34,ddos,NORMAL,h17,"P=0.00 (over_s=6, growth=2.146, dst_share=0.4995)"
+1796049604.34,ddos,NORMAL,h18,"P=0.00 (over_s=6, growth=2.146, dst_share=0.5005)"
+1796049612.36,ddos,BLOCK,h19,"P=1.00 (avg_bytes=54, over_s=6, growth=4.583) at e5 port 5, hold 10 s"
+1796049612.36,ddos,BLOCK,h20,"P=1.00 (avg_bytes=54, over_s=6, growth=4.595) at e5 port 6, hold 10 s"

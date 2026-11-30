@@ -36,6 +36,8 @@ def run_phase(net, cfg, phase_dir, key, phase, rep, flows, ping):
             "duration": cfg["duration"], "flows": [], "ping": {}}
     for i, f in enumerate(flows):
         f = dict(f, log=f"iperf_{i}_{f['src']}-{f['dst']}.log")
+        if f.get("proto") == "tcp":             # client side: retransmits and TCP RTT
+            f["clog"] = f"client_{i}_{f['src']}-{f['dst']}.log"
         meta["flows"].append(f)
         net.get(f["dst"]).cmd(traffic.server_cmd(f, os.path.join(phase_dir, f["log"])))
     time.sleep(cfg["server_lead"])
@@ -44,7 +46,8 @@ def run_phase(net, cfg, phase_dir, key, phase, rep, flows, ping):
     meta["t0"] = time.time()
     net.get(ps).cmd(traffic.ping_cmd(net.get(pd).IP(), cfg, os.path.join(phase_dir, meta["ping"]["log"])))
     for f in meta["flows"]:
-        net.get(f["src"]).cmd(traffic.client_cmd(f, net.get(f["dst"]).IP(), cfg["duration"]))
+        cf = dict(f, clog=os.path.join(phase_dir, f["clog"])) if f.get("clog") else f
+        net.get(f["src"]).cmd(traffic.client_cmd(cf, net.get(f["dst"]).IP(), cfg["duration"]))
     fail = cfg["link_fail"] if "linkfail" in key.split("+") else ""
     if fail:
         meta["link_fail"], meta["link_fail_at"] = fail, float(cfg["link_fail_at"])
@@ -73,19 +76,19 @@ def scenario(net, cfg, cfg_path, rep_dir, key, rep, rng, onos):
     for phase in ("before", "after"):
         phase_dir = os.path.join(rep_dir, f"{key}_{phase}")
         log(os.path.dirname(rep_dir), f"*** rep {rep} {key}_{phase}: {cfg['duration']} s of traffic")
-        app = None
-        if phase == "after":
-            app = subprocess.Popen([sys.executable, "controller/app.py", "--features", config.features(key),
-                                    "--out", phase_dir, "--config", cfg_path])
-            time.sleep(cfg["app_warmup"])
+        # App off = observe only: the same ONOS polling, link load logged to util.csv, no rule or meter.
+        feats = config.features(key) if phase == "after" else "observe"
+        app = subprocess.Popen([sys.executable, "controller/app.py", "--features", feats,
+                                "--out", phase_dir, "--config", cfg_path])
+        time.sleep(cfg["app_warmup"])
         run_phase(net, cfg, phase_dir, key, phase, rep, flows, ping)
-        if app:
+        if phase == "after":
             time.sleep(cfg["quiet"])
-            left = len(onos.own_flows())
-            app.terminate()
-            app.wait(15)
-            log(os.path.dirname(rep_dir), f"*** {key}: own rules left after quiet period: {left}, "
-                                          f"after app exit: {len(onos.own_flows())}")
+        left = len(onos.own_flows())
+        app.terminate()
+        app.wait(15)
+        log(os.path.dirname(rep_dir), f"*** {key}_{phase}: own rules left after quiet period: {left}, "
+                                      f"after app exit: {len(onos.own_flows())}")
         time.sleep(cfg["idle_gap"])
 
 

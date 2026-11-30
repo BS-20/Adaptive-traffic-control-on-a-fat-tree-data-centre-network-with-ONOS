@@ -60,7 +60,12 @@ def timeline_figure(plt, panels, title, path):
         for i, flow in enumerate(flows):
             pts = sorted(series.get(flow, []))
             if pts:
-                ax.plot([p[0] for p in pts], [p[1] for p in pts], color=color_of(i), label=flow)
+                xs, ys = [], []
+                for k, (t, v) in enumerate(pts):          # no line across a gap with no reports (between pulses)
+                    if k and t - pts[k - 1][0] > 1.5:
+                        xs.append(float("nan")); ys.append(float("nan"))
+                    xs.append(t); ys.append(v)
+                ax.plot(xs, ys, color=color_of(i), label=flow)
         merged = {}
         for t, label in marks:                     # one label per moment: "BLOCK h9, h10"
             ev, _, who = label.partition(" ")
@@ -127,15 +132,19 @@ def analyse_run(run_dir):
                 for flow, role, t, mbps in timeline:
                     if role == "bulk":                   # 30 Mbit/s trap flow: it would flatten every other line
                         bulk.add(flow); continue
-                    series.setdefault(flow + (f" ({role})" if role in ("flood", "bulk") else ""), []).append((t, mbps))
+                    name = flow + (f" ({role})" if role in ("flood", "bulk") else "")
+                    acc = series.setdefault(name, {})     # one host pair sent as several flows (pulses): sum them
+                    acc[round(t, 1)] = acc.get(round(t, 1), 0.0) + mbps
+                series = {k: sorted(v.items()) for k, v in series.items()}
                 meta = json.load(open(os.path.join(rec["dir"], "meta.json")))
                 marks = [(f["offset"], "flood start") for f in meta["flows"] if f["role"] == "flood"][:1]
                 for e in measure.read_events(os.path.join(rec["dir"], "events.csv")):
-                    if e["event"] in ("REROUTE", "METER", "BLOCK", "RESTORE", "RELEASE", "UNBLOCK"):
+                    if e["event"] in ("REROUTE", "REPATH", "METER", "BLOCK", "QUARANTINE", "RESTORE", "RELEASE",
+                                      "UNBLOCK", "UNQUARANTINE"):
                         marks.append((round(e["time"] - meta["t0"], 1), f"{e['event']} {e['subject']}"))
                 panels.append((rec["phase"], series, marks))
             note = f" (bulk {', '.join(sorted(bulk)).replace('-', '>')} at ~30 Mbit/s not drawn)" if bulk else ""
-            timeline_figure(plt, panels, f"{sc}, rep {rep}: per-second goodput{note}",
+            timeline_figure(plt, panels, f"{sc}, rep {rep}: goodput per iperf report{note}",
                             os.path.join(out, f"{sc}_timeline_rep{rep}.png"))
         bars_figure(plt, sc, stats, os.path.join(out, f"{sc}_before_after.png"), len(reps))
     print("figures in", out)

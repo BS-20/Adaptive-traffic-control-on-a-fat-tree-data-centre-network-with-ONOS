@@ -7,7 +7,7 @@
 #   ./start.sh check      what is installed, what is missing
 #   ./start.sh setup      build the Mininet image, start ONOS (asks before anything big)
 #   ./start.sh onos       start ONOS and wait until it answers
-#   ./start.sh test       143 offline tests (no network needed)
+#   ./start.sh test       156 offline tests (no network needed)
 #   ./start.sh run SCEN   one experiment, app off then on (te police ddos linkfail burst hard hping ...)
 #   ./start.sh all        every experiment, 3 repeats (about 2 h)
 #   ./start.sh results    rebuild results/RESULTS.md and the PDF report from the raw logs
@@ -138,7 +138,7 @@ DCN Task 2: SDN congestion, bandwidth and DDoS control on a fat-tree
 
   1) check     what is installed
   2) setup     Mininet (Docker image or native) + ONOS
-  3) test      143 offline tests                         (no network needed)
+  3) test      156 offline tests                         (no network needed)
   4) replay    dashboard with recorded runs              (no network needed)
   5) demo      live demo with attack and failure buttons (needs setup)
   6) run       one experiment, app off then on           (needs setup)

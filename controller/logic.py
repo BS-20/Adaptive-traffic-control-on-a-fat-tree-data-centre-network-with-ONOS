@@ -404,9 +404,10 @@ def aimd(rate, share, busy, step):
 
 
 # Rule builders -------------------------------------------------------------
-def flow_rule(device, priority, match, port=None, meter=None, in_port=None):
-    """ONOS REST FlowRule JSON. port=None means drop (empty treatment)."""
-    crit = [{"type": "ETH_TYPE", "ethType": "0x800"}]
+def flow_rule(device, priority, match, port=None, meter=None, in_port=None, eth_type="0x800"):
+    """ONOS REST FlowRule JSON. port=None means drop (empty treatment). eth_type=None matches every frame
+    (0x800 IPv4, 0x86dd IPv6)."""
+    crit = [{"type": "ETH_TYPE", "ethType": eth_type}] if eth_type else []
     if in_port is not None:
         crit.append({"type": "IN_PORT", "port": int(in_port)})
     for kind, mac in match:

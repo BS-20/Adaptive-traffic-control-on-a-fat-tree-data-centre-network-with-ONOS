@@ -1,0 +1,12 @@
+time,feature,event,subject,detail
+1796049734.71,app,START,te,"poll 2 s, police adaptive, detect xgboost models/xgb.json"
+1796049746.74,te,REROUTE,h3>h29,e1-a1 at 82%: e1-a1-c1-a7-e8 -> e1-a2-c4-a8-e8 (max 19%)
+1796049748.74,te,REROUTE,h4>h30,e1-a1 at 98%: e1-a1-c1-a7-e8 -> e1-a2-c4-a8-e8 (max 45%)
+1796049761.76,te,LINK_DOWN,a2-e1,
+1796049761.77,te,LINK_DOWN,e1-a2,
+1796049761.78,te,REPATH,h3>h29,a2-e1 down: -> e1-a1-c2-a7-e8 (max 175%)
+1796049761.79,te,REPATH,h4>h30,a2-e1 down: -> e1-a1-c1-a7-e8 (max 206%)
+1796049785.76,te,LINK_UP,a2-e1,
+1796049785.76,te,LINK_UP,e1-a2,
+1796049796.78,te,RESTORE,h3>h29,flow ended
+1796049796.79,te,RESTORE,h4>h30,flow ended

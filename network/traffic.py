@@ -18,7 +18,7 @@ import config
 BASE_PORT = 5001
 
 
-PING_FROM = ("ddos", "hard", "police", "burst", "te", "linkfail")   # a combined run keeps the probe of the first part listed here
+PING_FROM = ("ddos", "hard", "pulse", "police", "burst", "te", "linkfail")   # a combined run keeps the probe of the first part listed here
 
 
 def plan(cfg, key, clients, servers, rng):
@@ -64,6 +64,19 @@ def plan(cfg, key, clients, servers, rng):
                        count_s=cfg["duration"] + cfg["drain"] + cfg["server_lead"] + 2)
                   for s, d, _ in config.parse_flows(cfg["hping_attack"], 1.0)]
         ping = cfg["hping_ping"]
+    elif key == "pulse":                # TC14: quarantine, and a repeat offender's doubled hold
+        flows = [dict(src=s, dst=d, rate=r, role="legit") for s, d, r in config.parse_flows(cfg["pulse_legit"], 2.0)]
+        start, on, off = float(cfg["pulse_start"]), float(cfg["pulse_on"]), float(cfg["pulse_off"])
+        for s, d, _ in config.parse_flows(cfg["pulse_flooder"], 1.0):
+            t = start
+            while t + on <= cfg["duration"]:
+                flows.append(dict(src=s, dst=d, rate=cfg["ddos_flood_rate"], role="flood",
+                                  pkt=int(cfg["ddos_flood_pkt"]), offset=t, length=on))
+                t += on + off
+        gp = int(cfg["grey_pkt"])
+        flows += [dict(src=s, dst=d, rate=pps_rate(cfg["grey_pps"], gp), role="flood", pkt=gp, offset=start)
+                  for s, d, _ in config.parse_flows(cfg["pulse_grey"], 1.0)]
+        ping = cfg["pulse_ping"]
     elif key == "hard":                 # TC11: low-rate flood, distributed flood, VoIP-like normal host
         start = float(cfg["hard_start"])
         flows = [dict(src=s, dst=d, rate=r, role="legit") for s, d, r in config.parse_flows(cfg["hard_legit"], 2.0)]
@@ -78,6 +91,11 @@ def plan(cfg, key, clients, servers, rng):
         raise ValueError(f"unknown scenario {key!r}")
     if not flows:
         raise SystemExit(f"scenario {key} has no flows")
+    if cfg["transport"] == "tcp" and key in TCP_KEYS:
+        flows = to_tcp(cfg, key, flows)
+    if key == "linkfail":                # outage measured to 0.1 s, not whole seconds
+        for f in flows:
+            f["interval"] = 0.1
     for i, f in enumerate(flows):
         f.setdefault("pkt", int(cfg["legit_pkt"]))
         f.setdefault("offset", 0.0)
@@ -92,6 +110,40 @@ def plan(cfg, key, clients, servers, rng):
     if key == "ddos" and cfg["ddos_flood_start"] >= cfg["duration"]:
         raise SystemExit("ddos_flood_start must be shorter than duration")
     return flows, (ps, pd)
+
+
+TCP_KEYS = ("te", "police", "ddos", "linkfail")
+SYN_WIRE = 14 + 20 + 20     # a bare SYN on the wire, bytes
+
+
+def to_tcp(cfg, key, flows):
+    """The same hosts and pairs, as real TCP (transport tcp).
+
+    te, linkfail  every flow is a bulk TCP transfer with no rate cap: TCP takes what
+                  the path gives, like the elephant flows of Hedera
+    police        the greedy host opens tcp_streams parallel TCP connections (per-flow
+                  TCP fairness then hands it most of a shared link). The others are
+                  app-paced TCP at their UDP rate, like a video stream
+    ddos          legit clients are app-paced TCP, the bulk user is an unpaced TCP transfer,
+                  and each flooder sends a SYN flood with random spoofed source addresses
+                  at syn_pps to the victim's service port (the first legit flow's port)
+    """
+    out = []
+    for i, f in enumerate(flows):
+        f = dict(f)
+        role = f["role"]
+        if role == "flood":
+            f.update(proto="hping", mode="syn", spoof=True, pkt=SYN_WIRE,
+                     rate=round(cfg["syn_pps"] * SYN_WIRE * 8 / 1e6, 3), dport=BASE_PORT,
+                     count_s=cfg["duration"] + cfg["drain"] + cfg["server_lead"] + 2)
+        elif key in ("te", "linkfail") or role == "bulk" or (key == "police" and i == 0):
+            f.update(proto="tcp", greedy=True)
+            if key == "police" and i == 0:
+                f["parallel"] = int(cfg["tcp_streams"])
+        else:
+            f.update(proto="tcp")      # app-paced at f["rate"]
+        out.append(f)
+    return out
 
 
 def combined(cfg, key, clients, servers, rng):
@@ -190,10 +242,12 @@ def hping_interval_us(mbps, mode="udp"):
 
 def server_cmd(f, log):
     if f.get("proto") == "hping":       # no server: count the SYNs that reach the victim, iperf log format
-        return f"python3 network/syncount.py {f.get('mode', 'syn')} {log} {f.get('count_s', 120):g} &"
+        mode = "spoofsyn" if f.get("spoof") else f.get("mode", "syn")
+        return f"python3 network/syncount.py {mode} {log} {f.get('count_s', 120):g} &"
+    i = f.get("interval", 1)
     if f.get("proto") in ("tcp", "bytes"):
-        return f"iperf -s -p {f['port']} -i 1 -f m > {log} 2>&1 &"
-    return f"iperf -s -u -p {f['port']} -i 1 -f m > {log} 2>&1 &"
+        return f"iperf -s -p {f['port']} -i {i:g} -f m > {log} 2>&1 &"
+    return f"iperf -s -u -p {f['port']} -i {i:g} -f m > {log} 2>&1 &"
 
 
 def client_cmd(f, dst_ip, duration):
@@ -202,10 +256,17 @@ def client_cmd(f, dst_ip, duration):
     if f.get("proto") == "hping":
         mode = f.get("mode", "syn")
         kind = f"--udp -d {HPING_PAYLOAD}" if mode == "udp" else "-S"
+        if f.get("spoof"):
+            kind += " --rand-source"
         cmd = (f"timeout {t} hping3 {kind} -p {f['dport']} -i u{hping_interval_us(f['rate'], mode)} -q {dst_ip}"
                f" > /dev/null 2>&1")
     elif f.get("proto") == "tcp":
-        cmd = f"iperf -c {dst_ip} -p {f['port']} -b {f['rate']:g}M -t {t} > /dev/null 2>&1"
+        # -e: per-interval retransmits and TCP RTT in the client log. No -b: TCP sends as fast as it can.
+        pace = "" if f.get("greedy") else f" -b {f['rate']:g}M"
+        par = f" -P {f['parallel']}" if f.get("parallel", 1) > 1 else ""
+        out = f.get("clog") or "/dev/null"
+        cmd = (f"iperf -c {dst_ip} -p {f['port']}{pace}{par} -t {t} -i {f.get('interval', 1):g} -e -f m"
+               f" > {out} 2>&1")
     elif f.get("proto") == "bytes":            # a sized file transfer: TCP, exactly size_mb MBytes
         cmd = f"iperf -c {dst_ip} -p {f['port']} -n {f['size_mb']:g}M -f m > {f['clog']} 2>&1"
     else:

@@ -1,0 +1,2 @@
+time,feature,event,subject,detail
+1796048308.19,app,START,observe,"poll 2 s, police adaptive, detect xgboost models/xgb.json"

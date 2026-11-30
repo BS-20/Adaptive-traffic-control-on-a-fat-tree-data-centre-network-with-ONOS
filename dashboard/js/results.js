@@ -1,8 +1,8 @@
 // Results: every table of results/RESULTS.md, with the weak spots on top. Recorded numbers only.
 import { h, get, sourceLine } from "./ui.js";
 
-const LOWER = /^(Loss|Ping RTT|Ping loss|Flood|Detection|Outage|Repath|Loop|False positives)/;
-const HIGHER = /^(Goodput|Jain|Worst flow|Flooders stopped|VoIP|Heavy user)/;
+const LOWER = /^(Loss|Ping RTT|Ping loss|Flood|Detection|Outage|Repath|Loop|False positives|TCP retransmits|TCP RTT|Busiest link)/;
+const HIGHER = /^(Goodput|Jain|Worst flow|Flooders stopped|VoIP|Heavy user|Core links)/;
 
 // 'better' / 'worse' / '' going from cell a to cell b of a metric row.
 export function verdictOf(metric, a, b) {
@@ -31,7 +31,7 @@ let el;
 export async function mount(root) {
   el = h("div", { class: "view" },
     h("div", { class: "view-head" }, h("div", {}, h("h1", {}, "Results"),
-      h("p", {}, "Every table, generated from the raw logs by analysis/report_tables.py. Mean ± sample standard deviation over 3 repeats (TC13: 1 run). Green: the app did better. Red: it did worse."))));
+      h("p", {}, "Every table, generated from the raw logs by analysis/report_tables.py. Mean ± sample standard deviation over 3 repeats. TC1T to TC8T are the same tests in real TCP. Green: the app did better. Red: it did worse."))));
   root.append(el);
   let r;
   try { r = await get("/api/results"); } catch (e) { el.append(h("div", { class: "card card-body" }, e.message)); return; }

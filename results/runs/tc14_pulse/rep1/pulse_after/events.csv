@@ -1,0 +1,14 @@
+time,feature,event,subject,detail
+1796048406.44,app,START,ddos,"poll 2 s, police adaptive, detect xgboost models/xgb.json"
+1796048422.46,ddos,NORMAL,h9,"P=0.00 (over_s=6, growth=2.157, dst_share=0.5)"
+1796048422.46,ddos,NORMAL,h10,"P=0.00 (over_s=6, growth=2.157, dst_share=0.5)"
+1796048422.46,ddos,NORMAL,h17,"P=0.00 (over_s=6, growth=2.157, dst_share=0.5)"
+1796048422.46,ddos,NORMAL,h18,"P=0.00 (over_s=6, growth=2.157, dst_share=0.5)"
+1796048430.47,ddos,QUARANTINE,h11,"P=0.73 (avg_bytes=999.7, over_s=6, dst_share=0.3302), meter 1 Mbit/s, hold 10 s"
+1796048430.47,ddos,QUARANTINE,h12,"P=0.73 (avg_bytes=1000, over_s=6, dst_share=0.3302), meter 1 Mbit/s, hold 10 s"
+1796048430.47,ddos,BLOCK,h19,"P=1.00 (avg_bytes=106, over_s=6, pps=7860.2) at e5 port 5, hold 10 s"
+1796048454.46,ddos,UNBLOCK,h19,below 0.5 x threshold for 10 s
+1796048462.47,ddos,BLOCK,h19,"P=1.00 (avg_bytes=106, over_s=16, pps=7857.7) at e5 port 5, hold 20 s"
+1796048496.48,ddos,UNBLOCK,h19,below 0.5 x threshold for 20 s
+1796048506.49,ddos,UNQUARANTINE,h11,below 0.5 x threshold for 10 s
+1796048506.49,ddos,UNQUARANTINE,h12,below 0.5 x threshold for 10 s

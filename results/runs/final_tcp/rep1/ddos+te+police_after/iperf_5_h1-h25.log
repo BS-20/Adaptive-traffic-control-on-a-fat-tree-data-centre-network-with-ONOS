@@ -1,0 +1,49 @@
+------------------------------------------------------------
+Server listening on TCP port 5006
+TCP window size: 85.3 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.25 port 5006 connected with 10.0.0.1 port 39532 (icwnd/mss/irtt=14/1448/79294)
+[ ID] Interval       Transfer     Bandwidth
+[  1] 0.0000-1.0000 sec  0.135 MBytes  1.14 Mbits/sec
+[  1] 1.0000-2.0000 sec  0.090 MBytes  0.753 Mbits/sec
+[  1] 2.0000-3.0000 sec  0.091 MBytes  0.765 Mbits/sec
+[  1] 3.0000-4.0000 sec  0.077 MBytes  0.649 Mbits/sec
+[  1] 4.0000-5.0000 sec  0.084 MBytes  0.707 Mbits/sec
+[  1] 5.0000-6.0000 sec  0.076 MBytes  0.637 Mbits/sec
+[  1] 6.0000-7.0000 sec  0.097 MBytes  0.811 Mbits/sec
+[  1] 7.0000-8.0000 sec  0.052 MBytes  0.440 Mbits/sec
+[  1] 8.0000-9.0000 sec  0.068 MBytes  0.568 Mbits/sec
+[  1] 9.0000-10.0000 sec  0.059 MBytes  0.498 Mbits/sec
+[  1] 10.0000-11.0000 sec  0.055 MBytes  0.463 Mbits/sec
+[  1] 11.0000-12.0000 sec  0.055 MBytes  0.463 Mbits/sec
+[  1] 12.0000-13.0000 sec  0.087 MBytes  0.730 Mbits/sec
+[  1] 13.0000-14.0000 sec  0.086 MBytes  0.718 Mbits/sec
+[  1] 14.0000-15.0000 sec  0.072 MBytes  0.602 Mbits/sec
+[  1] 15.0000-16.0000 sec  0.083 MBytes  0.695 Mbits/sec
+[  1] 16.0000-17.0000 sec  0.112 MBytes  0.938 Mbits/sec
+[  1] 17.0000-18.0000 sec  0.128 MBytes  1.08 Mbits/sec
+[  1] 18.0000-19.0000 sec  0.139 MBytes  1.17 Mbits/sec
+[  1] 19.0000-20.0000 sec  0.153 MBytes  1.29 Mbits/sec
+[  1] 20.0000-21.0000 sec  0.195 MBytes  1.63 Mbits/sec
+[  1] 21.0000-22.0000 sec  0.192 MBytes  1.61 Mbits/sec
+[  1] 22.0000-23.0000 sec  0.304 MBytes  2.55 Mbits/sec
+[  1] 23.0000-24.0000 sec  0.289 MBytes  2.42 Mbits/sec
+[  1] 24.0000-25.0000 sec  0.322 MBytes  2.70 Mbits/sec
+[  1] 25.0000-26.0000 sec  0.391 MBytes  3.28 Mbits/sec
+[  1] 26.0000-27.0000 sec  0.420 MBytes  3.52 Mbits/sec
+[  1] 27.0000-28.0000 sec  0.421 MBytes  3.53 Mbits/sec
+[  1] 28.0000-29.0000 sec  0.391 MBytes  3.28 Mbits/sec
+[  1] 29.0000-30.0000 sec  0.316 MBytes  2.65 Mbits/sec
+[  1] 30.0000-31.0000 sec  0.407 MBytes  3.42 Mbits/sec
+[  1] 31.0000-32.0000 sec  0.336 MBytes  2.81 Mbits/sec
+[  1] 32.0000-33.0000 sec  0.305 MBytes  2.56 Mbits/sec
+[  1] 33.0000-34.0000 sec  0.345 MBytes  2.90 Mbits/sec
+[  1] 34.0000-35.0000 sec  0.369 MBytes  3.09 Mbits/sec
+[  1] 35.0000-36.0000 sec  0.302 MBytes  2.54 Mbits/sec
+[  1] 36.0000-37.0000 sec  0.312 MBytes  2.62 Mbits/sec
+[  1] 37.0000-38.0000 sec  0.308 MBytes  2.58 Mbits/sec
+[  1] 38.0000-39.0000 sec  0.312 MBytes  2.62 Mbits/sec
+[  1] 39.0000-40.0000 sec  0.309 MBytes  2.59 Mbits/sec
+[  1] 40.0000-41.0000 sec  0.308 MBytes  2.58 Mbits/sec
+[  1] 41.0000-41.6161 sec  0.181 MBytes  2.46 Mbits/sec
+[  1] 0.0000-41.6161 sec  8.84 MBytes  1.78 Mbits/sec

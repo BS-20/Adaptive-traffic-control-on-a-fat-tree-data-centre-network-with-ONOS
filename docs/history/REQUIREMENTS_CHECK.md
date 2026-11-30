@@ -22,6 +22,17 @@ Status key: MET = in place and evidenced. PARTIAL = in place, evidence or a piec
 | 14 | "Task 2 is due on 20th Nov 2026" (H11, H65) | `PLAN.md` L4 now states all three dates. Live Canvas Fri 4 Dec 14:30 PKT is the working deadline | MET (needs instructor confirmation, see below) |
 | 15 | Group of 3 or 4 (H5) | `PLAN.md` L3: three members | MET |
 
+## Canvas announcement of 17 Nov 2026 (added 30 Nov)
+
+The DCN announcement "DCN Project: task 2" sets three extra expectations the handout does not have, plus a date. This check missed them until 30 Nov.
+
+| # | Requirement (announcement wording) | Where it is met | Status |
+|---|---|---|---|
+| A1 | Topology "as close as possible as commercial data networks", "proper research and cite it accordingly in your slides", "it has to replicate practical network" (20 %) | Topology slide cites Al-Fares [1] (fat-tree), Jupiter [19] and Facebook's fabric [20], and Hedera's own k=4 testbed [2]. It states where we differ (4 hosts per edge, 20:1 speed, shallow buffers) and why. The 2.5:1 to 8:1 commercial range is quoted from [1] section 2.1.2 | MET 30 Nov |
+| A2 | "proper research of the topic (WHAT, WHY and HOW)", "the good papers ... would be main part of your presentation" (30 %) | Two Research slides: per paper, what it showed and what we took | MET 30 Nov |
+| A3 | "simulation results and analysis must reproduce the similar results as paper/research work you are considering", "target some performance parameters" (30 %) | Slide "Our results next to the papers'": Hedera's 96 % of optimal against TC1T, Alamri and Gayantha's accuracy against TC10, Sharma's recovery target against TC8, Deo and Chiu-Jain against TC2 and TC2T | MET 30 Nov. Alamri's and Gayantha's figures are quoted from our proposal and not rechecked against the papers |
+| A4 | "submit all files by 11/30 so that viva slot can be scheduled" (viva 1 to 3 Dec, presentation 4 Dec) | Canvas still lists Task2 as open on 30 Nov | OPEN: one member submits |
+
 ## Fixed in this pass
 
 - Requirement 3: the `ddos` scenario was advertised in `run.sh` but missing from `experiment.py`. Now implemented as a benign load test between emulated hosts (`traffic.py` L29) and run once live.

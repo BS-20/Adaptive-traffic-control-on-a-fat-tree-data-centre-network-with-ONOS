@@ -1,0 +1,50 @@
+------------------------------------------------------------
+Client connecting to 10.0.0.22, TCP port 5003 with pid 3664 (1 flows)
+Write buffer size: 131072 Byte
+TOS set to 0x0 (Nagle on)
+TCP window size: 85.3 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.21%h21-eth0 port 50382 connected with 10.0.0.22 port 5003 (sock=3) (icwnd/mss/irtt=14/1448/7736) (ct=7.78 ms) on 2026-11-30 14:39:55 (UTC)
+[ ID] Interval            Transfer    Bandwidth       Write/Err  Rtry     Cwnd/RTT(var)        NetPwr
+[  1] 0.0000-1.0000 sec  15.0 MBytes   126 Mbits/sec  120/0          0      714K/57788(332) us  272
+[  1] 1.0000-2.0000 sec  12.5 MBytes   105 Mbits/sec  100/0          0      766K/65005(88) us  202
+[  1] 2.0000-3.0000 sec  12.2 MBytes   103 Mbits/sec  98/0          0      866K/73515(483) us  175
+[  1] 3.0000-4.0000 sec  10.2 MBytes  86.0 Mbits/sec  82/0          0      930K/79342(22) us  135
+[  1] 4.0000-5.0000 sec  12.4 MBytes   104 Mbits/sec  99/0          0      987K/84141(15) us  154
+[  1] 5.0000-6.0000 sec  10.2 MBytes  86.0 Mbits/sec  82/0          0     1018K/86972(7) us  124
+[  1] 6.0000-7.0000 sec  12.2 MBytes   103 Mbits/sec  98/0          0     1040K/89054(97) us  144
+[  1] 7.0000-8.0000 sec  10.2 MBytes  86.0 Mbits/sec  82/0          0     1050K/89996(11) us  119
+[  1] 8.0000-9.0000 sec  12.4 MBytes   104 Mbits/sec  99/0          0     1054K/90342(15) us  144
+[  1] 9.0000-10.0000 sec  12.2 MBytes   103 Mbits/sec  98/0          0     1054K/90352(10) us  142
+[  1] 10.0000-11.0000 sec  10.2 MBytes  86.0 Mbits/sec  82/0          0     1054K/90358(5) us  119
+[  1] 11.0000-12.0000 sec  12.4 MBytes   104 Mbits/sec  99/0          0     1059K/90692(65) us  143
+[  1] 12.0000-13.0000 sec  10.5 MBytes  88.1 Mbits/sec  84/0          0      763K/64601(349) us  170
+[  1] 13.0000-14.0000 sec  12.6 MBytes   106 Mbits/sec  101/0          0      871K/73993(26) us  179
+[  1] 14.0000-15.0000 sec  10.5 MBytes  88.1 Mbits/sec  84/0          0      937K/79977(159) us  138
+[  1] 15.0000-16.0000 sec  10.6 MBytes  89.1 Mbits/sec  85/0          0      988K/84325(69) us  132
+[  1] 16.0000-17.0000 sec  12.6 MBytes   106 Mbits/sec  101/0          0      746K/63771(200) us  208
+[  1] 17.0000-18.0000 sec  10.6 MBytes  89.1 Mbits/sec  85/0          0      787K/67216(10) us  166
+[  1] 18.0000-19.0000 sec  12.6 MBytes   106 Mbits/sec  101/0          0      818K/70009(9) us  189
+[  1] 19.0000-20.0000 sec  10.6 MBytes  89.1 Mbits/sec  85/0          0      834K/72181(345) us  154
+[  1] 20.0000-21.0000 sec  10.5 MBytes  88.1 Mbits/sec  84/0          0      841K/72045(49) us  153
+[  1] 21.0000-22.0000 sec  12.8 MBytes   107 Mbits/sec  102/0          0      842K/72166(25) us  185
+[  1] 22.0000-23.0000 sec  10.5 MBytes  88.1 Mbits/sec  84/0          0      842K/72174(15) us  153
+[  1] 23.0000-24.0000 sec  10.6 MBytes  89.1 Mbits/sec  85/0          0      844K/72201(7) us  154
+[  1] 24.0000-25.0000 sec  12.6 MBytes   106 Mbits/sec  101/0          0      851K/72803(19) us  182
+[  1] 25.0000-26.0000 sec  10.6 MBytes  89.1 Mbits/sec  85/0          0      865K/73888(22) us  151
+[  1] 26.0000-27.0000 sec  12.6 MBytes   106 Mbits/sec  101/0          0      893K/76316(35) us  173
+[  1] 27.0000-28.0000 sec  10.6 MBytes  89.1 Mbits/sec  85/0          0      930K/79418(210) us  140
+[  1] 28.0000-29.0000 sec  10.5 MBytes  88.1 Mbits/sec  84/0          0      984K/83838(52) us  131
+[  1] 29.0000-30.0000 sec  12.8 MBytes   107 Mbits/sec  102/0          0     1073K/91205(99) us  147
+[  1] 30.0000-31.0000 sec  10.8 MBytes  90.2 Mbits/sec  86/0          0      825K/70072(169) us  161
+[  1] 31.0000-32.0000 sec  10.9 MBytes  91.2 Mbits/sec  87/0          0      912K/77661(130) us  147
+[  1] 32.0000-33.0000 sec  13.0 MBytes   109 Mbits/sec  104/0          0      989K/84553(481) us  161
+[  1] 33.0000-34.0000 sec  10.9 MBytes  91.2 Mbits/sec  87/0          0     1035K/88443(127) us  129
+[  1] 34.0000-35.0000 sec  10.9 MBytes  91.2 Mbits/sec  87/0          0     1066K/91253(405) us  125
+[  1] 35.0000-36.0000 sec  10.9 MBytes  91.2 Mbits/sec  87/0          0     1084K/92752(17) us  123
+[  1] 36.0000-37.0000 sec  13.0 MBytes   109 Mbits/sec  104/0          0     1095K/93767(22) us  145
+[  1] 37.0000-38.0000 sec  10.9 MBytes  91.2 Mbits/sec  87/0          0      784K/66181(547) us  172
+[  1] 38.0000-39.0000 sec  10.9 MBytes  91.2 Mbits/sec  87/0          0      880K/74880(52) us  152
+[  1] 39.0000-40.0000 sec  10.9 MBytes  91.2 Mbits/sec  87/0          0      954K/81266(40) us  140
+[  1] 40.0000-40.4018 sec  0.125 MBytes  2.61 Mbits/sec  1/0          0      978K/83326(15) us  3.914772
+[  1] 0.0000-40.4018 sec   460 MBytes  95.6 Mbits/sec  3682/0          0      978K/83326(15) us  143

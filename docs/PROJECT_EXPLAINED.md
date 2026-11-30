@@ -630,6 +630,8 @@ The traffic is iperf in UDP mode, so it keeps sending at a set rate even when pa
 
 All numbers are mean ± standard deviation over 3 repeats. The ± tells you how much the result wobbled between repeats. Full tables: `results/RESULTS.md`.
 
+**30 Nov:** the numbers in this section are the 25 Nov runs. On 30 Nov the app and the network changed (section 22), and every live test was run again, including the same tests in real TCP (TC1T to TC8T) and TC14. `results/RESULTS.md` and the slides always hold the current numbers. They are generated from the raw logs, and `RESULTS.md` lists which run folder each table came from.
+
 ### TC1 rerouting
 
 | | App off | App on |
@@ -828,7 +830,7 @@ Each run folder has `summary_mean_std.csv` and `summary.md`. `results/RESULTS.md
 
 ## 16. How we know it is complete
 
-### Offline tests: 138 pass
+### Offline tests: 156 (5 of them need the recorded runs)
 
 ```
 ./run.sh test
@@ -871,10 +873,14 @@ The detector was scored on two days of CICDDoS2019, a dataset it never saw.
 
 ## 17. Honest weak spots
 
-- TC8: our app makes a link outage longer (1.67 s vs 0.33 s).
+- Link failure: the app now repaths about 0.2 s after a port goes down (1.15 s on 25 Nov). That is still restoration by the controller. 50 ms, the carrier target in Sharma et al. [13], needs fast-failover groups in the switches.
+- With TCP, flows the app had spread onto a link that then fails restart from one segment and must win back a share of the one uplink left. Their blackout is longer than with ONOS alone, where those flows were already squeezed onto that uplink.
+- The baseline is ONOS reactive forwarding. Real fabrics use ECMP, and Hedera compares against ECMP.
+- The detector never saw TCP in training. It blocked the receiver of a bulk TCP transfer (its ACK stream) until the responder check was added. SYN floods were caught anyway, by small packets and fan-in.
+- TCP policing costs retransmits: a meter drops packets, and TCP resends them.
+- With every problem at once in TCP, total goodput drops a little: the policer meters greedy TCP elephants to their fair share. Fairness rises.
 - Detection takes 5 to 7 seconds. A flood gets through for that long.
 - The CIC outside check misses NetBIOS and Portmap, and raised many false alarms on one Syn file.
-- 3 repeats is a small number. Some ± values are large (TC1 loss, TC8 outage).
 - Everything is emulated on one laptop with 10 Mbit/s links. Real switches and real speeds were not tested.
 - `fair_cap` is 0.8. The proposal text says 1.0. One test gave Jain 0.916 at 0.8 vs 0.863 at 1.0, so we kept 0.8.
 
@@ -1059,3 +1065,15 @@ task2/
 2. Rehearse the live demo (Live demo slide), on mains power.
 3. One member submits the code and slides on Canvas.
 4. Ask the instructor which deadline counts: the handout says 20 Nov, Canvas says Fri 4 Dec 14:30 PKT.
+
+
+## 22. What changed on 30 Nov
+
+A test with real TCP found problems the UDP tests could not show. Each one was fixed in the code, and every live test was run again. The full list, with the file each change is in, is `docs/HOW_TO_RUN.md` section 11. In short:
+
+1. **Real TCP tests** (`--transport tcp`): bulk transfers, a host with 8 parallel connections, paced clients, a SYN flood with random spoofed sources.
+2. **Shallow buffers**: 100 packets per port. Mininet's 1000 gave TCP 2 s of delay; ONOS then rejected its own LLDP probes as stale and deleted busy links.
+3. **Quick link check** every 0.2 s between rounds: repath in about 0.2 s, not 1.15 s.
+4. **Responder check**: a host that gets more from its peers than it sends them is a TCP receiver, not scored by the model.
+5. **Block drops IPv4 and IPv6**, not IPv4 only.
+6. **TC14** shows quarantine and the doubled hold live for the first time.

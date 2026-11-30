@@ -26,7 +26,7 @@ task2/
   configs/       ONOS GUI layout and bigger fat-tree settings
   models/        the trained DDoS detector and its evaluation
   results/       RESULTS.md (every table), the recorded runs, datasets, logs
-  tests/         143 offline tests
+  tests/         156 offline tests
   docs/          the long explanation, how-to, algorithm proposal, papers
   slides/        the presentation
 ```
@@ -35,28 +35,14 @@ task2/
 
 | Rubric item (marks) | What we did | Where to look |
 |---|---|---|
-| Network topology design (20) | k=4 fat-tree, 20 switches, 32 hosts, ONOS GUI layout. Same code runs k=6 (45 switches, 54 hosts). A k=8 config is included but was not run | `network/fattree.py`, `configs/`, `network/bringup.py`, TC12 in `results/RESULTS.md` |
-| SDN topic research and configuration (30) | Controller app with four jobs (rerouting, policing, DDoS detection and mitigation, link-failure repath), built on 22 papers | `controller/`, references slide in `slides/Task2_Slides.pdf` |
-| Results and analysis (30) | 13 test cases, app off vs on, mean ± sample std over 3 repeats (TC13: 1 run). Offline detector comparison. Outside check on CICDDoS2019 | `results/RESULTS.md`, `results/runs/`, `models/report.md`, `docs/PROJECT_EXPLAINED.md` section 14 |
-| Presentation (20) | 24-slide deck. Dashboard that runs the whole demo from one command: setup steps, live map, test cases, side-by-side compare | `slides/Task2_Slides.pdf`, `./start.sh` |
+| Network topology design (20) | k=4 fat-tree (Al-Fares [1]), 20 switches, 32 hosts, the same fabric as Hedera's testbed. Clos fabrics like Google's Jupiter [19] and Facebook's [20] are the commercial model. Shallow 100-packet buffers. Same code runs k=6 (45 switches, 54 hosts) | `network/fattree.py`, `configs/`, topology slide, TC12 in `results/RESULTS.md` |
+| SDN topic research and configuration (30) | Controller app with four jobs (rerouting, policing, DDoS detection and graded mitigation, link-failure repath). Two research slides: per paper, what it showed and what we took | `controller/`, research and references slides |
+| Results and analysis (30) | 14 test cases, app off vs on, mean ± sample std over 3 repeats. TC1T to TC8T repeat the main tests in real TCP. A slide puts our numbers next to the papers' (Hedera, Alamri, Sharma, Deo). Offline detector comparison, outside check on CICDDoS2019 | `results/RESULTS.md`, `results/runs/`, `models/report.md`, `docs/PROJECT_EXPLAINED.md` section 14 |
+| Presentation (20) | Slide deck built from the result tables. Dashboard that runs the whole demo from one command: setup steps, live map, test cases, side-by-side compare | `slides/Task2_Slides.pdf`, `./start.sh` |
 
 ## Headline results
 
-From `results/RESULTS.md`, k=4, 3 repeats each.
-
-| Test | Metric | App off | App on |
-|---|---|---|---|
-| TC1 congestion | Ping RTT (ms) | 667.4 ± 92.0 | 338.1 ± 47.2 |
-| TC2 greedy host | Jain fairness index | 0.424 ± 0.018 | 0.933 ± 0.057 |
-| TC4 DDoS | Loss of the real clients (%) | 46.52 ± 3.85 | 4.07 ± 0.21 |
-| TC4 DDoS | Flood reaching victim (Mbit/s) | 4.66 ± 0.09 | 0.36 ± 0.01 |
-| TC7 everything at once | Jain fairness index | 0.597 ± 0.052 | 0.949 ± 0.044 |
-| TC7 everything at once | Flood reaching victim (Mbit/s) | 2.78 ± 0.18 | 0.09 ± 0.08 |
-| TC8 link failure | Outage (s) | 0.33 ± 0.58 | 1.67 ± 1.53 |
-| TC11 hard flood + VoIP host | VoIP goodput (Mbit/s), old vs new algorithms | 0.00 | 3.15 |
-| TC13 hping3 flood (1 run) | Flood reaching victim (Mbit/s) | 5.58 | 0.00 |
-
-TC8 is worse with the app. We report it as it is. `docs/PROJECT_EXPLAINED.md` section 17 lists every weak spot.
+Every number is in `results/RESULTS.md` and the slides, both generated from the raw logs by `./run.sh report_tables` (the slides' text numbers too). `RESULTS.md` lists at its top which run folder each table came from. Weak spots, including where the app does worse, are on the Limits slide and in `docs/PROJECT_EXPLAINED.md` section 17.
 
 ## Quick start
 
@@ -85,7 +71,7 @@ The same steps from a terminal:
 ./start.sh onos                  # start ONOS and wait for it
 ./run.sh demo-driver             # the live k=4 network in the background (--k 2 for the intro)
 ./run.sh demo-stop               # stop it
-./start.sh test                  # 143 offline tests, needs only python3 + pytest
+./start.sh test                  # 156 offline tests (5 need the recorded runs), python3 + pytest
 ./start.sh run ddos              # one experiment, app off then app on, recorded to results/runs/
 ./start.sh all                   # every scenario, 3 repeats (about 2 h)
 ./start.sh results               # rebuild results/RESULTS.md and docs/PROJECT_EXPLAINED.pdf
@@ -95,7 +81,7 @@ The same steps from a terminal:
 
 ONOS GUI: http://127.0.0.1:8181/onos/ui (user `onos`, password `rocks`, the ONOS defaults). Mininet Studio uses port 8000, which is why the dashboard is on 8080. Studio cleans Open vSwitch when it starts and stops, so the dashboard refuses to start a network while Studio runs, and the other way round.
 
-Scenarios: `te police te+police ddos ddos+te ddos+police ddos+te+police linkfail burst hard hping`. Every setting is a flag: `./run.sh config --help` lists them, `docs/HOW_TO_RUN.md` section 4 explains them.
+Scenarios: `te police te+police ddos ddos+te ddos+police ddos+te+police linkfail burst hard hping pulse` (`pulse` with `--duration 75`). `--transport tcp` runs te, police, ddos and linkfail as real TCP. `tools/final_runs.sh` reruns every live result (about 2 h 45 min) and rebuilds the tables, slides and zip. Every setting is a flag: `./run.sh config --help` lists them, `docs/HOW_TO_RUN.md` section 4 explains them.
 
 `run.sh` puts `controller/`, `network/`, `analysis/` and `dashboard/` on `PYTHONPATH`, so modules import each other by plain name. Call scripts through it (`./run.sh budget`, `./run.sh fattree --summary --k 6`), not with `python3 file.py`. Without the `mininet-studio` Docker image it falls back to native Mininet with sudo. Retraining the detector needs a venv with xgboost, scikit-learn and numpy at `~/.venvs/dcn-task2` (`./start.sh check` prints the command).
 
@@ -181,7 +167,8 @@ Scenarios: `te police te+police ddos ddos+te ddos+police ddos+te+police linkfail
 
 ## Known limits
 
-- TC8: the app makes a link outage longer (1.67 s vs 0.33 s).
+- Link failure: the app repaths about 0.2 s after a port goes down (1.15 s before 30 Nov). With TCP, flows the app had spread onto the failed link restart from one segment, so their blackout is longer than with ONOS alone. 50 ms recovery would need fast-failover groups in the switches.
+- The baseline is ONOS reactive forwarding, not ECMP.
+- The detector was trained on UDP floods only. A responder check stops it scoring TCP receivers (their ACK streams); SYN floods are caught anyway.
 - Detection takes 5 to 7 s, so a flood gets through for that long.
-- TC13 (hping3 flood) has 1 run so far: flood 5.58 to 0 Mbit/s, detected in 6.15 s, no false positives. SYN mode is untested.
-- Everything is emulated on one laptop with 10 Mbit/s links. 3 repeats per test, so some ± values are large.
+- Everything is emulated on one laptop with 10 Mbit/s links.

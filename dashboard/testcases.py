@@ -1,4 +1,4 @@
-"""The 13 test cases for the dashboard: what each one shows, the exact commands it runs, and
+"""The 14 test cases for the dashboard: what each one shows, the exact commands it runs, and
 which part of the fat-tree to zoom into. Commands come from traffic.py, so they are the ones
 experiment.py and the live driver really type into the Mininet hosts."""
 import config, demo_cmds, fattree, traffic
@@ -26,8 +26,8 @@ CASES = [
      "Flood, congestion and a greedy host together.", "All three jobs act in the same 2 s control loop."),
     ("TC8", "linkfail", "Link failure", "Repath after failure",
      "TC1's traffic, then fabric link e1-a2 goes down at 20 s.",
-     "The app repaths the flows stranded on the dead link in about 1.2 s. Its own pinned rules make the "
-     "outage longer than plain ONOS (1.67 s vs 0.33 s), which we report as a weak spot."),
+     "The app checks the links every 0.2 s between rounds, so it repaths the flows stranded on the dead "
+     "link about 0.2 s after the port goes down (1.15 s before 30 Nov)."),
     ("TC9", "burst", "Heavy user, bursty user", "Bandwidth control (no false alarms)",
      "One heavy user on an otherwise quiet network, and one user that sends in bursts.",
      "Nobody is metered: a heavy user on an idle link is not a problem."),
@@ -46,11 +46,17 @@ CASES = [
      "h4 floods h9 with hping3 at 10 Mbit/s from 5 s, the Alamri et al. test scaled down 50x. h1 and h2 are "
      "normal users of h9.",
      "h4 blocked in about 6 s, h1 and h2 back to full rate, no false positives."),
+    ("TC14", "pulse", "Graded response: unsure senders, pulsing flood", "DDoS mitigation (quarantine, repeat offender)",
+     "h11 and h12 send 1000 B UDP packets at 4 Mbit/s each to h26, which looks as much like an upload as a flood. "
+     "h19 floods h25 in 12 s pulses, 20 s apart. Live runs last 40 s, so only the first pulse fits; "
+     "the recorded run lasts 75 s and has both.",
+     "The model is unsure about h11 and h12 (P about 0.7): they get a 1 Mbit/s quarantine meter, not a block. "
+     "h19 is blocked, released when quiet, and blocked again with its hold doubled to 20 s."),
 ]
 OFFLINE = {"TC10": ["./run.sh train results/datasets/data_full --out models",
                     "# writes models/xgb.json, models/report.md, models/metrics.json"],
            "TC12": ["./run.sh experiment --config configs/k6.json --scenario te,ddos,ddos+te+police --repeats 3"]}
-RECORDED = {"hping": "tc13_hping"}          # anything else with a key: results/runs/final
+RECORDED = {"hping": "tc13_hping", "pulse": "tc14_pulse"}          # anything else with a key: results/runs/final
 
 
 def ip(h):
@@ -101,7 +107,7 @@ def catalogue(cfg=None):
                                 "start": f.get("offset", 0.0), "proto": f.get("proto", "udp")} for f in flows],
                         ping=list(ping), hosts=hosts, focus=focus(cfg, hosts), commands=lines,
                         duration=cfg["duration"],
-                        full_run=f"./run.sh experiment --scenario {key} --repeats 3",
+                        full_run=f"./run.sh experiment --scenario {key} --repeats 3" + (" --duration 75" if key == "pulse" else ""),
                         link_fail=cfg["link_fail"].replace(":", "-") if key == "linkfail" else "")
         else:
             item.update(flows=[], hosts=[], focus=[], commands=OFFLINE[tc], full_run=OFFLINE[tc][0])

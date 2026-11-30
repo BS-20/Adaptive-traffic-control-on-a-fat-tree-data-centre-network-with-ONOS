@@ -1,0 +1,97 @@
+{
+  "scenario": "pulse",
+  "phase": "after",
+  "rep": 1,
+  "settle": 15,
+  "duration": 75,
+  "flows": [
+    {
+      "src": "h17",
+      "dst": "h25",
+      "rate": 2.0,
+      "role": "legit",
+      "pkt": 1470,
+      "offset": 0.0,
+      "port": 5001,
+      "log": "iperf_0_h17-h25.log"
+    },
+    {
+      "src": "h18",
+      "dst": "h25",
+      "rate": 2.0,
+      "role": "legit",
+      "pkt": 1470,
+      "offset": 0.0,
+      "port": 5002,
+      "log": "iperf_1_h18-h25.log"
+    },
+    {
+      "src": "h9",
+      "dst": "h26",
+      "rate": 2.0,
+      "role": "legit",
+      "pkt": 1470,
+      "offset": 0.0,
+      "port": 5003,
+      "log": "iperf_2_h9-h26.log"
+    },
+    {
+      "src": "h10",
+      "dst": "h26",
+      "rate": 2.0,
+      "role": "legit",
+      "pkt": 1470,
+      "offset": 0.0,
+      "port": 5004,
+      "log": "iperf_3_h10-h26.log"
+    },
+    {
+      "src": "h19",
+      "dst": "h25",
+      "rate": 4.0,
+      "role": "flood",
+      "pkt": 64,
+      "offset": 10.0,
+      "length": 12.0,
+      "port": 5005,
+      "log": "iperf_4_h19-h25.log"
+    },
+    {
+      "src": "h19",
+      "dst": "h25",
+      "rate": 4.0,
+      "role": "flood",
+      "pkt": 64,
+      "offset": 42.0,
+      "length": 12.0,
+      "port": 5006,
+      "log": "iperf_5_h19-h25.log"
+    },
+    {
+      "src": "h11",
+      "dst": "h26",
+      "rate": 3.832,
+      "role": "flood",
+      "pkt": 958,
+      "offset": 10.0,
+      "port": 5007,
+      "log": "iperf_6_h11-h26.log"
+    },
+    {
+      "src": "h12",
+      "dst": "h26",
+      "rate": 3.832,
+      "role": "flood",
+      "pkt": 958,
+      "offset": 10.0,
+      "port": 5008,
+      "log": "iperf_7_h12-h26.log"
+    }
+  ],
+  "ping": {
+    "src": "h24",
+    "dst": "h25",
+    "log": "ping_h24-h25.log"
+  },
+  "t0": 1796048413.3145673
+}

@@ -31,7 +31,9 @@ DEFAULTS = {
     "fabric_bw": (10.0, "every switch to switch link bandwidth, Mbit/s"),
     "fabric_delay": ("2ms", "switch to switch link one-way delay"),
     "fabric_loss": (0.0, "switch to switch link random loss, percent"),
-    "queue_pkts": (None, "tc queue limit per link, packets. null = Mininet default (netem 1000)"),
+    "queue_pkts": (100, "tc queue limit per link, packets. 100 x 1500 B = 120 ms at 10 Mbit/s, a shallow "
+                        "data-centre switch buffer. null = Mininet's default 1000 (1.2 s per hop): TCP fills "
+                        "it, ONOS then rejects LLDP probes older than 1 s and deletes busy links (30 Nov)"),
     "controller_ip": ("127.0.0.1", "ONOS OpenFlow address"),
     "controller_port": (6653, "ONOS OpenFlow port"),
     "onos_url": ("http://127.0.0.1:8181/onos/v1", "ONOS REST base URL"),
@@ -72,6 +74,13 @@ DEFAULTS = {
     "ddos_ping": ("h24:h25", "probe flow: response time of a legitimate client"),
     "legit_pkt": (1470, "UDP payload of every non-flood flow, bytes (iperf default)"),
 
+    # Transport: UDP (16 Nov tests) or real TCP ----------------------------------
+    "transport": ("udp", "udp = constant-rate UDP iperf flows. tcp = real TCP (te, police, ddos, linkfail): "
+                         "bulk TCP transfers that take what the network gives, a greedy host with parallel "
+                         "TCP connections, app-paced TCP clients and a spoofed-source SYN flood"),
+    "tcp_streams": (8, "parallel TCP connections of the greedy host in police (transport tcp)"),
+    "syn_pps": (12000.0, "SYN packets/s of each flooder in ddos (transport tcp), hping3 -S --rand-source"),
+
     # Controller app thresholds ----------------------------------------------
     "poll": (2, "seconds between control loop rounds and ONOS stats polls"),
     "rate_window": (6, "seconds of switch time a rate is measured over"),
@@ -106,10 +115,17 @@ DEFAULTS = {
     "quarantine_rate": (1.0, "quarantine meter, Mbit/s"),
     "release_ratio": (0.5, "a quarantine or block lifts when offered rate < this x the host threshold for its hold"),
     "repeat_window": (60, "a host mitigated again within this many seconds of release gets double hold"),
+    "responder_ratio": (1.0, "a flagged host that gets at least this many times what it sends from its own "
+                             "destinations is answering them (a TCP receiver's ACKs), not flooding: it is not "
+                             "scored. Floods get nothing back (UDP, spoofed SYN): ratio about 0. 0 = off"),
 
     # TC8: link failure ------------------------------------------------------------
     "link_fail": ("e1:a2", "link the linkfail scenario takes down mid-phase (switch:switch). e1:a2 carries the flows the app reroutes, so REPATH is exercised"),
     "link_fail_at": (20.0, "seconds after the phase starts that link_fail goes down"),
+    "link_watch": (0.2, "seconds between the app's quick link checks between rounds, so a dead link is "
+                        "repathed at once. 0 = check only once a round (the 25 Nov behaviour)"),
+    "report_interval": (1.0, "iperf report interval, s. The linkfail scenario uses 0.1 s, so the outage is "
+                             "measured to 0.1 s"),
 
     # TC9: heavy user on a quiet network, bursty user --------------------------------
     "burst_heavy": ("h13:h29@6", "steady heavy user, above the old 5.5 Mbit/s cap, below 80 percent of a link"),
@@ -137,6 +153,18 @@ DEFAULTS = {
     "hping_dport": (9999, "port the flood goes to. Nothing listens there, so the victim counts it as its own"),
     "hping_ping": ("h3:h9", "probe flow: response time of the victim"),
 
+    # TC14 pulse: graded response live. Not part of "all": run it with --duration 75 ----------
+    "pulse_legit": ("h17:h25@2,h18:h25@2,h9:h26@2,h10:h26@2", "normal clients of the two victims"),
+    "pulse_flooder": ("h19:h25", "on-off flooder (small packets, ddos_flood_rate): blocked, released, blocked again"),
+    "pulse_start": (10.0, "seconds after the phase starts that the first pulse begins"),
+    "pulse_on": (12.0, "seconds per flood pulse"),
+    "pulse_off": (20.0, "seconds between pulses, longer than hold, so the block is lifted in between"),
+    "pulse_grey": ("h11:h26,h12:h26", "upload-like flood: near full-size UDP packets at one server. The model "
+                                      "is unsure about it (P about 0.7), so it is quarantined, not blocked"),
+    "grey_pps": (500.0, "packets/s of each grey sender"),
+    "grey_pkt": (958, "UDP payload of the grey senders, bytes (1000 B on the wire)"),
+    "pulse_ping": ("h24:h25", "probe flow of TC14"),
+
     # Labelled data for the detector (collect.py) ---------------------------------
     "gen_runs": (40, "labelled runs to collect"),
     "gen_duration": (120, "seconds per labelled run"),
@@ -144,9 +172,9 @@ DEFAULTS = {
 }
 
 SCENARIOS = ("te", "police", "ddos", "linkfail", "burst", "hard")
-EXTRA = ("hping",)          # runs only when named: --scenario hping (TC13, not in "all")
+EXTRA = ("hping", "pulse")  # run only when named: --scenario hping (TC13), pulse (TC14), not in "all"
 FEATURES = {"te": "te", "police": "police", "ddos": "ddos",     # app feature each scenario turns on
-            "linkfail": "te", "burst": "police", "hard": "ddos", "hping": "ddos"}
+            "linkfail": "te", "burst": "police", "hard": "ddos", "hping": "ddos", "pulse": "ddos"}
 # The test matrix, in demo order. A combined key runs the traffic of every part at once
 # and turns on the app feature of every part.
 MATRIX = ("te", "police", "te+police", "ddos", "ddos+te", "ddos+police", "ddos+te+police")
@@ -225,6 +253,10 @@ def validate(cfg):
         raise SystemExit("need 0 < te_low < te_high")
     if cfg["police_mode"] not in ("fixed", "adaptive"):
         raise SystemExit("police_mode must be fixed or adaptive")
+    if cfg["transport"] not in ("udp", "tcp"):
+        raise SystemExit("transport must be udp or tcp")
+    if cfg["link_watch"] < 0 or cfg["report_interval"] <= 0:
+        raise SystemExit("link_watch must be >= 0 and report_interval > 0")
     if cfg["hping_mode"] not in ("udp", "syn"):
         raise SystemExit("hping_mode must be udp or syn")
     if cfg["detect_mode"] not in ("rule", "model"):

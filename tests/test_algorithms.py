@@ -323,6 +323,54 @@ class NewScenarios(unittest.TestCase):
         self.assertNotIn("-u", traffic.server_cmd(f, "x.log"))
         self.assertNotIn(" -u ", traffic.client_cmd(f, "10.0.0.25", 30))
 
+    def test_transport_tcp_te_and_linkfail_are_bulk_tcp(self):
+        for key in ("te", "linkfail"):
+            flows, _ = self.plan(key, transport="tcp")
+            self.assertTrue(all(f["proto"] == "tcp" and f["greedy"] for f in flows))
+            cmd = traffic.client_cmd(dict(flows[0], clog="c.log"), "10.0.0.25", 40)
+            self.assertNotIn(" -u ", cmd)
+            self.assertNotIn(" -b ", cmd)                         # unpaced: TCP takes what it gets
+            self.assertIn(" -e ", cmd)
+            self.assertIn("> c.log", cmd)
+        lf, _ = self.plan("linkfail", transport="tcp")
+        self.assertIn("-i 0.1", traffic.server_cmd(lf[0], "s.log"))
+        self.assertEqual(self.plan("te")[0][0].get("proto"), None)     # udp stays the default
+
+    def test_transport_tcp_police_greedy_host_has_parallel_streams(self):
+        flows, _ = self.plan("police", transport="tcp", tcp_streams=8)
+        greedy, *others = flows
+        self.assertIn(" -P 8 ", traffic.client_cmd(greedy, "10.0.0.27", 40))
+        self.assertNotIn(" -b ", traffic.client_cmd(greedy, "10.0.0.27", 40))
+        for f in others:
+            self.assertIn(" -b 3M", traffic.client_cmd(f, "10.0.0.28", 40))    # app-paced TCP
+
+    def test_transport_tcp_ddos_is_a_spoofed_syn_flood(self):
+        flows, _ = self.plan("ddos", transport="tcp", syn_pps=12000)
+        floods = [f for f in flows if f["role"] == "flood"]
+        legit = [f for f in flows if f["role"] == "legit"]
+        self.assertEqual(len(floods), 2)
+        service = legit[0]["port"]
+        for f in floods:
+            self.assertEqual(f["dport"], service)                   # aimed at the victim's real service
+            cmd = traffic.client_cmd(f, "10.0.0.25", 40)
+            self.assertIn("hping3 -S --rand-source", cmd)
+            self.assertIn("-i u83 ", cmd)                          # 1e6 / 12000 pkt/s
+            self.assertIn("syncount.py spoofsyn", traffic.server_cmd(f, "x.log"))
+        self.assertTrue(all(f["proto"] == "tcp" for f in flows if f["role"] != "flood"))
+        bulk = next(f for f in flows if f["role"] == "bulk")
+        self.assertTrue(bulk["greedy"])
+
+    def test_pulse_scenario(self):
+        flows, ping = self.plan("pulse", duration=75)
+        pulses = [f for f in flows if f["src"] == "h19"]
+        self.assertEqual([(f["offset"], f["length"]) for f in pulses], [(10.0, 12.0), (42.0, 12.0)])
+        grey = [f for f in flows if f["src"] in ("h11", "h12")]
+        self.assertTrue(all(f["role"] == "flood" and f["pkt"] == 958 for f in grey))
+        self.assertAlmostEqual(grey[0]["rate"] * 1e6 / 8 / 958, 500, delta=1)
+        self.assertNotIn(ping[0], {f["src"] for f in flows})
+        self.assertEqual(config.features("pulse"), "ddos")
+        self.assertNotIn("pulse", config.scenarios(config.defaults()))      # long: run only when named
+
     def test_generator_labels_and_roles(self):
         cfg = config.defaults()
         c, s = fattree.hosts_by_role(cfg)
@@ -358,6 +406,52 @@ class NewMetrics(unittest.TestCase):
         self.assertEqual(measure.outage(slower, 0, 20), 0)      # less capacity is not an outage
         gap = [t for t in ticks if not 20 <= t[0] < 25]          # iperf printed nothing for 5 s
         self.assertEqual(measure.outage(gap, 0, 20), 5)
+        flaky = [(float(t), t + 1.0, 4.0 if t not in (20, 21, 25, 30) else 0.1, 0, 100) for t in range(0, 40)]
+        self.assertEqual(measure.outage(flaky, 0, 20), 2)       # the longest blackout, not the sum
+
+    def test_outage_at_tenth_of_a_second(self):
+        ticks = [(t / 10, t / 10 + 0.1, 4.0, 0, 30) for t in range(0, 400) if not 200 <= t < 203]
+        self.assertAlmostEqual(measure.outage(ticks, 0, 20.0), 0.3)
+
+    def test_tcp_server_parallel_streams_are_summed(self):
+        text = ("[  1] 0.0000-1.0000 sec  0.375 MBytes  3.00 Mbits/sec\n"
+                "[  2] 0.0000-1.0000 sec  0.250 MBytes  2.00 Mbits/sec\n"
+                "[SUM] 0.0000-1.0000 sec  0.625 MBytes  5.00 Mbits/sec\n"
+                "[  1] 1.0000-2.0000 sec  0.375 MBytes  3.00 Mbits/sec\n"
+                "[  2] 1.0000-1.9991 sec  0.250 MBytes  2.00 Mbits/sec\n"
+                "[  1] 0.0000-2.0010 sec  0.750 MBytes  3.00 Mbits/sec\n")
+        ticks = measure.parse_iperf(text)
+        self.assertEqual([round(t[2], 2) for t in ticks], [5.0, 5.0])
+        self.assertTrue(all(t[3] == t[4] == 0 for t in ticks))
+
+    def test_tcp_client_retransmits_and_rtt(self):
+        head = "[  1] local 10.0.0.1 port 1 connected (icwnd/mss/irtt=14/1448/2000)\n"
+        line = "[  1] {a}.0000-{b}.0000 sec  1.38 MBytes  11.6 Mbits/sec  11/0  {r}  60K/{rtt}(500) us  20\n"
+        text = head + "".join(line.format(a=a, b=a + 1, r=10 if a >= 2 else 99, rtt=20000) for a in range(4))
+        retx, rtt = measure.parse_tcp_client(text, settle=2)
+        segs = 2 * 1.38 * 1024 ** 2 / 1448
+        self.assertAlmostEqual(retx, round(100 * 20 / segs, 3))       # settle skips the first 2 s
+        self.assertEqual(rtt, 20.0)
+        self.assertEqual(measure.parse_tcp_client("", 0), (None, None))
+
+    def test_link_load(self):
+        p = os.path.join(self.root, "util.csv")
+        with open(p, "w") as f:
+            f.write("time,link,util\n100,e1-a1,0.9\n100,a1-c1,0.5\n100,c1-a7,0.05\n"
+                    "102,e1-a1,0.7\n102,a1-c1,0.6\n102,c2-a7,0.6\n200,e1-a1,1.0\n")
+        self.assertEqual(measure.link_load(p, 100, 150), {"util_max": 80.0, "core_links": 1.5})
+        self.assertEqual(measure.link_load(os.path.join(self.root, "none.csv"), 0, 1), {})
+
+    def test_quarantine_count_and_longest_hold(self):
+        d = fake_phase(self.root, 1, "pulse", "after",
+                       [("h17", "h25", "legit", 0, [2] * 6, 0), ("h19", "h25", "flood", 2, [1] * 4, 0),
+                        ("h11", "h26", "flood", 2, [4] * 4, 0)],
+                       events=[(1004, "ddos", "QUARANTINE", "h11", "P=0.73 (...), meter 1 Mbit/s, hold 10 s"),
+                               (1005, "ddos", "BLOCK", "h19", "P=1.00 (...) at e5 port 3, hold 10 s"),
+                               (1030, "ddos", "UNBLOCK", "h19", ""),
+                               (1050, "ddos", "BLOCK", "h19", "P=1.00 (...) at e5 port 3, hold 20 s")])
+        m = measure.phase_metrics(d)[1]
+        self.assertEqual((m["quarantined"], m["hold_max"], m["blocked"], m["false_pos"]), (1, 20.0, 2, 0))
 
     def test_hard_detection_counts_quarantine(self):
         d = fake_phase(self.root, 1, "hard", "after",
@@ -488,9 +582,12 @@ class AppDecisions(unittest.TestCase):
         a.feats = {bot: [8000, 4.1, 64, 1, 0, 4, 2, 0.6, 6]}
         a.run_ddos_model(HOSTLOC, {bot: 4.1 * MBIT}, {bot: 8000}, 0)
         self.assertIn(bot, a.blocked)
-        rule = next(iter(a.onos.flows.values()))
-        kinds = {c["type"] for c in rule["selector"]["criteria"]}
-        self.assertEqual(kinds, {"ETH_TYPE", "IN_PORT"})               # port match, no MAC to spoof
+        rules = list(a.onos.flows.values())
+        for rule in rules:
+            kinds = {c["type"] for c in rule["selector"]["criteria"]}
+            self.assertEqual(kinds, {"ETH_TYPE", "IN_PORT"})              # port match, no MAC to spoof
+        self.assertEqual({c["ethType"] for r in rules for c in r["selector"]["criteria"] if c["type"] == "ETH_TYPE"},
+                         {"0x800", "0x86dd"})                             # IPv6 floods dropped too, ARP passes
         self.assertEqual(rule["treatment"]["instructions"], [])        # drop
         self.assertEqual(rule["priority"], app.PRIO_BLOCK)
         a.flagged = []
@@ -499,6 +596,22 @@ class AppDecisions(unittest.TestCase):
         self.assertNotIn(bot, a.blocked)
         self.assertEqual(a.onos.flows, {})
         self.assertEqual([e[0] for e in self.events], ["BLOCK", "UNBLOCK"])
+
+    def test_tcp_receiver_acks_are_not_scored(self):
+        a = self.make({"ddos"})
+        rx = MAC["h22"]
+        a.flagged = [rx]
+        # 980 pkt/s of 66 B ACKs, gets 10 x (capped) what it sends: the receiver of a bulk TCP transfer
+        a.feats = {rx: [980, 0.52, 66, 1, 10.0, 0.52, 1, 1.0, 6]}
+        a.model = detect.RuleModel(pps_limit=500, small_bytes=200)   # a scorer that would block it
+        a.run_ddos_model(HOSTLOC, {rx: 0.52 * MBIT}, {rx: 980}, 0)
+        self.assertNotIn(rx, a.blocked)
+        self.assertEqual(self.events[-1][0], "NORMAL")
+        self.assertIn("responder", self.events[-1][2] if len(self.events[-1]) > 2 else "")
+        a.feats[rx][4] = 0.0                                          # nothing comes back: a flood
+        a.flagged = [rx]
+        a.run_ddos_model(HOSTLOC, {rx: 0.52 * MBIT}, {rx: 980}, 2)
+        self.assertIn(rx, a.blocked)
 
     def test_quarantine_then_escalate(self):
         a = self.make({"ddos"})
@@ -567,6 +680,41 @@ class AppDecisions(unittest.TestCase):
         self.assertNotIn(pair, a.moved)
         self.assertEqual(self.events[-1][0], "RESTORE")
         self.assertEqual(a.onos.flows, {})
+
+    def test_link_watch_repaths_between_rounds(self):
+        a = self.make({"te"})
+        pair = (MAC["h1"], MAC["h25"])
+        a.run_linkfail(G, HOSTLOC, {}, 0)                                  # a round has run
+        a.last_live = [dict(f, prio=10) for f in flows_on(pair, P("e1", "a1", "c1", "a7", "e7"), 4 * MBIT)]
+        a.last_pairs, a.last_hosts, a.last_util = {pair: 4 * MBIT}, HOSTLOC, {}
+        graph = [G]
+        a.read_graph = lambda: graph[0]
+        a.watch_links()
+        self.assertEqual(self.events, [])                                 # nothing changed: nothing done
+        graph[0] = without(G, ("e1", "a1"))
+        a.onos.down_ports = {(DEV["e1"], G[DEV["e1"]][DEV["a1"]]), (DEV["a1"], G[DEV["a1"]][DEV["e1"]])}
+        a.watch_links()                                                   # between rounds, not at the next one
+        self.assertEqual([e[0] for e in self.events], ["LINK_DOWN", "LINK_DOWN", "REPATH"])
+        self.assertNotIn(DEV["a1"], a.moved[pair]["path"])
+        a.onos.down_ports = set()
+
+    def test_link_down_when_only_the_far_port_is_down_yet(self):
+        a = self.make({"te"})
+        pair = (MAC["h1"], MAC["h25"])
+        a.run_linkfail(G, HOSTLOC, {}, 0)
+        a.last_live = [dict(f, prio=10) for f in flows_on(pair, P("e1", "a1", "c1", "a7", "e7"), 4 * MBIT)]
+        a.last_pairs = {pair: 4 * MBIT}
+        a.onos.down_ports = {(DEV["a1"], G[DEV["a1"]][DEV["e1"]])}          # e1's own port still says up
+        a.run_linkfail(without(G, ("e1", "a1")), HOSTLOC, {}, 0.2)
+        self.assertEqual([e[0] for e in self.events], ["LINK_DOWN", "LINK_DOWN", "REPATH"])
+        a.onos.down_ports = set()
+
+    def test_util_csv_logs_busy_links(self):
+        a = self.make({"observe"})
+        a.write_util(100.0, {(DEV["e1"], DEV["a1"]): 0.5, (DEV["a1"], DEV["c1"]): 0.004})
+        a.util_f.flush()
+        rows = list(csv.reader(open(os.path.join(self.tmp, "util.csv"))))
+        self.assertEqual(rows, [["time", "link", "util"], ["100.0", "e1-a1", "0.5"]])
 
     def test_vanished_link_with_port_up_is_not_a_failure(self):
         a = self.make({"te"})

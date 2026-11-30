@@ -1,0 +1,5 @@
+time,feature,event,subject,detail
+1796049305.71,app,START,te,"poll 2 s, police adaptive, detect xgboost models/xgb.json"
+1796049319.74,te,REROUTE,h3>h29,e1-a1 at 98%: e1-a1-c1-a7-e8 -> e1-a2-c4-a8-e8 (max 18%)
+1796049319.75,te,REROUTE,h4>h30,c1-a7 at 92%: e1-a1-c1-a7-e8 -> e1-a2-c4-a8-e8 (max 32%)
+1796049369.78,te,RESTORE,h3>h29,flow ended

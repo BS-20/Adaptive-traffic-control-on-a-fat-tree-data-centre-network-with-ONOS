@@ -105,8 +105,8 @@ def hosts_by_role(cfg=None):
 
 
 def link_params(kind, cfg=None):
-    """TCLink keyword arguments for a 'host' or 'fabric' link. Unset options are left out,
-    so the defaults build exactly the links of the 16 Nov runs."""
+    """TCLink keyword arguments for a 'host' or 'fabric' link. Unset options are left out:
+    --queue-pkts null builds exactly the links of the 16 to 28 Nov runs (Mininet's 1000-packet queue)."""
     cfg = cfg or config.defaults()
     p = "host" if kind == "host" else "fabric"
     out = {"bw": cfg[p + "_bw"], "delay": cfg[p + "_delay"]}
